@@ -112,331 +112,114 @@
     <nav class="document-navigation" aria-label="เอกสาร" data-en-aria="Project documents"><a href="resources.html"><span data-en="All resources">เอกสารทั้งหมด</span></a><a href="demo.html"><span data-en="Try demo">ทดลองแอป</span></a><a href="lunavision-architecture.html"><span data-en="How LunaV works">แผนผังการทำงาน</span></a><a href="devices.html"><span data-en="Supported devices">อุปกรณ์ที่รองรับ</span></a><a href="project-status.html" aria-current="page"><span data-en="Project status">สถานะโครงการ</span></a><a href="licensing.html"><span data-en="Licensing">สิทธิการใช้งาน</span></a><a href="credits.html"><span data-en="Credits and sources">เครดิตและแหล่งที่มา</span></a></nav>
     <article class="document" data-document-language="th" lang="th">
 <h1 lang="th">สถานะโครงการ LunaV</h1>
-<p lang="th">LunaV <strong>3.2.2 (บิลด์ 7)</strong> คือรุ่นปัจจุบันของแอปต้นแบบวิจัยบน iPhone <a href="https://github.com/koomean/visionassistant/releases/tag/v3.2.2-source">ดาวน์โหลดซอร์สจาก GitHub</a></p>
-<h2 lang="th">ผลทดสอบล่าสุด</h2>
-<p lang="th">รุ่น 3.2.2 เพิ่มการสลับ LiDAR กับ Depth Anything 3 และการปรับเทียบแยกตามกล้องและแหล่งระยะ บน iPhone 14 Pro ที่ระยะอ้างอิง 44 ซม. ภาพตรวจซ้ำ 5 ภาพให้ค่ากลาง 44.11 ซม. และ 43.51 ซม. ตามลำดับ ผลนี้ครอบคลุมวัตถุและระยะเดียว</p>
-<p lang="th">ตารางสามชุดนี้สรุปว่าทดสอบอะไรกับ LunaV 3.2.1 ได้ผลอย่างไร และแต่ละชุดบอกอะไรได้บ้าง</p>
-<h3 lang="th">เครื่องจำลอง iPhone — 12 พฤศจิกายน 2026</h3>
-<p lang="th">ทดสอบการอ่านข้อความและเลขเวอร์ชันบนเครื่องจำลอง iPhone 17 ที่ใช้ iOS 27.2</p>
-<div class="document-table" role="region" tabindex="0" aria-label="ตาราง: เครื่องจำลอง iPhone — 12 พฤศจิกายน 2026"><table><thead><tr>
-<th scope="col">การทดสอบ</th>
+<p lang="th"><strong>LunaV 4.0.0 (บิลด์ 8)</strong> คือรุ่นปัจจุบันของแอปต้นแบบวิจัย ใช้กับ iOS 27.0 ขึ้นไป เผยแพร่ซอร์สโค้ดเมื่อ 29 พฤศจิกายน 2026 <a href="https://github.com/koomean/visionassistant/releases/tag/v4.0.0-source">ดูซอร์ส LunaV 4.0.0</a></p>
+<h2 lang="th">ผลทดสอบ LunaV 4.0.0</h2>
+<p lang="th">ผลด้านล่างมาจากการทดสอบ <strong>บิลด์ 8</strong> เมื่อ <strong>29 พฤศจิกายน 2026</strong></p>
+<h3 lang="th">ทดสอบระยะบน iPhone 14 Pro</h3>
+<p lang="th">ใช้ iPhone 14 Pro เครื่องเดียวที่รัน iOS 27.2.1 เพื่อเทียบ <strong>LiDAR</strong> กับ <strong>Depth Anything 3 Metric (DA3)</strong> แต่ละคู่ใช้ภาพจากกล้องหลังและตำแหน่งในภาพเดียวกัน ทั้งสองระบบใช้สเกล 1.0</p>
+<div class="document-table" role="region" tabindex="0" aria-label="ตาราง: ทดสอบระยะบน iPhone 14 Pro"><table><thead><tr>
+<th scope="col">สิ่งที่วัด</th>
+<th scope="col">LiDAR (ซม.)</th>
+<th scope="col">DA3 (ซม.)</th>
+</tr></thead><tbody>
+<tr>
+<td>วัตถุเป้าหมายในภาพที่ 5</td>
+<td>290.0</td>
+<td>299.0</td>
+</tr>
+<tr>
+<td>ค่ามัธยฐานที่กลางภาพจาก 5 ภาพ</td>
+<td>230.5</td>
+<td>230.0</td>
+</tr>
+</tbody></table></div>
+<p lang="th">สองแถวนี้วัดคนละจุด แถวแรกมาจากคำถามถึงวัตถุ ส่วนแถวที่สองสรุปค่าที่กึ่งกลางภาพทั้งห้า ตัวเลขใช้ดูว่าทั้งสองระบบให้ค่าต่างกันเท่าไรในฉากนี้ การประเมินความแม่นยำต้องมีระยะจริงที่วัดแยกไว้เป็นค่าอ้างอิง</p>
+<p lang="th">ในการทดสอบมุมภาพรอบสุดท้าย แอปได้รับคำถามเรื่องระยะถึงวัตถุที่มุมขวาล่าง ทั้งสองระบบแจ้งว่าไม่พบวัตถุในมุมที่ระบุและเว้นค่าระยะไว้</p>
+<h3 lang="th">ทดสอบเฉพาะส่วนบนเครื่องจำลอง iPhone</h3>
+<p lang="th">ใช้ <strong>เครื่องจำลอง iPhone 17e ที่รัน iOS 27.2</strong> แต่ละแถวแสดงผลจากรอบล่าสุดของหัวข้อนั้น</p>
+<div class="document-table" role="region" tabindex="0" aria-label="ตาราง: ทดสอบเฉพาะส่วนบนเครื่องจำลอง iPhone"><table><thead><tr>
+<th scope="col">หัวข้อ</th>
 <th scope="col">ผ่าน</th>
 <th scope="col">สิ่งที่ตรวจ</th>
 </tr></thead><tbody>
 <tr>
-<td>ทดสอบหน่วย</td>
-<td><strong>21/21</strong></td>
-<td>อ่านเอกสาร หัวข้อเด่น ข้อมูลเฉพาะที่ขอ และเลขเวอร์ชันในแอป</td>
-</tr>
-<tr>
-<td>ทดสอบหน้าจอ</td>
-<td><strong>2/2</strong></td>
-<td>สั่งให้อ่านหัวฉลากหรือราคาที่ระบุ โดยใช้ภาพและคำสั่งเสียงจำลอง</td>
-</tr>
-<tr>
-<td>รวม</td>
-<td><strong>23/23</strong></td>
-<td>ผ่านทุกกรณีโดยไม่มีรายการที่ข้ามหรือคำเตือนขณะรันที่บันทึกไว้</td>
-</tr>
-</tbody></table></div>
-<p lang="th">กรณีอ่านหัวฉลากไม่ผ่านในรอบก่อนหน้าของวันเดียวกัน และผ่านในรอบนี้</p>
-<h3 lang="th">ทดสอบแยกตามฟีเจอร์บน Mac — 16 พฤศจิกายน 2026</h3>
-<p lang="th">ทดสอบด้วยไฟล์ภาพและไฟล์เสียงบน Mac ชิป Apple silicon ที่ใช้ macOS 27.2.1 ระบบอ่านข้อความจากภาพเรียกว่า OCR ส่วน CER คืออัตราผิดระดับตัวอักษร และ WER คืออัตราผิดระดับคำ ทั้งสองค่ายิ่งต่ำยิ่งดี</p>
-<div class="document-table" role="region" tabindex="0" aria-label="ตาราง: ทดสอบแยกตามฟีเจอร์บน Mac — 16 พฤศจิกายน 2026"><table><thead><tr>
-<th scope="col">การทดสอบ</th>
-<th scope="col">ข้อมูลที่ใช้</th>
-<th scope="col">ผล</th>
-</tr></thead><tbody>
-<tr>
 <td>อ่านข้อความ</td>
-<td>ภาพครอปข้อความ 514 ภาพจาก <a href="https://data.mendeley.com/datasets/ntdmgksh9w/5">TEMS v5</a></td>
-<td><strong>CER 3.07%</strong> อ่านตรงทุกตัว <strong>434/514</strong> ภาพ</td>
+<td><strong>39/39</strong></td>
+<td>ทดสอบการทำงานย่อย 36 รายการและทดสอบหน้าจอ 3 รายการ รวมการอ่านหัวข้อ ราคา และเลือกกลุ่มข้อความ</td>
 </tr>
 <tr>
-<td>ตอบคำถามจากภาพ</td>
-<td>150 คำถามจาก <a href="https://vizwiz.org/tasks-and-datasets/vqa/">VizWiz VQA</a></td>
-<td><strong>56.07%</strong> ตามวิธีให้คะแนนของ VizWiz</td>
+<td>ระยะและการกลับมาถามต่อ</td>
+<td><strong>34/34</strong></td>
+<td>ตรวจว่าจุดวัดอยู่ในมุมภาพที่ระบุ และบทสนทนากลับมาทำงานได้หลังเกิดข้อผิดพลาด</td>
 </tr>
 <tr>
-<td>ช่วยหาวัตถุ</td>
-<td>ฉากจำลอง 50 ฉาก</td>
-<td>ตอบตรงตามที่คาด <strong>39/50 (78%)</strong></td>
-</tr>
-<tr>
-<td>ถอดเสียงไทย</td>
-<td>เสียงไทย 50 คลิปจาก <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a></td>
-<td><strong>CER 10.73%</strong> ได้ข้อความครบ 50 คลิป</td>
-</tr>
-<tr>
-<td>ถอดเสียงอังกฤษ</td>
-<td>เสียงอังกฤษสำเนียงสหรัฐฯ 50 คลิปจาก <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a></td>
-<td><strong>CER 22.68%</strong> และ <strong>WER 28.00%</strong> ถอดไม่ได้ 10 คลิป</td>
-</tr>
-<tr>
-<td>สรุปเอกสาร</td>
-<td>ภาพเอกสารจำลอง 8 ภาพ</td>
-<td>เก็บข้อมูลได้ <strong>18/27 ข้อ</strong> และครบทุกข้อ <strong>3/8 เอกสาร</strong></td>
+<td>สรุปข้อความเฉพาะส่วน</td>
+<td><strong>1/1</strong></td>
+<td>ทดสอบซ้ำบนหน้าจอว่าเลือกอ่านส่วนบนหรือล่างของภาพ แล้วสรุปเฉพาะข้อความที่เลือกได้</td>
 </tr>
 </tbody></table></div>
+<h2 lang="th">สิ่งที่เปลี่ยนใน 4.0.0</h2>
 <ul>
-<li lang="th"><strong>อ่านข้อความ</strong> ผลจาก Apple Vision ต้องแก้ 263 ครั้งจากข้อความอ้างอิง 8,571 ตัวอักษร เมื่อนับคำตามช่องว่างได้ WER 10.64% ภาพ 8 ภาพที่ไม่ได้ข้อความนับเป็นการลบ ค่า CER แยกตามกลุ่มคือ ไทย 2.41% (258 ภาพ) อังกฤษ 0.83% (188 ภาพ) ไทยปนอังกฤษ 8.36% (63 ภาพ) และตัวเลขหรือสัญลักษณ์ 0.00% (5 ภาพ)</li>
-<li lang="th"><strong>ตอบคำถามจากภาพ</strong> โมเดล Qwen3-VL-2B-Instruct 4-bit (MLX) ได้ 48.10% ในกลุ่มที่ตอบได้ 100 ข้อ และ 72.00% ในกลุ่มที่ตอบไม่ได้ 50 ข้อ โมเดลแจ้งว่าตอบไม่ได้ 13 และ 35 ข้อในสองกลุ่มตามลำดับ ภาพหนึ่งเตี้ยกว่าขนาดขั้นต่ำที่โมเดลรับได้จึงได้ศูนย์</li>
-<li lang="th"><strong>ช่วยหาวัตถุ</strong> ซ้าย 10/10 ขวา 10/10 กลาง 4/10 ไม่พบวัตถุ 10/10 และพบหลายชิ้น 5/10 อีก 6 ฉากในกลุ่มตรงกลางได้คำขอให้เล็งกล้องใหม่</li>
-<li lang="th"><strong>ถอดเสียง</strong> ผลจาก Apple Dictation ต้องแก้ 628 ครั้งจากข้อความไทย 5,854 ตัวอักษร และ 1,139 ครั้งจากข้อความอังกฤษ 5,023 ตัวอักษร คลิปอังกฤษที่ถอดไม่ได้ 10 คลิปนับเป็นการลบ ส่วน 40 คลิปที่ได้ข้อความมี CER 5.36%</li>
-<li lang="th"><strong>สรุปเอกสาร</strong> ผู้ตรวจหนึ่งคนเช็กว่าข้อมูลใดยังอยู่ในสรุป ตัวอย่างที่สรุปผิดคือเปลี่ยนเวลานัดวันศุกร์และตีความฉลากน้ำดื่มผิด แม้ OCR อ่านข้อความทั้งสองได้ถูกต้อง</li>
+<li lang="th"><strong>ถ่ายรูปหรือถามด้วยเสียง</strong> แตะชัตเตอร์เพื่อถ่ายรูป กดค้างเพื่อพูด แล้วปล่อยเพื่อส่งคำถาม ระหว่างเตรียมโมเดลยังเปิดกล้อง เลือกภาพ และสั่งอ่านข้อความจากภาพได้</li>
+<li lang="th"><strong>อ่านและสรุปเฉพาะส่วนที่เลือก</strong> แอปอ่านวันจัดงานหรือเวลาเปิดทำการจากภาพได้ในรูปแบบที่รองรับ ถ้ามีหลายรายการตรงกับคำถาม แอปจะถามว่าหมายถึงส่วนไหน สรุปคงถ้อยคำ เวลา และจำนวนจากต้นฉบับ ส่วนข้อความที่อ่านได้ทั้งหมดเปิดดูแยกได้</li>
+<li lang="th"><strong>เลือกจุดวัดระยะจากภาพเดิม</strong> หากแอปจับคู่วัตถุกับคำถามไม่ได้ ให้แตะเลือกจุดหรือใช้ทางลัดซ้าย กลาง ขวา ถ้าคำถามระบุมุมของภาพ แอปจะเลือกเฉพาะจุดในมุมนั้น</li>
+<li lang="th"><strong>ปรับเทียบระยะ DA3 ได้ใหม่</strong> เปลี่ยนหรือรีเซ็ตสเกลได้โดยเก็บข้อมูลระยะเดิมที่ใช้ได้ไว้</li>
 </ul>
-<p lang="th">ช่วงประมาณการ 95% คือ <strong>CER 1.93–4.60%</strong> สำหรับ TEMS และ <strong>49.00–63.07%</strong> สำหรับ VizWiz การสุ่มซ้ำแบบ bootstrap ของ TEMS จัดกลุ่มตามภาพต้นฉบับ ข้อมูลชุด v5 มีรหัสภาพทดสอบ 112 รหัส ส่วนบทความระบุ 162 รหัส จึงต้องจับคู่รหัสภาพก่อนเทียบคะแนนโดยตรง VizWiz และ FLEURS ใช้ค่าตั้งต้นการสุ่ม 2027 ความแม่นยำเมื่อพูดผ่านไมโครโฟน การใช้ออฟไลน์ครบขั้นตอน เวลาตอบสนองบน iPhone และอายุแบตเตอรี่ยังต้องทดสอบแยก</p>
-<h3 lang="th">วัดระยะบน iPhone สองเครื่อง — 16 พฤศจิกายน 2026</h3>
-<p lang="th">แอปรุ่นสำหรับเก็บผลทดสอบถ่ายภาพกระปุกสีขาวในฉากเดียว เครื่องละ 5 ภาพ iPhone 14 Pro วัดด้วยเซ็นเซอร์ LiDAR ด้านหลัง iPhone 14 ใช้ Depth Anything 3 (DA3) ประเมินจากภาพและข้อมูลเลนส์ โดยตั้งสเกลไว้ที่ 1.0 ทั้งสองเครื่องได้ค่าครบ 5 จุดต่อภาพ ขั้นเตรียม DA3 ปกติแจ้งว่าโมเดลกำลังทำงาน ชุดทดสอบจึงเรียกกล้อง ตัวเตรียมภาพ และโมเดลโดยตรง แล้วอ่านค่าระยะด้วยวิธีเดียวกับแอป</p>
-<div class="document-table" role="region" tabindex="0" aria-label="ตาราง: วัดระยะบน iPhone สองเครื่อง — 16 พฤศจิกายน 2026"><table><thead><tr>
-<th scope="col">จุดในภาพ</th>
-<th scope="col">ค่ากลาง LiDAR (ม.)</th>
-<th scope="col">ค่ากลาง DA3 (ม.)</th>
-<th scope="col">ค่าเฉลี่ย DA3 − LiDAR (ซม.)</th>
-</tr></thead><tbody>
-<tr>
-<td>ผิวกระปุก</td>
-<td>0.659</td>
-<td>0.484</td>
-<td>−17.5</td>
-</tr>
-<tr>
-<td>บนซ้าย</td>
-<td>0.813</td>
-<td>1.131</td>
-<td>+31.8</td>
-</tr>
-<tr>
-<td>บนขวา</td>
-<td>0.869</td>
-<td>0.772</td>
-<td>−9.7</td>
-</tr>
-<tr>
-<td>ล่างซ้าย</td>
-<td>0.574</td>
-<td>0.410</td>
-<td>−16.4</td>
-</tr>
-<tr>
-<td>ล่างขวา</td>
-<td>0.648</td>
-<td>0.427</td>
-<td>−22.1</td>
-</tr>
-</tbody></table></div>
-<p lang="th">ขนาดความต่างเฉลี่ยอยู่ที่ <strong>19.5 ซม. จาก 25 คู่</strong> และ <strong>17.5 ซม.</strong> ที่ผิวกระปุก ค่าติดลบหมายถึง DA3 ประเมินระยะสั้นกว่า ภาพจากกล้องมีสัดส่วนต่างกัน มุมเดียวกันจึงอาจวัดคนละจุด ผลนี้ใช้ LiDAR เป็นค่าอ้างอิงในฉากเดียว การหาความคลาดเคลื่อนเทียบกับระยะจริงต้องวัดแต่ละจุดแยกต่างหาก</p>
-<h2 lang="th">การอ่านและรายละเอียดการใช้งาน</h2>
-<ul>
-<li lang="th"><strong>อ่านข้อความที่ต้องการ</strong> ถ้าบอกว่า «อ่านฉลาก» แอปจะเลือกอ่านข้อความเด่นก่อน ขอให้อ่านทั้งหมดหรือเจาะจงได้ เช่น «อ่านราคาด้านขวา» ถ้าเจอหลายรายการตรงกัน แอปอาจถามว่าหมายถึงรายการไหน</li>
-<li lang="th"><strong>ถามต่อจากภาพเดิม</strong> เปิด <strong>ใช้ภาพเดิมเมื่อกดค้าง</strong> ในการตั้งค่า หรือเลือกคำสั่งถามต่อของชัตเตอร์ผ่าน VoiceOver แตะสั้น ๆ เพื่อถ่ายภาพใหม่ ฟีเจอร์หาวัตถุจะถ่ายใหม่และบอกตำแหน่งในภาพ พอเจอวัตถุตรงกลาง แอปอาจส่งเสียงสั้น ๆ หรือสั่นบนเครื่องที่รองรับ</li>
-<li lang="th"><strong>เลือกภาษา</strong> ไปที่ <strong>ตั้งค่า → ภาษาแอพ</strong> เพื่อเปลี่ยนภาษาปุ่มและเมนู แอปจำค่าที่เลือกไว้ ส่วนภาษารับเสียง ภาษาคำตอบ และเสียงอ่านตั้งแยกได้ คำถาม คำตอบ และข้อความจากภาพเดิมเก็บไว้ตามภาษาเดิม ดูเวอร์ชันที่ติดตั้งได้ที่ <strong>ตั้งค่า → เกี่ยวกับ → เกี่ยวกับ LunaV</strong></li>
-<li lang="th"><strong>เวลาเตรียมและถอดเสียง</strong> แอปให้เวลาเตรียมระบบถอดเสียง 30 วินาที และให้เวลาถอดเสียงต่อคำถาม 45 วินาที ถ้ารับเสียงไม่ได้ ยังถ่ายภาพ พิมพ์ถาม อ่านหรือสรุปข้อความได้เมื่อโมเดลที่จำเป็นพร้อม</li>
-<li lang="th"><strong>ดูระยะ</strong> แอปบอกว่าใช้เซ็นเซอร์ LiDAR หรือประเมินด้วย DA3 รูปที่นำเข้าต้องมีข้อมูลความลึกคู่กันจึงจะแสดงตัวเลขได้ iPhone ที่มี LiDAR ด้านหลังเปิดสั่นเตือนเมื่อวัตถุกลางภาพเข้าใกล้ขณะเปิดกล้องได้ ค่าเริ่มต้นคือเริ่มเตือนที่ 2 ม. สั่นแรงสุดที่ 0.4 ม. และจำกัดความแรงที่ 80% แอปพักการเตือนขณะถ่ายภาพ ประมวลผล อยู่เบื้องหลัง หรือเครื่องร้อนจัด เสียงสั้นของฟีเจอร์หาวัตถุและความแรงสั่นยังต้องตรวจบนเครื่องจริง</li>
-</ul>
-<p lang="th">บนเครื่องที่มี RAM ไม่เกิน 6 GiB หรือเมื่อแอปเหลือหน่วยความจำให้ใช้ต่ำกว่า 1 GiB แอปอาจนำโมเดลที่ว่างออกจากหน่วยความจำและโหลดใหม่เมื่อต้องใช้ ดูข้อกำหนด iOS, Xcode และโมเดลในหน้า <a href="devices.html">อุปกรณ์ที่รองรับ</a></p>
-<p lang="th">ภาพตัวอย่างหน้ากล้อง ตั้งค่า และเกี่ยวกับบนเว็บถ่ายจากรุ่น <strong>3.0.0</strong> เมื่อ 29 ตุลาคม 2026 <a href="credits.html">ดูที่มาของภาพ</a></p>
-<h2 lang="th">ผลทดสอบรุ่นก่อน</h2>
-<div class="document-table" role="region" tabindex="0" aria-label="ตาราง: ผลทดสอบรุ่นก่อน"><table><thead><tr>
-<th scope="col">รุ่นหรือวันที่</th>
-<th scope="col">เครื่องจำลองหรือ Mac</th>
-<th scope="col">การสร้างแอปหรือเครื่องจริง</th>
-</tr></thead><tbody>
-<tr>
-<td>3.2.0 บิลด์ 5 · 11 พ.ย.</td>
-<td>ผ่าน <strong>288/288</strong> บนเครื่องจำลอง iPhone 17 ที่ใช้ iOS 27.0 (ทดสอบหน่วย 285 และหน้าจอ 3) ทดลองหาวัตถุบน Mac อีก 4 กรณี ได้แก่ ขวา กลาง พบหลายชิ้น และไม่พบ</td>
-<td>สร้างแอป Release โดยปิดการลงนามได้สำเร็จ</td>
-</tr>
-<tr>
-<td>3.1.0 บิลด์ 4 · 11 พ.ย.</td>
-<td>ผ่านการจัดหน้าจอ iPhone Duo <strong>2/2</strong> ทดสอบหน่วย <strong>271</strong> และทดสอบแนวนอน <strong>7/7</strong> การวัดระยะและแรงสั่นใช้ข้อมูลจำลอง</td>
-<td>สร้างแอป Release โดยปิดการลงนามได้สำเร็จ</td>
-</tr>
-<tr>
-<td>3.0.0 บิลด์ 3 · 29 ต.ค.</td>
-<td>ผ่าน <strong>269/269</strong> บนเครื่องจำลอง (ทดสอบหน่วย 253 และหน้าจอ 16) และทดสอบภาษาและเลขเวอร์ชันเพิ่ม <strong>2/2</strong></td>
-<td>ลายเซ็น Release ผ่านการตรวจ การติดตั้งบน iPhone 14 ถูกยกเลิกหลังไม่มีความคืบหน้านานกว่า 3 นาที</td>
-</tr>
-<tr>
-<td>หน้าตาธีมดวงจันทร์ · 29 ต.ค.</td>
-<td>ผ่าน <strong>262/262</strong> บนเครื่องจำลอง (ทดสอบหน่วย 249 และหน้าจอ 13)</td>
-<td>ลายเซ็น Release ผ่านการตรวจ iPhone 14 หลุดการเชื่อมต่อระหว่างติดตั้ง (CoreDevice 4000)</td>
-</tr>
-<tr>
-<td>ลดการใช้หน่วยความจำ · 24 ต.ค.</td>
-<td>ผ่าน <strong>259/259</strong> บนเครื่องจำลอง (ทดสอบหน่วย 248 และหน้าจอ 11) ก่อนปรับระบบบันทึกการทดสอบขั้นสุดท้าย</td>
-<td>ติดตั้งแอป Release ที่ลงนามแล้วบน iPhone 14 / iOS 27.2 ได้ กล้องจริงตอบคำถามจากเสียงบันทึกครบ 2 รอบ แอปใช้ผลประเมินระยะเดิมกับภาพเดิมซ้ำได้</td>
-</tr>
-</tbody></table></div>
-<p lang="th">รุ่นวันที่ 24 ตุลาคมใช้หน่วยความจำสูงสุด <strong>2.394 GB</strong> ก่อนลดเหลือ <strong>96.7–117.6 MB</strong> หลังอ่านคำตอบหรือเช็กระยะ ตัวเลขนี้วัดเฉพาะส่วนของแอป</p>
-<p lang="th">แอปรุ่นประหยัดหน่วยความจำก่อนหน้านั้นบน iPhone 14 Pro จบ <strong>30/30 รอบใน 545.8 วินาที</strong> โดยใช้กล้องจริงและไฟล์เสียง <strong>15 รอบได้ข้อความสำรอง</strong> หลังลองใหม่ หน่วยความจำหลังจบแต่ละรอบอยู่ที่ <strong>91.6–225.8 MiB</strong> (ค่ากลาง <strong>155.9 MiB</strong>) และวัดได้สูงสุดประมาณ <strong>2.47 GB</strong> ระหว่างรันหน่วยความจำเพิ่มขึ้นและเครื่องเข้าสู่สถานะความร้อนระดับสูง การตรวจเสียงวันที่ 24 ตุลาคมใช้ไฟล์บันทึก การได้ยินคำตอบจริงและผลของโหมดปิดเสียงยังต้องตรวจแยก</p>
-<h2 lang="th">แอปจัดการข้อมูลที่ไหน</h2>
-<p lang="th">เมื่อยกเลิกคำถามหรือหมดเวลา LunaV จะลบไฟล์เสียงชั่วคราวหลังงานเบื้องหลังจบ ดูวิธีจัดการภาพและเสียงในหัวข้อ <a href="./#privacy">ความเป็นส่วนตัว</a></p>
-<h2 lang="th">ที่มาของผลทดสอบ</h2>
-<p lang="th">ต้นฉบับอยู่ในพื้นที่งานแอป เลขรุ่นมาจาก <code>App/project.yml</code> ผลบนเครื่องจำลองมาจาก <code>Test-LunaV-2569.11.12_21-55-17-+0700.xcresult</code> และผลสองชุดวันที่ 16 พฤศจิกายนมาจาก <code>Test/Mac-Benchmark-2026-11-16/</code> กับ <code>Test/iPhone-Distance-2026-11-16/</code> ส่วนผลรุ่นก่อนอยู่ใน <code>VALIDATION.md</code> และโฟลเดอร์ <code>Logs/</code> ของแอป</p>
 </article><article class="document" data-document-language="en" lang="en">
 <h1>LunaV project status</h1>
-<p>LunaV <strong>3.2.2 (build 7)</strong> is the current iPhone research prototype. <a href="https://github.com/koomean/visionassistant/releases/tag/v3.2.2-source">Download the source on GitHub</a>.</p>
-<p>Version 3.2.2 adds a depth source switch and calibration per camera and source. On one iPhone 14 Pro at a user-provided 44 cm reference, five fresh images gave median readings of 44.11 cm for LiDAR and 43.51 cm for Depth Anything 3. This result covers one object at one distance.</p>
-<h2>Latest test results</h2>
-<h3>iPhone Simulator — 12 November 2026</h3>
-<p>This run checked text reading and version information on an iPhone 17 Simulator with iOS 27.2.</p>
-<div class="document-table" role="region" tabindex="0" aria-label="iPhone Simulator — 12 November 2026 table"><table><thead><tr>
-<th scope="col">Test</th>
+<p><strong>LunaV 4.0.0 (build 8)</strong> is the current research build. The app targets iOS 27.0 or later. The source was published on 29 November 2026. <a href="https://github.com/koomean/visionassistant/releases/tag/v4.0.0-source">Get the LunaV 4.0.0 source</a>.</p>
+<h2>Test results for 4.0.0</h2>
+<p>The runs below were recorded on <strong>29 November 2026</strong> for <strong>build 8</strong>.</p>
+<h3>Distance on iPhone 14 Pro</h3>
+<p>One iPhone 14 Pro running iOS 27.2.1 compared <strong>LiDAR</strong> and <strong>Depth Anything 3 Metric (DA3)</strong>. Each pair used the same rear-camera photo and the same point in that photo. Both sources used a scale of 1.0.</p>
+<div class="document-table" role="region" tabindex="0" aria-label="Distance on iPhone 14 Pro table"><table><thead><tr>
+<th scope="col">What was measured</th>
+<th scope="col">LiDAR (cm)</th>
+<th scope="col">DA3 (cm)</th>
+</tr></thead><tbody>
+<tr>
+<td>Target object in photo 5</td>
+<td>290.0</td>
+<td>299.0</td>
+</tr>
+<tr>
+<td>Median at the centre of the frame across five photos</td>
+<td>230.5</td>
+<td>230.0</td>
+</tr>
+</tbody></table></div>
+<p>The rows measure different points. The first answers a question about a specific object. The second summarises five readings at the centre of the frame. These values show how the sources compare in this scene. Absolute accuracy would need an independent measurement of the actual distance.</p>
+<p>In the final corner check, the app was asked for a distance to an object at the lower right. Both sources reported that they could not find the object in the requested corner and left the distance blank.</p>
+<h3>Focused tests on iPhone Simulator</h3>
+<p>The checks ran on an <strong>iPhone 17e Simulator with iOS 27.2</strong>. Each row is the latest run for the listed checks.</p>
+<div class="document-table" role="region" tabindex="0" aria-label="Focused tests on iPhone Simulator table"><table><thead><tr>
+<th scope="col">Area</th>
 <th scope="col">Passed</th>
-<th scope="col">What we checked</th>
+<th scope="col">What was checked</th>
 </tr></thead><tbody>
 <tr>
-<td>Unit tests</td>
-<td><strong>21/21</strong></td>
-<td>Reading documents, headings and specific fields, plus the packaged version number.</td>
+<td>Text reading</td>
+<td><strong>39/39</strong></td>
+<td>36 unit tests and 3 screen tests, including reading a heading or a price and selecting a group of text.</td>
 </tr>
 <tr>
-<td>Screen tests</td>
-<td><strong>2/2</strong></td>
-<td>Asking LunaV to read a label heading or a specific price. Camera and speech inputs were simulated.</td>
+<td>Distance and conversation recovery</td>
+<td><strong>34/34</strong></td>
+<td>Checked corner matching for distance requests and how the conversation recovers from errors.</td>
 </tr>
 <tr>
-<td>Total</td>
-<td><strong>23/23</strong></td>
-<td>No failures, skipped tests or recorded runtime warnings.</td>
+<td>Selected-area summary</td>
+<td><strong>1/1</strong></td>
+<td>A screen-test rerun checked reading the top or bottom of a photo and then summarising the selected text.</td>
 </tr>
 </tbody></table></div>
-<p>The label-heading check failed in an earlier run that evening and passed in this run.</p>
-<h3>Component tests on Mac — 16 November 2026</h3>
-<p>These tests used images and recordings on an Apple silicon Mac with macOS 27.2.1. OCR turns text in a photo into readable text. CER measures errors per character. WER measures errors per word. Lower rates are better.</p>
-<div class="document-table" role="region" tabindex="0" aria-label="Component tests on Mac — 16 November 2026 table"><table><thead><tr>
-<th scope="col">Test</th>
-<th scope="col">What we used</th>
-<th scope="col">Result</th>
-</tr></thead><tbody>
-<tr>
-<td>Read text</td>
-<td>514 text crops from <a href="https://data.mendeley.com/datasets/ntdmgksh9w/5">TEMS v5</a></td>
-<td><strong>3.07% CER</strong>. Exact text on <strong>434/514</strong> images.</td>
-</tr>
-<tr>
-<td>Answer questions about images</td>
-<td>150 questions from <a href="https://vizwiz.org/tasks-and-datasets/vqa/">VizWiz VQA</a></td>
-<td><strong>56.07%</strong> under VizWiz’s scoring method.</td>
-</tr>
-<tr>
-<td>Find objects</td>
-<td>50 generated test scenes</td>
-<td><strong>39/50 (78%)</strong> matched the expected response.</td>
-</tr>
-<tr>
-<td>Transcribe Thai speech</td>
-<td>50 Thai clips from <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a></td>
-<td><strong>10.73% CER</strong>. All 50 clips returned text.</td>
-</tr>
-<tr>
-<td>Transcribe English speech</td>
-<td>50 US English clips from <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a></td>
-<td><strong>22.68% CER</strong>, <strong>28.00% WER</strong>. Ten clips returned no text.</td>
-</tr>
-<tr>
-<td>Summarise documents</td>
-<td>8 generated document images</td>
-<td><strong>18/27 facts</strong> kept. <strong>3/8</strong> summaries kept every expected fact.</td>
-</tr>
-</tbody></table></div>
+<h2>What changed in 4.0.0</h2>
 <ul>
-<li><strong>Reading text.</strong> Apple Vision output needed 263 edits to match 8,571 reference characters. WER was 10.64%, counting words split by spaces. Eight blank results counted as deletions. CER by group was 2.41% on Thai (258 images), 0.83% on English (188), 8.36% on mixed Thai and English (63), and 0.00% on numbers and symbols (5).</li>
-<li><strong>Visual questions.</strong> Qwen3-VL-2B-Instruct 4-bit (MLX) scored 48.10% on 100 answerable questions and 72.00% on 50 unanswerable ones. It answered <code>unanswerable</code> 13 and 35 times in those groups, respectively. One image below the model’s minimum height scored zero.</li>
-<li><strong>Finding objects.</strong> Left 10/10, right 10/10, centre 4/10, absent 10/10 and multiple matches 5/10. The other six centre cases prompted the user to aim again.</li>
-<li><strong>Speech.</strong> Apple Dictation output needed 628 edits across 5,854 Thai reference characters and 1,139 across 5,023 English characters. The ten blank English results counted as deletions. CER on the 40 English clips with text was 5.36%.</li>
-<li><strong>Summaries.</strong> One person checked the results. Examples of mistakes include changing a Friday appointment time and misidentifying a water label even though OCR read both correctly.</li>
+<li><strong>Take a photo or ask with your voice.</strong> Tap the shutter to take a photo. Hold it to speak and release to send. The camera, photo picker and manual reading remain available during model preparation.</li>
+<li><strong>Read and summarise a selected area.</strong> LunaV can read supported event dates and opening hours from a photo and ask which area you mean when several match. Summaries keep the printed wording, times and quantities. The complete recognised text is available to review.</li>
+<li><strong>Choose a distance point on the same photo.</strong> If the app cannot match an object in a question, you can pick a point or use the left, centre or right shortcuts. When the question names a corner, the app only accepts matches in that corner.</li>
+<li><strong>Adjust DA3 calibration.</strong> You can change or reset the scale while keeping the original valid depth samples.</li>
 </ul>
-<p>The exploratory 95% ranges were <strong>1.93–4.60% CER</strong> for TEMS and <strong>49.00–63.07%</strong> for VizWiz. The TEMS bootstrap grouped text crops by source photo. The v5 metadata lists 112 test-photo IDs and the paper lists 162. Match those IDs before comparing scores directly. VizWiz and FLEURS used random seed 2027. Live microphone accuracy, end-to-end offline use, iPhone response times and battery life still need separate tests.</p>
-<h3>Distance on two iPhones — 16 November 2026</h3>
-<p>A Release build set up to record test data took five photos per phone in one scene with a white jar. The iPhone 14 Pro measured depth with its rear LiDAR sensor. The iPhone 14 estimated depth with Depth Anything 3 (DA3), using scale 1.0 and the camera’s lens data. Both phones returned distances at five points per frame. The usual DA3 preparation reported the model as busy, so the test called the camera, image preparation and model directly and used the app’s standard distance reader.</p>
-<div class="document-table" role="region" tabindex="0" aria-label="Distance on two iPhones — 16 November 2026 table"><table><thead><tr>
-<th scope="col">Point in the photo</th>
-<th scope="col">LiDAR median (m)</th>
-<th scope="col">DA3 median (m)</th>
-<th scope="col">Mean DA3 − LiDAR (cm)</th>
-</tr></thead><tbody>
-<tr>
-<td>Jar surface</td>
-<td>0.659</td>
-<td>0.484</td>
-<td>−17.5</td>
-</tr>
-<tr>
-<td>Upper left</td>
-<td>0.813</td>
-<td>1.131</td>
-<td>+31.8</td>
-</tr>
-<tr>
-<td>Upper right</td>
-<td>0.869</td>
-<td>0.772</td>
-<td>−9.7</td>
-</tr>
-<tr>
-<td>Lower left</td>
-<td>0.574</td>
-<td>0.410</td>
-<td>−16.4</td>
-</tr>
-<tr>
-<td>Lower right</td>
-<td>0.648</td>
-<td>0.427</td>
-<td>−22.1</td>
-</tr>
-</tbody></table></div>
-<p>The average size of the gap was <strong>19.5 cm across 25 pairs</strong> and <strong>17.5 cm</strong> at the jar surface. A negative number means DA3 estimated a shorter distance. Different frame shapes can put the corners on different spots. The test used LiDAR as the reference in this one scene. Measuring error against the true distance requires separate physical measurements.</p>
-<h2>Reading and device details</h2>
-<ul>
-<li><strong>Read a label or a specific detail.</strong> “Read the label” usually reads the most prominent text first. You can ask for all the text, name a field, or specify an area, such as “Read the price on the right.” LunaV may ask which detail you mean if several match.</li>
-<li><strong>Ask a follow-up.</strong> Turn on <strong>Reuse the photo on hold</strong> in Settings or use the shutter’s VoiceOver follow-up action. Tap briefly to take a new photo. The object finder takes a fresh photo and describes the object’s position in the frame. It can play a short tone or vibrate when the object is centred on supported devices.</li>
-<li><strong>Choose a language.</strong> Go to <strong>Settings → App language</strong> to change the buttons and menus. Your choice is saved. Dictation, answers and reading voices have their own settings. Existing questions, answers and text read from photos stay in their original language. Find the installed version under <strong>Settings → About → About LunaV</strong>.</li>
-<li><strong>Timing and speech.</strong> Dictation has 30 seconds to prepare and 45 seconds to transcribe a recording. When voice input is unavailable, you can still take photos, type questions, read text, and summarise once the required models are ready.</li>
-<li><strong>Check a distance.</strong> LunaV shows which source it used. LiDAR readings need matching sensor data. DA3 estimates use a photo and lens data and are calculated when needed. Imported photos need paired depth for a numeric reading. A compatible rear LiDAR iPhone can also vibrate during the live preview when a central obstacle comes closer. The optional setting defaults to a 2 m start, 0.4 m for the strongest pulse and 80% maximum strength. Capture, processing, backgrounding or high temperature pauses the feature. Haptic strength and finder tones still need physical-device checks.</li>
-</ul>
-<p>On phones with 6 GiB of RAM or less, or when the app has less than 1 GiB of available memory, LunaV can unload idle models and reload them as needed. For iOS, Xcode, and model requirements, see <a href="devices.html">Supported devices</a>.</p>
-<p>Camera, Settings and About previews on the site show version <strong>3.0.0</strong> from 29 October 2026. <a href="credits.html">See screenshot credits</a>.</p>
-<h2>Earlier tests</h2>
-<div class="document-table" role="region" tabindex="0" aria-label="Earlier tests table"><table><thead><tr>
-<th scope="col">Version or date</th>
-<th scope="col">Simulator or Mac</th>
-<th scope="col">Build or physical device</th>
-</tr></thead><tbody>
-<tr>
-<td>3.2.0 build 5 · 11 November</td>
-<td><strong>288/288</strong> on iPhone 17 Simulator with iOS 27.0 (285 unit and 3 screen tests). Four Mac finder prompts checked right, centre, multiple matches and no match.</td>
-<td>An unsigned iOS Release built successfully.</td>
-</tr>
-<tr>
-<td>3.1.0 build 4 · 11 November</td>
-<td><strong>2/2</strong> iPhone Duo layout checks, <strong>271</strong> unit tests and <strong>7/7</strong> landscape checks. The sensor and vibration checks used simulated input.</td>
-<td>An unsigned iOS Release built successfully.</td>
-</tr>
-<tr>
-<td>3.0.0 build 3 · 29 October</td>
-<td><strong>269/269</strong> on Simulator (253 unit and 16 screen tests), plus <strong>2/2</strong> for language and version information.</td>
-<td>The iOS Release signature passed verification. Installation on an iPhone 14 was cancelled after more than three minutes without progress.</td>
-</tr>
-<tr>
-<td>Lunar interface · 29 October</td>
-<td><strong>262/262</strong> Simulator tests (249 unit and 13 screen tests).</td>
-<td>The Release signature passed verification. An iPhone 14 lost its connection during installation (CoreDevice 4000).</td>
-</tr>
-<tr>
-<td>Memory optimisation · 24 October</td>
-<td><strong>259/259</strong> Simulator tests (248 unit and 11 screen tests) before final diagnostics changes.</td>
-<td>A signed Release installed on an iPhone 14 with iOS 27.2. Two real-camera question cycles completed with recorded speech. One depth estimate was reused for two checks on the same photo.</td>
-</tr>
-</tbody></table></div>
-<p>On the 24 October build, measured app memory peaked at <strong>2.394 GB</strong> and fell to <strong>96.7–117.6 MB</strong> after reading or distance checks. The figures cover the app process.</p>
-<p>An earlier compact build completed <strong>30/30</strong> cycles on an iPhone 14 Pro in <strong>545.8 seconds</strong> with real camera captures and recorded speech. <strong>15 cycles returned a fallback message</strong> after retry. Settled app memory was <strong>91.6–225.8 MiB</strong> (median <strong>155.9 MiB</strong>) and peaked at about <strong>2.47 GB</strong>. Memory rose during the run and the phone reached a serious thermal state. The 24 October speech checks used recordings, so hearing the spoken answer and using the Silent switch still need separate checks.</p>
-<h2>Where the app processes data</h2>
-<p>If you cancel a request or it times out, LunaV deletes temporary audio once the background processing ends. See <a href="./#privacy">privacy</a> for how the app handles photos and voice input.</p>
-<h2>Test records</h2>
-<p>The app workspace holds the original records. The current version comes from <code>App/project.yml</code>, the Simulator run from <code>Test-LunaV-2569.11.12_21-55-17-+0700.xcresult</code>, and the two 16 November results from <code>Test/Mac-Benchmark-2026-11-16/</code> and <code>Test/iPhone-Distance-2026-11-16/</code>. Earlier checks are recorded in the app’s <code>VALIDATION.md</code> and <code>Logs/</code> folders.</p>
 </article>
     <div class="document-source"><a href="docs/th/PROJECT-STATUS.md" data-document-original="PROJECT-STATUS.md" data-en="Read the English Markdown original">อ่านต้นฉบับ Markdown ภาษาไทย</a><span aria-hidden="true">·</span><a href="https://github.com/koomean/visionassistant/blob/main/docs/th/PROJECT-STATUS.md" data-document-github="PROJECT-STATUS.md" data-en="View document source on GitHub">ดูซอร์สเอกสารบน GitHub</a></div>
   </main>
