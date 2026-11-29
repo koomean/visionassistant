@@ -1,37 +1,24 @@
 # LunaV project status
 
-**LunaV 4.0.0 (build 8)** is the current research build. The app targets iOS 27.0 or later. The source was published on 29 November 2026. [Get the LunaV 4.0.0 source](https://github.com/koomean/visionassistant/releases/tag/v4.0.0-source).
+**LunaV 4.1.0 (build 9)** is the current research build and requires iOS 27.0 or later. The source was published on **30 November 2026** in Thailand. [Get the LunaV 4.1.0 source](https://github.com/koomean/visionassistant/releases/tag/v4.1.0-source).
 
-## Test results for 4.0.0
+## Latest test results
 
-The runs below were recorded on **29 November 2026** for **build 8**.
+Build 9 ran on an **iPhone 17e Simulator with iOS 27.2** on **29 November 2026**. The latest run passed **325 of 325 tests**.
 
-### Distance on iPhone 14 Pro
-
-One iPhone 14 Pro running iOS 27.2.1 compared **LiDAR** and **Depth Anything 3 Metric (DA3)**. Each pair used the same rear-camera photo and the same point in that photo. Both sources used a scale of 1.0.
-
-| What was measured | LiDAR (cm) | DA3 (cm) |
-| --- | ---: | ---: |
-| Photo 5 target | 290.0 | 299.0 |
-| Frame centre (median) | 230.5 | 230.0 |
-
-The first row measures the target in photo 5. The second shows the middle value from five readings at the centre of the frame. The test compared the two sources in one scene. Absolute accuracy would need an independent measurement of the actual distance.
-
-In the final corner check, the app was asked for a distance to an object at the lower right. Both sources reported that they could not find the object in the requested corner and left the distance blank.
-
-### Focused tests on iPhone Simulator
-
-The checks ran on an **iPhone 17e Simulator with iOS 27.2**. Each row is the latest run for the listed checks.
-
-| Area | Passed | What was checked |
+| Test group | Passed | What it covered |
 | --- | ---: | --- |
-| Text reading | **39/39** | 36 unit tests and 3 screen tests, including reading a heading or a price and selecting a group of text. |
-| Distance and conversation recovery | **34/34** | Checked corner matching for distance requests and how the conversation recovers from errors. |
-| Selected-area summary | **1/1** | A screen-test rerun checked reading the top or bottom of a photo and then summarising the selected text. |
+| Unit tests | **322/322** | App logic, including text reading, printed details such as expiry dates, and answer speech. |
+| Selected interface tests | **3/3** | Choosing an area in the same photo after a follow-up, reading a price from OCR, and reading a prominent label heading. |
 
-## What changed in 4.0.0
+The interface tests cover the three workflows listed above on a simulated device.
 
-- **Take a photo or ask with your voice.** Tap the shutter to take a photo. Hold it to speak and release to send. The camera, photo picker and manual reading remain available during model preparation.
-- **Read and summarise a selected area.** LunaV can read supported event dates and opening hours from a photo and ask which area you mean when several match. Summaries keep the printed wording, times and quantities. The complete recognised text is available to review.
-- **Choose a distance point on the same photo.** If the app cannot match an object in a question, you can pick a point or use the left, centre or right shortcuts. When the question names a corner, the app only accepts matches in that corner.
-- **Adjust DA3 calibration.** You can change or reset the scale while keeping the original valid depth samples.
+## What changed in 4.1.0
+
+- **Ask for a specific detail.** You can ask for a printed price, expiry date, phone number, or opening time. If several areas match, say where to look, for example “on the right”. LunaV uses the same photo.
+- **Choose a text group as soon as it appears.** You can choose a group while labels such as “menu” or “sign” are still being added. Follow-up questions use the selected group.
+- **Read small print.** LunaV can try reading a smaller part of the original photo. If it cannot confirm a number, it asks for a closer photo.
+- **Summarise what is printed.** Ask for a topic or request a general summary of the selected area. The summary uses the text in the photo and says when the requested detail is missing.
+- **Listen to Thai and English in the same answer.** Printed numbers are kept. Reading can switch between Thai and English when both Apple system voices are installed.
+
+[Try reading a label or summarising a menu in the web demo](demo.html).

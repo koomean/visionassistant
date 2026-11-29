@@ -112,114 +112,66 @@
     <nav class="document-navigation" aria-label="เอกสาร" data-en-aria="Project documents"><a href="resources.html"><span data-en="All resources">เอกสารทั้งหมด</span></a><a href="demo.html"><span data-en="Try demo">ทดลองแอป</span></a><a href="lunavision-architecture.html"><span data-en="How LunaV works">แผนผังการทำงาน</span></a><a href="devices.html"><span data-en="Supported devices">อุปกรณ์ที่รองรับ</span></a><a href="project-status.html" aria-current="page"><span data-en="Project status">สถานะโครงการ</span></a><a href="licensing.html"><span data-en="Licensing">สิทธิการใช้งาน</span></a><a href="credits.html"><span data-en="Credits and sources">เครดิตและแหล่งที่มา</span></a></nav>
     <article class="document" data-document-language="th" lang="th">
 <h1 lang="th">สถานะโครงการ LunaV</h1>
-<p lang="th"><strong>LunaV 4.0.0 (บิลด์ 8)</strong> คือรุ่นปัจจุบันของแอปต้นแบบวิจัย ใช้กับ iOS 27.0 ขึ้นไป เผยแพร่ซอร์สโค้ดเมื่อ 29 พฤศจิกายน 2026 <a href="https://github.com/koomean/visionassistant/releases/tag/v4.0.0-source">ดูซอร์ส LunaV 4.0.0</a></p>
-<h2 lang="th">ผลทดสอบ LunaV 4.0.0</h2>
-<p lang="th">ผลด้านล่างมาจากการทดสอบ <strong>บิลด์ 8</strong> เมื่อ <strong>29 พฤศจิกายน 2026</strong></p>
-<h3 lang="th">ทดสอบระยะบน iPhone 14 Pro</h3>
-<p lang="th">ใช้ iPhone 14 Pro เครื่องเดียวที่รัน iOS 27.2.1 เพื่อเทียบ <strong>LiDAR</strong> กับ <strong>Depth Anything 3 Metric (DA3)</strong> แต่ละคู่ใช้ภาพจากกล้องหลังและตำแหน่งในภาพเดียวกัน ทั้งสองระบบใช้สเกล 1.0</p>
-<div class="document-table" role="region" tabindex="0" aria-label="ตาราง: ทดสอบระยะบน iPhone 14 Pro"><table><thead><tr>
-<th scope="col">สิ่งที่วัด</th>
-<th scope="col">LiDAR (ซม.)</th>
-<th scope="col">DA3 (ซม.)</th>
-</tr></thead><tbody>
-<tr>
-<td>เป้าหมายในภาพที่ 5</td>
-<td>290.0</td>
-<td>299.0</td>
-</tr>
-<tr>
-<td>กลางภาพ (มัธยฐาน)</td>
-<td>230.5</td>
-<td>230.0</td>
-</tr>
-</tbody></table></div>
-<p lang="th">แถวแรกวัดที่วัตถุเป้าหมายในภาพที่ 5 แถวที่สองใช้ค่ากลางจากการวัดที่กึ่งกลางภาพทั้งห้า การทดสอบนี้เปรียบเทียบสองระบบในฉากเดียว การประเมินความแม่นยำต้องมีระยะจริงที่วัดแยกไว้เป็นค่าอ้างอิง</p>
-<p lang="th">ในการทดสอบมุมภาพรอบสุดท้าย แอปได้รับคำถามเรื่องระยะถึงวัตถุที่มุมขวาล่าง ทั้งสองระบบแจ้งว่าไม่พบวัตถุในมุมที่ระบุและเว้นค่าระยะไว้</p>
-<h3 lang="th">ทดสอบเฉพาะส่วนบนเครื่องจำลอง iPhone</h3>
-<p lang="th">ใช้ <strong>เครื่องจำลอง iPhone 17e ที่รัน iOS 27.2</strong> แต่ละแถวแสดงผลจากรอบล่าสุดของหัวข้อนั้น</p>
-<div class="document-table" role="region" tabindex="0" aria-label="ตาราง: ทดสอบเฉพาะส่วนบนเครื่องจำลอง iPhone"><table><thead><tr>
-<th scope="col">หัวข้อ</th>
+<p lang="th"><strong>LunaV 4.1.0 (บิลด์ 9)</strong> คือบิลด์ปัจจุบันของแอปต้นแบบวิจัย ใช้กับ iOS 27.0 ขึ้นไป เผยแพร่ซอร์สโค้ดเมื่อ <strong>30 พฤศจิกายน 2026</strong> ตามเวลาไทย <a href="https://github.com/koomean/visionassistant/releases/tag/v4.1.0-source">ดูซอร์ส LunaV 4.1.0</a></p>
+<h2 lang="th">ผลทดสอบล่าสุด</h2>
+<p lang="th">ทดสอบบิลด์ 9 เมื่อ <strong>29 พฤศจิกายน 2026</strong> บน <strong>เครื่องจำลอง iPhone 17e ที่ใช้ iOS 27.2</strong> รอบล่าสุดผ่าน <strong>325 จาก 325 รายการ</strong></p>
+<div class="document-table" role="region" tabindex="0" aria-label="ตาราง: ผลทดสอบล่าสุด"><table><thead><tr>
+<th scope="col">ชุดทดสอบ</th>
 <th scope="col">ผ่าน</th>
 <th scope="col">สิ่งที่ตรวจ</th>
 </tr></thead><tbody>
 <tr>
-<td>อ่านข้อความ</td>
-<td><strong>39/39</strong></td>
-<td>ทดสอบการทำงานย่อย 36 รายการและทดสอบหน้าจอ 3 รายการ รวมการอ่านหัวข้อ ราคา และเลือกกลุ่มข้อความ</td>
+<td>การทำงานย่อย</td>
+<td><strong>322/322</strong></td>
+<td>การทำงานของแอป รวมถึงการอ่านข้อความ การหาข้อมูลที่พิมพ์ไว้ เช่น วันหมดอายุ และการอ่านออกเสียง</td>
 </tr>
 <tr>
-<td>ระยะและการกลับมาถามต่อ</td>
-<td><strong>34/34</strong></td>
-<td>ตรวจว่าจุดวัดอยู่ในมุมภาพที่ระบุ และบทสนทนากลับมาทำงานได้หลังเกิดข้อผิดพลาด</td>
-</tr>
-<tr>
-<td>สรุปข้อความเฉพาะส่วน</td>
-<td><strong>1/1</strong></td>
-<td>ทดสอบซ้ำบนหน้าจอว่าเลือกอ่านส่วนบนหรือล่างของภาพ แล้วสรุปเฉพาะข้อความที่เลือกได้</td>
+<td>หน้าจอที่เลือกทดสอบ</td>
+<td><strong>3/3</strong></td>
+<td>ระบุพื้นที่จากภาพเดิมเมื่อแอปถามกลับ อ่านราคาจากข้อความในภาพ และอ่านหัวฉลากเด่น</td>
 </tr>
 </tbody></table></div>
-<h2 lang="th">สิ่งที่เปลี่ยนใน 4.0.0</h2>
+<p lang="th">ผลทดสอบหน้าจอครอบคลุมสามกรณีที่ระบุไว้บนเครื่องจำลอง</p>
+<h2 lang="th">สิ่งที่เปลี่ยนใน 4.1.0</h2>
 <ul>
-<li lang="th"><strong>ถ่ายรูปหรือถามด้วยเสียง</strong> แตะชัตเตอร์เพื่อถ่ายรูป กดค้างเพื่อพูด แล้วปล่อยเพื่อส่งคำถาม ระหว่างเตรียมโมเดลยังเปิดกล้อง เลือกภาพ และสั่งอ่านข้อความจากภาพได้</li>
-<li lang="th"><strong>อ่านและสรุปเฉพาะส่วนที่เลือก</strong> แอปอ่านวันจัดงานหรือเวลาเปิดทำการจากภาพได้ในรูปแบบที่รองรับ ถ้ามีหลายรายการตรงกับคำถาม แอปจะถามว่าหมายถึงส่วนไหน สรุปคงถ้อยคำ เวลา และจำนวนจากต้นฉบับ ส่วนข้อความที่อ่านได้ทั้งหมดเปิดดูแยกได้</li>
-<li lang="th"><strong>เลือกจุดวัดระยะจากภาพเดิม</strong> หากแอปจับคู่วัตถุกับคำถามไม่ได้ ให้แตะเลือกจุดหรือใช้ทางลัดซ้าย กลาง ขวา ถ้าคำถามระบุมุมของภาพ แอปจะเลือกเฉพาะจุดในมุมนั้น</li>
-<li lang="th"><strong>ปรับเทียบระยะ DA3 ได้ใหม่</strong> เปลี่ยนหรือรีเซ็ตสเกลได้โดยเก็บข้อมูลระยะเดิมที่ใช้ได้ไว้</li>
+<li lang="th"><strong>ถามข้อมูลเฉพาะจุด</strong> ขอให้อ่านราคา วันหมดอายุ เบอร์โทร หรือเวลาเปิดร้านที่พิมพ์อยู่ในภาพ ถ้ามีหลายส่วนตรงกับคำถาม บอกตำแหน่งเพิ่มได้ เช่น «ด้านขวา» แล้วแอปจะใช้ภาพเดิม</li>
+<li lang="th"><strong>เลือกกลุ่มข้อความได้ทันทีที่แสดง</strong> เลือกกลุ่มได้ระหว่างรอป้ายกำกับ เช่น เมนูหรือป้าย คำถามต่อไปจะใช้กลุ่มที่เลือก</li>
+<li lang="th"><strong>ลองอ่านข้อความตัวเล็กอีกครั้ง</strong> แอปลองอ่านจากส่วนย่อยของภาพต้นฉบับได้ ถ้ายืนยันตัวเลขไม่ได้ แอปจะขอภาพที่ถ่ายใกล้ขึ้น</li>
+<li lang="th"><strong>สรุปจากข้อความในภาพ</strong> ขอให้สรุปเฉพาะเรื่องหรือสรุปทั้งหมดในพื้นที่ที่เลือก ถ้าหาข้อมูลที่ขอไม่เจอ แอปจะแจ้งให้ทราบ</li>
+<li lang="th"><strong>ฟังไทยและอังกฤษในคำตอบเดียว</strong> แอปคงตัวเลขตามต้นฉบับ และสลับภาษาอ่านได้เมื่อมีเสียงระบบของ Apple ทั้งสองภาษาบนเครื่อง</li>
 </ul>
+<p lang="th"><a href="demo.html">ลองอ่านฉลากหรือสรุปเมนูบนเดโม</a></p>
 </article><article class="document" data-document-language="en" lang="en">
 <h1>LunaV project status</h1>
-<p><strong>LunaV 4.0.0 (build 8)</strong> is the current research build. The app targets iOS 27.0 or later. The source was published on 29 November 2026. <a href="https://github.com/koomean/visionassistant/releases/tag/v4.0.0-source">Get the LunaV 4.0.0 source</a>.</p>
-<h2>Test results for 4.0.0</h2>
-<p>The runs below were recorded on <strong>29 November 2026</strong> for <strong>build 8</strong>.</p>
-<h3>Distance on iPhone 14 Pro</h3>
-<p>One iPhone 14 Pro running iOS 27.2.1 compared <strong>LiDAR</strong> and <strong>Depth Anything 3 Metric (DA3)</strong>. Each pair used the same rear-camera photo and the same point in that photo. Both sources used a scale of 1.0.</p>
-<div class="document-table" role="region" tabindex="0" aria-label="Distance on iPhone 14 Pro table"><table><thead><tr>
-<th scope="col">What was measured</th>
-<th scope="col">LiDAR (cm)</th>
-<th scope="col">DA3 (cm)</th>
-</tr></thead><tbody>
-<tr>
-<td>Photo 5 target</td>
-<td>290.0</td>
-<td>299.0</td>
-</tr>
-<tr>
-<td>Frame centre (median)</td>
-<td>230.5</td>
-<td>230.0</td>
-</tr>
-</tbody></table></div>
-<p>The first row measures the target in photo 5. The second shows the middle value from five readings at the centre of the frame. The test compared the two sources in one scene. Absolute accuracy would need an independent measurement of the actual distance.</p>
-<p>In the final corner check, the app was asked for a distance to an object at the lower right. Both sources reported that they could not find the object in the requested corner and left the distance blank.</p>
-<h3>Focused tests on iPhone Simulator</h3>
-<p>The checks ran on an <strong>iPhone 17e Simulator with iOS 27.2</strong>. Each row is the latest run for the listed checks.</p>
-<div class="document-table" role="region" tabindex="0" aria-label="Focused tests on iPhone Simulator table"><table><thead><tr>
-<th scope="col">Area</th>
+<p><strong>LunaV 4.1.0 (build 9)</strong> is the current research build and requires iOS 27.0 or later. The source was published on <strong>30 November 2026</strong> in Thailand. <a href="https://github.com/koomean/visionassistant/releases/tag/v4.1.0-source">Get the LunaV 4.1.0 source</a>.</p>
+<h2>Latest test results</h2>
+<p>Build 9 ran on an <strong>iPhone 17e Simulator with iOS 27.2</strong> on <strong>29 November 2026</strong>. The latest run passed <strong>325 of 325 tests</strong>.</p>
+<div class="document-table" role="region" tabindex="0" aria-label="Latest test results table"><table><thead><tr>
+<th scope="col">Test group</th>
 <th scope="col">Passed</th>
-<th scope="col">What was checked</th>
+<th scope="col">What it covered</th>
 </tr></thead><tbody>
 <tr>
-<td>Text reading</td>
-<td><strong>39/39</strong></td>
-<td>36 unit tests and 3 screen tests, including reading a heading or a price and selecting a group of text.</td>
+<td>Unit tests</td>
+<td><strong>322/322</strong></td>
+<td>App logic, including text reading, printed details such as expiry dates, and answer speech.</td>
 </tr>
 <tr>
-<td>Distance and conversation recovery</td>
-<td><strong>34/34</strong></td>
-<td>Checked corner matching for distance requests and how the conversation recovers from errors.</td>
-</tr>
-<tr>
-<td>Selected-area summary</td>
-<td><strong>1/1</strong></td>
-<td>A screen-test rerun checked reading the top or bottom of a photo and then summarising the selected text.</td>
+<td>Selected interface tests</td>
+<td><strong>3/3</strong></td>
+<td>Choosing an area in the same photo after a follow-up, reading a price from OCR, and reading a prominent label heading.</td>
 </tr>
 </tbody></table></div>
-<h2>What changed in 4.0.0</h2>
+<p>The interface tests cover the three workflows listed above on a simulated device.</p>
+<h2>What changed in 4.1.0</h2>
 <ul>
-<li><strong>Take a photo or ask with your voice.</strong> Tap the shutter to take a photo. Hold it to speak and release to send. The camera, photo picker and manual reading remain available during model preparation.</li>
-<li><strong>Read and summarise a selected area.</strong> LunaV can read supported event dates and opening hours from a photo and ask which area you mean when several match. Summaries keep the printed wording, times and quantities. The complete recognised text is available to review.</li>
-<li><strong>Choose a distance point on the same photo.</strong> If the app cannot match an object in a question, you can pick a point or use the left, centre or right shortcuts. When the question names a corner, the app only accepts matches in that corner.</li>
-<li><strong>Adjust DA3 calibration.</strong> You can change or reset the scale while keeping the original valid depth samples.</li>
+<li><strong>Ask for a specific detail.</strong> You can ask for a printed price, expiry date, phone number, or opening time. If several areas match, say where to look, for example “on the right”. LunaV uses the same photo.</li>
+<li><strong>Choose a text group as soon as it appears.</strong> You can choose a group while labels such as “menu” or “sign” are still being added. Follow-up questions use the selected group.</li>
+<li><strong>Read small print.</strong> LunaV can try reading a smaller part of the original photo. If it cannot confirm a number, it asks for a closer photo.</li>
+<li><strong>Summarise what is printed.</strong> Ask for a topic or request a general summary of the selected area. The summary uses the text in the photo and says when the requested detail is missing.</li>
+<li><strong>Listen to Thai and English in the same answer.</strong> Printed numbers are kept. Reading can switch between Thai and English when both Apple system voices are installed.</li>
 </ul>
+<p><a href="demo.html">Try reading a label or summarising a menu in the web demo</a>.</p>
 </article>
     <div class="document-source"><a href="docs/th/PROJECT-STATUS.md" data-document-original="PROJECT-STATUS.md" data-en="Read the English Markdown original">อ่านต้นฉบับ Markdown ภาษาไทย</a><span aria-hidden="true">·</span><a href="https://github.com/koomean/visionassistant/blob/main/docs/th/PROJECT-STATUS.md" data-document-github="PROJECT-STATUS.md" data-en="View document source on GitHub">ดูซอร์สเอกสารบน GitHub</a></div>
   </main>

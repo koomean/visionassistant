@@ -60,8 +60,6 @@
           posEn: 'Center · Left',
           rect: { x: 0.04, y: 0.14, w: 0.29, h: 0.74 },
           text: 'MENU\nFried rice 60\nTom yum 80\nTea 30',
-          summaryTh: 'เมนูอาหารมี 3 รายการ ได้แก่ ข้าวผัด (Fried rice) 60 บาท, ต้มยำ (Tom yum) 80 บาท และชา (Tea) 30 บาท',
-          summaryEn: 'Food menu with 3 items: Fried rice (60), Tom yum (80), and Tea (30).',
           depth: 1.10
         },
         {
@@ -73,8 +71,6 @@
           posEn: 'Top · Right',
           rect: { x: 0.39, y: 0.07, w: 0.49, h: 0.17 },
           text: 'OPEN\n9 AM - 8 PM',
-          summaryTh: 'ป้ายแจ้งเวลาเปิดทำการ ตั้งแต่ 9 โมงเช้า ถึง 2 ทุ่ม (9 AM - 8 PM)',
-          summaryEn: 'Sign indicating opening hours from 9 AM to 8 PM.',
           depth: 1.45
         },
         {
@@ -86,8 +82,6 @@
           posEn: 'Center',
           rect: { x: 0.41, y: 0.54, w: 0.18, h: 0.21 },
           text: 'SPRING\nWATER\n500 ml',
-          summaryTh: 'ฉลากขวดน้ำดื่ม (Spring Water) ปริมาตรสุทธิ 500 มิลลิลิตร',
-          summaryEn: 'Spring Water bottle label, net volume 500 ml.',
           depth: 0.72
         },
         {
@@ -99,8 +93,6 @@
           posEn: 'Center · Right',
           rect: { x: 0.70, y: 0.54, w: 0.18, h: 0.21 },
           text: 'ORANGE\nJUICE\n250 ml',
-          summaryTh: 'ฉลากขวดน้ำส้ม (Orange Juice) ปริมาตรสุทธิ 250 มิลลิลิตร',
-          summaryEn: 'Orange Juice bottle label, net volume 250 ml.',
           depth: 0.85
         }
       ],
@@ -242,8 +234,6 @@
           posEn: 'Top',
           rect: { x: 0.24, y: 0.08, w: 0.52, h: 0.25 },
           text: 'Meeting at 14:30\nRoom 402 · Design Review',
-          summaryTh: 'หน้าจอแจ้งเตือนนัดประชุมเวลา 14:30 น. ที่ห้อง 402 เรื่อง Design Review',
-          summaryEn: 'Screen reminder for a Design Review meeting at 14:30 in Room 402.',
           depth: 0.82
         },
         {
@@ -255,8 +245,6 @@
           posEn: 'Center',
           rect: { x: 0.41, y: 0.48, w: 0.18, h: 0.20 },
           text: 'DRINKING\nWATER\n600 ml',
-          summaryTh: 'ฉลากขวดน้ำดื่มตรงกลางโต๊ะ ขนาด 600 มิลลิลิตร',
-          summaryEn: 'Drinking water bottle label in the center, 600 ml.',
           depth: 0.68
         },
         {
@@ -268,8 +256,6 @@
           posEn: 'Center · Right',
           rect: { x: 0.68, y: 0.38, w: 0.24, h: 0.24 },
           text: 'VITAMIN C\n1000 mg\nวันละ 1 เม็ด หลังอาหารเช้า',
-          summaryTh: 'ฉลากวิตามินซี 1000 มิลลิกรัม รับประทานวันละ 1 เม็ด หลังอาหารเช้า',
-          summaryEn: 'Vitamin C 1000 mg label: take 1 tablet daily after breakfast.',
           depth: 0.62
         }
       ],
@@ -418,8 +404,6 @@
           posEn: 'Top',
           rect: { x: 0.06, y: 0.09, w: 0.88, h: 0.25 },
           text: 'ประชุมโครงการวันศุกร์ เวลา 10 โมง\nหัวข้อ: ทบทวนความคืบหน้าและแผนงาน\nให้นำรายงานโครงการมาด้วย',
-          summaryTh: 'นัดประชุมโครงการวันศุกร์ เวลา 10:00 น. เรื่องทบทวนความคืบหน้าและแผนงาน โดยให้นำรายงานโครงการมาด้วย',
-          summaryEn: 'Project meeting on Friday at 10 AM to review progress and plans; bring the project report.',
           depth: 0.42
         },
         {
@@ -431,8 +415,6 @@
           posEn: 'Bottom',
           rect: { x: 0.06, y: 0.68, w: 0.78, h: 0.18 },
           text: 'งบประมาณจัดงาน 9,000 บาท\nส่งเอกสารภายในวันจันทร์',
-          summaryTh: 'งบประมาณจัดงานอยู่ที่ 9,000 บาท และต้องส่งเอกสารภายในวันจันทร์',
-          summaryEn: 'The event budget is 9,000 THB and documents must be submitted by Monday.',
           depth: 0.40
         }
       ],
@@ -480,8 +462,6 @@
           posEn: 'Top · Left',
           rect: { x: 0.04, y: 0.05, w: 0.78, h: 0.08 },
           text: 'TOP: Meeting Friday at 10 AM',
-          summaryTh: 'นัดประชุมวันศุกร์ เวลา 10:00 น. (Meeting Friday at 10 AM)',
-          summaryEn: 'Meeting scheduled for Friday at 10 AM.',
           depth: 1.15
         },
         {
@@ -493,8 +473,6 @@
           posEn: 'Bottom',
           rect: { x: 0.04, y: 0.87, w: 0.84, h: 0.08 },
           text: 'BOTTOM: Bring the project report',
-          summaryTh: 'ให้นำรายงานโครงการมาด้วย (Bring the project report)',
-          summaryEn: 'Reminder to bring the project report.',
           depth: 1.10
         }
       ],
@@ -560,8 +538,6 @@
           posEn: 'Top',
           rect: { x: 0.30, y: 0.08, w: 0.40, h: 0.13 },
           text: 'ทางออก EXIT\nชั้น 2 · Floor 2',
-          summaryTh: 'ป้ายทางออก (EXIT) บริเวณชั้น 2',
-          summaryEn: 'EXIT sign on Floor 2.',
           depth: 2.40
         },
         {
@@ -573,8 +549,6 @@
           posEn: 'Center · Left',
           rect: { x: 0.06, y: 0.30, w: 0.28, h: 0.16 },
           text: 'ห้อง 204\nห้องปฏิบัติการวิจัย',
-          summaryTh: 'ป้ายหน้าห้อง 204 ห้องปฏิบัติการวิจัย',
-          summaryEn: 'Door plaque for Room 204, Research Laboratory.',
           depth: 1.15
         }
       ],
@@ -684,6 +658,7 @@
     photoAction: 'question', // 'question' | 'read' | 'summarize'
     region: { x: 0, y: 0, w: 1, h: 1 },
     selectedSourceId: null,
+    pendingTextRequest: null,
     distancePoint: { x: 0.5, y: 0.58 },
     messages: [],
     currentTranscript: '',
@@ -808,6 +783,10 @@
       chooseCenter: 'เลือกจุดกลางภาพ',
       metersUnit: 'เมตร',
       summarizeGroup: 'สรุปกลุ่มนี้',
+      chooseTextSource: 'พบหลายกลุ่มข้อความที่ตรงกับคำถาม ต้องการให้ใช้กลุ่มไหน?',
+      missingText: 'ไม่พบข้อความที่ตรงกับคำขอในส่วนที่เลือก',
+      chooseDistancePoint: 'เลือกจุดวัดจากภาพนี้',
+      missingDistanceTarget: 'ยังระบุจุดวัดของวัตถุที่ถามไม่ได้ ลองเลือกจุดจากภาพนี้',
       copyBtn: 'คัดลอก',
       copiedBtn: 'คัดลอกแล้ว'
     },
@@ -919,6 +898,10 @@
       chooseCenter: 'Choose the center point',
       metersUnit: 'meters',
       summarizeGroup: 'Summarize this group',
+      chooseTextSource: 'Several text groups match. Which one should I use?',
+      missingText: 'I couldn’t find text that matches your request in this area.',
+      chooseDistancePoint: 'Choose a point on this photo',
+      missingDistanceTarget: 'I couldn’t identify a point for the requested object. Try choosing a point on this photo.',
       copyBtn: 'Copy',
       copiedBtn: 'Copied'
     }
@@ -973,41 +956,55 @@
     }
   }
 
+  let speechRun = 0;
+
+  function showSpeaking(speaking) {
+    state.isSpeaking = speaking;
+    const island = document.getElementById('dynamic-island');
+    island?.classList.toggle('is-speaking', speaking);
+    if (!state.isListening) island?.classList.toggle('is-active', speaking);
+    const stopBtn = document.getElementById('stopAnswerSpeech');
+    if (stopBtn) stopBtn.hidden = !speaking;
+    updateCameraStatus();
+  }
+
   function speakAnswer(text) {
-    if (!state.ttsEnabled || !('speechSynthesis' in window) || !text) return;
-    try {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text.replace(/\[.*?\]/g, ''));
-      const hasThai = /[\u0E00-\u0E7F]/.test(text);
-      utter.lang = hasThai ? 'th-TH' : 'en-US';
-      utter.rate = 1.02;
-      const di = document.getElementById('dynamic-island');
-      const stopBtn = document.getElementById('stopAnswerSpeech');
-      utter.onstart = () => {
-        state.isSpeaking = true;
-        di?.classList.add('is-active', 'is-speaking');
-        if (stopBtn) stopBtn.hidden = false;
-        updateCameraStatus();
-      };
-      utter.onend = utter.onerror = () => {
-        state.isSpeaking = false;
-        di?.classList.remove('is-active', 'is-speaking');
-        if (stopBtn) stopBtn.hidden = true;
-        updateCameraStatus();
-      };
-      window.speechSynthesis.speak(utter);
-    } catch { /* ignore */ }
+    if (!state.ttsEnabled || !('speechSynthesis' in window) || !text?.trim()) return;
+    stopSpeaking();
+    const run = speechRun;
+    const lines = text.split('\n').filter(line => line.trim());
+    let language = state.appLang === 'th' ? 'th-TH' : 'en-US';
+    let index = 0;
+    const next = () => {
+      if (run !== speechRun) return;
+      if (index === lines.length) {
+        showSpeaking(false);
+        return;
+      }
+      const line = lines[index++];
+      if (/\p{Script=Thai}/u.test(line)) language = 'th-TH';
+      else if (/[A-Za-z]/.test(line)) language = 'en-US';
+      try {
+        const utterance = new SpeechSynthesisUtterance(line);
+        utterance.lang = language;
+        utterance.rate = 1.02;
+        utterance.onstart = () => { if (run === speechRun) showSpeaking(true); };
+        utterance.onend = next;
+        utterance.onerror = () => { if (run === speechRun) showSpeaking(false); };
+        window.speechSynthesis.speak(utterance);
+      } catch {
+        showSpeaking(false);
+      }
+    };
+    next();
   }
 
   function stopSpeaking() {
+    speechRun++;
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
     }
-    state.isSpeaking = false;
-    document.getElementById('dynamic-island')?.classList.remove('is-active', 'is-speaking');
-    const stopBtn = document.getElementById('stopAnswerSpeech');
-    if (stopBtn) stopBtn.hidden = true;
-    updateCameraStatus();
+    showSpeaking(false);
   }
 
   /* ==========================================================================
@@ -1113,6 +1110,143 @@
     return `${kind} ${src.id + 1} · ${pos}`;
   }
 
+  function selectedTextSources() {
+    const sources = currentScene().sources;
+    const { x, y, w, h } = state.region;
+    if (state.selectedSourceId !== null) {
+      return sources.filter(source => source.id === state.selectedSourceId);
+    }
+    return sources.filter(({ rect }) => {
+      const centerX = rect.x + rect.w / 2;
+      const centerY = rect.y + rect.h / 2;
+      return centerX >= x && centerX <= x + w && centerY >= y && centerY <= y + h;
+    });
+  }
+
+  function areaMentioned(question) {
+    const horizontal = /ซ้าย|\bleft\b/i.test(question) ? 'left'
+      : /ขวา|\bright\b/i.test(question) ? 'right' : null;
+    const vertical = /ด้านบน|ส่วนบน|บน(?:ของ)?(?:ภาพ|รูป|ซ้าย|ขวา)|(?:ซ้าย|ขวา)บน|\b(?:top|upper)\b/i.test(question) ? 'top'
+      : /ด้านล่าง|ส่วนล่าง|ล่าง(?:ของ)?(?:ภาพ|รูป|ซ้าย|ขวา)|(?:ซ้าย|ขวา)ล่าง|\b(?:bottom|lower)\b/i.test(question) ? 'bottom' : null;
+    if (horizontal || vertical) return { horizontal, vertical };
+    return /ตรงกลาง|กึ่งกลาง|\b(?:cent(?:er|re)|middle)\b/i.test(question) ? { center: true } : null;
+  }
+
+  function sourceInArea({ rect }, area) {
+    const x = rect.x + rect.w / 2;
+    const y = rect.y + rect.h / 2;
+    if (area.center) return x >= .34 && x <= .66 && y >= .34 && y <= .66;
+    if (area.horizontal === 'left' && x >= .5) return false;
+    if (area.horizontal === 'right' && x <= .5) return false;
+    if (area.vertical === 'top' && y >= .5) return false;
+    return area.vertical !== 'bottom' || y >= .5;
+  }
+
+  const TEXT_KINDS = [
+    { pattern: /เมนู|\bmenu\b/i, kind: 'menu' },
+    { pattern: /ฉลาก|\blabel\b/i, kind: 'label' },
+    { pattern: /หน้าจอ|\b(?:screen|display)\b/i, kind: 'screen' },
+    { pattern: /เอกสาร|\b(?:document|form)\b/i, kind: 'document' },
+    { pattern: /ป้าย|\bsign\b/i, kind: 'sign' }
+  ];
+
+  const TEXT_FIELDS = [
+    { request: /ปริมาตร|กี่มิลลิลิตร|กี่มิลลิกรัม|\b(?:volume|how many m[lg])\b/i, line: /\d+\s*(?:ml|mg)\b/i },
+    { request: /หมดอายุ|\b(?:expir\w*|best before)\b/i, line: /หมดอายุ|\b(?:EXP|expiry|expiration|best before)\b/i },
+    { request: /เบอร์โทร|โทรศัพท์|\b(?:phone|telephone)(?: number)?\b/i, line: /โทร|(?:\+?66|0)[\s-]?\d{1,2}[\s-]?\d{3,4}[\s-]?\d{4}|\b(?:phone|tel)\b/i },
+    { request: /งบ(?:ประมาณ|จัดงาน)|\bbudget\b/i, line: /งบประมาณ|\bbudget\b/i },
+    { request: /ราคา|กี่บาท|\b(?:price|cost|how much)\b/i, line: /\b(?:fried rice|tom yum|tea)\b.*\d\s*$/i, price: true },
+    { request: /เปิดและปิด|\bopen(?:s|ing)?\s+and\s+clos(?:e|es|ing)\b/i,
+      line: /\b\d+(?::\d+)?\s*(?:AM|PM)\b.*[-–].*\b\d+(?::\d+)?\s*(?:AM|PM)\b/i },
+    { request: /ปิดกี่โมง|เวลาปิด|\b(?:clos(?:e|es|ing) time|(?:when|what time).*\bclos(?:e|es))\b/i,
+      line: /\b\d+(?::\d+)?\s*(?:AM|PM)\b.*[-–].*\b\d+(?::\d+)?\s*(?:AM|PM)\b/i, endpoint: true },
+    { request: /เวลาเปิด|เปิดกี่โมง|\b(?:opening hours|open(?:ing)? time|(?:when|what time).*\bopens?)\b/i,
+      line: /\b\d+(?::\d+)?\s*(?:AM|PM)\b.*[-–].*\b\d+(?::\d+)?\s*(?:AM|PM)\b/i },
+    { request: /วันไหน|วันอะไร|\bwhat day\b/i,
+      line: /ประชุม|ส่งเอกสาร|\b(?:meeting|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/i,
+      value: /วัน(?:จันทร์|อังคาร|พุธ|พฤหัสบดี|ศุกร์|เสาร์|อาทิตย์)|\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/i },
+    { request: /กี่โมง|เวลา|\b(?:what time|when)\b/i,
+      line: /ประชุม|ส่งเอกสาร|\b(?:meeting|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/i }
+  ];
+
+  function textRequest(question) {
+    const kind = TEXT_KINDS.find(item => item.pattern.test(question))?.kind;
+    const area = areaMentioned(question);
+    if (/สรุป|\bsummari[sz]e\b|\b(?:general|overall) summary\b/i.test(question)) {
+      const focus = question.match(/(?:เน้น|เกี่ยวกับ|\bfocus(?:ing)? on\b|\babout\b)\s+(.+?)\s*[?.!]?$/i)?.[1] || '';
+      return { mode: 'summarize', kind, area, focus };
+    }
+    const field = TEXT_FIELDS.find(item => item.request.test(question));
+    if (field) return { mode: 'field', kind, area, field, question };
+    if (!/อ่าน|\bread\b|(?:เขียน|ระบุ)ว่าอะไร|\bwhat does .+ say\b/i.test(question)) return null;
+    const all = /ทั้งหมด|ให้หมด|ทุกบรรทัด|ทั้งภาพ|\b(?:all|everything|whole photo|entire photo)\b/i.test(question);
+    return { mode: all || area || !kind ? 'read' : 'heading', kind, area };
+  }
+
+  function sourceText(sources) {
+    return sources.map(source => source.text).join('\n\n');
+  }
+
+  function extractSummary(sources, focus) {
+    const query = focus.trim().toLowerCase().replace(/^(?:สรุป(?:ทั่วไป|ภาพรวม|ทั้งหมด)|(?:general|overall) summary)$/i, '');
+    const groups = sources.map(source => {
+      const lines = source.text.split('\n');
+      if (!query) return lines;
+      const matches = lines.filter(line => line.toLowerCase().includes(query));
+      return matches.length ? [...new Set([lines[0], ...matches])] : [];
+    }).filter(lines => lines.length);
+    return groups.map(lines => lines.slice(0, Math.max(2, Math.floor(12 / groups.length))).join('\n'))
+      .join('\n\n');
+  }
+
+  function readTextRequest(request, sources) {
+    if (request.kind) {
+      sources = sources.filter(source => request.kind === 'label'
+        ? source.kind.endsWith('_label') : source.kind === request.kind);
+    }
+    if (request.area) sources = sources.filter(source => sourceInArea(source, request.area));
+
+    let readings = sources.map(source => {
+      if (request.mode === 'heading') {
+        const heading = source.text.split('\n').filter(line => /^[A-Z\s]+$/.test(line));
+        return { source, text: heading.join(' ') || source.text.split('\n')[0] };
+      }
+      if (request.mode !== 'field') return { source, text: source.text };
+      const { field, question } = request;
+      let lines = source.text.split('\n').filter(line => field.line.test(line));
+      if (field.price) {
+        const item = /ข้าวผัด|fried rice/i.test(question) ? /^Fried rice\b/ : /ต้มยำ|tom yum/i.test(question) ? /^Tom yum\b/
+          : /ชา|\btea\b/i.test(question) ? /^Tea\b/ : null;
+        if (item) lines = lines.filter(line => item.test(line));
+        if (lines.length > 1) {
+          return { source, text: '', needsItem: true };
+        }
+        lines = lines.map(line => line.match(/\d+\s*$/)?.[0] || line);
+      }
+      if (field.endpoint) {
+        lines = lines.map(line => line.match(/\b\d+(?::\d+)?\s*(?:AM|PM)\s*$/i)?.[0] || line);
+      }
+      if (field.value) lines = lines.map(line => line.match(field.value)?.[0]).filter(Boolean);
+      return { source, text: lines.join('\n') };
+    });
+    if (readings.some(reading => reading.needsItem)) {
+      return { text: state.appLang === 'en'
+        ? 'I found several prices. Say which item to read.' : 'พบหลายราคา ลองระบุชื่อรายการที่ต้องการอ่าน' };
+    }
+    readings = readings.filter(reading => reading.text);
+    const matched = readings.map(reading => reading.source);
+    if (readings.length > 1 && (request.mode === 'heading' || request.mode === 'field' || request.kind)) {
+      state.pendingTextRequest = { request, sources: matched };
+      return { text: t().chooseTextSource, choices: matched };
+    }
+    if (!readings.length) return { text: t().missingText };
+    if (request.mode === 'summarize') {
+      return { action: 'summarize', text: extractSummary(matched, request.focus) || t().missingText, sourceText: sourceText(matched) };
+    }
+    if (request.mode === 'read') return { action: 'read', text: sourceText(matched), sources: matched };
+    return { text: readings[0].text };
+  }
+
   function sampleDepthAtPoint(pt) {
     const scene = currentScene();
     for (const obj of scene.objects || []) {
@@ -1162,11 +1296,34 @@
       : `${subjectTh}อยู่ห่างกล้องประมาณ ${valTh} ในการจำลอง LiDAR`;
   }
 
-  function evaluateQuestion(rawQuestion) {
+  function evaluateQuestion(rawQuestion, sourceChoice) {
     const q = (rawQuestion || '').trim();
     const qLower = q.toLowerCase();
     const scene = currentScene();
     const isEn = state.appLang === 'en' || /^[a-z0-9\s?.,'"!-]+$/i.test(q);
+
+    const pending = state.pendingTextRequest;
+    state.pendingTextRequest = null;
+    if (pending) {
+      const choice = pending.sources.find(source => source.id === sourceChoice);
+      const followUpArea = /^(?:เอา)?(?:อันที่|ฉลาก|ป้าย|กลุ่ม)?\s*(?:(?:ด้าน|ส่วน)?(?:ซ้าย|ขวา|บน|ล่าง)|ตรงกลาง|กึ่งกลาง)(?:\s*(?:ครับ|ค่ะ))?[.!?]*$|^(?:the\s+)?(?:one\s+)?(?:on\s+the\s+|at\s+the\s+)?(?:left|right|top|bottom|center|centre|middle)(?:\s+one)?[.!?]*$/i.test(q)
+        ? areaMentioned(q) || { vertical: /บน/.test(q) ? 'top' : 'bottom' }
+        : null;
+      if (choice || followUpArea) {
+        setActivePipelineStage('vision');
+        const candidates = choice ? [choice] : pending.sources.filter(source => sourceInArea(source, followUpArea));
+        if (!candidates.length) {
+          state.pendingTextRequest = pending;
+          return { text: t().missingText, choices: pending.sources };
+        }
+        if (candidates.length === 1) {
+          state.selectedSourceId = candidates[0].id;
+          state.region = { ...candidates[0].rect };
+          updateRegionLabels();
+        }
+        return readTextRequest({ ...pending.request, area: null }, candidates);
+      }
+    }
 
     // 1. Nearby Object Finder (NearbyObjectFinder.swift)
     const isFinder = /ช่วยหา|หา.*อยู่ไหน|อยู่ตรงไหน|help me find|where is|find my|find the/i.test(qLower);
@@ -1202,92 +1359,29 @@
     if (isDistance) {
       setActivePipelineStage('vision');
       const inCm = /เซน|cm|centimeter/i.test(qLower);
-      const matched = findNamedObject(qLower, scene.objects || []) || (scene.objects || [])[0];
-      if (matched) {
-        state.distancePoint = { ...matched.point };
-        return {
-          text: formatDistanceAnswer(matched.nameTh, matched.nameEn, matched.depth, inCm),
-          distance: { point: matched.point, label: isEn ? matched.nameEn : matched.nameTh }
-        };
+      const matched = findNamedObject(qLower, scene.objects || []);
+      const corner = /มุม\s*(?:ซ้าย\s*บน|ขวา\s*บน|ซ้าย\s*ล่าง|ขวา\s*ล่าง|บน\s*ซ้าย|บน\s*ขวา|ล่าง\s*ซ้าย|ล่าง\s*ขวา)|\b(?:top|upper|bottom|lower)[ -](?:left|right)\s+corner\b/i.exec(q)?.[0];
+      const requestedArea = corner ? areaMentioned(corner) : null;
+      const withinCorner = !requestedArea || matched && (
+        (requestedArea.horizontal === 'left' ? matched.point.x <= .25 : matched.point.x >= .75) &&
+        (requestedArea.vertical === 'top' ? matched.point.y <= .25 : matched.point.y >= .75)
+      );
+      if (!matched || !withinCorner) {
+        return { text: t().missingDistanceTarget, choosePoint: true };
       }
-      const centerSample = sampleDepthAtPoint({ x: 0.5, y: 0.5 });
+      state.distancePoint = { ...matched.point };
       return {
-        text: formatDistanceAnswer('พื้นผิวตรงกลางภาพ', 'The center surface', centerSample.meters, inCm),
-        distance: { point: { x: 0.5, y: 0.5 }, label: isEn ? 'Center point' : 'จุดกึ่งกลางภาพ' }
+        text: formatDistanceAnswer(matched.nameTh, matched.nameEn, matched.depth, inCm),
+        distance: { point: matched.point, label: isEn ? matched.nameEn : matched.nameTh }
       };
     }
 
-    // 3. Targeted OCR Reading (TargetedTextReading.swift)
-    if (/ราคา|กี่บาท|price|cost|how much/i.test(qLower)) {
+    // 3. Read from the fixture's printed text.
+    const request = textRequest(q);
+    if (request) {
       setActivePipelineStage('vision');
-      if (scene.id === 'cafe') {
-        const name = /ข้าวผัด|fried rice/i.test(q) ? 'Fried rice'
-          : /ต้มยำ|tom yum/i.test(q) ? 'Tom yum'
-          : /(?:ราคาชา|ของชา|\btea\b)/i.test(q) ? 'Tea' : null;
-        const row = scene.sources.find(source => source.kind === 'menu')?.text.split('\n')
-          .find(line => name && line.startsWith(name + ' '));
-        return { text: row ? (isEn ? `Price ${row.split(' ').at(-1)}` : `ราคา ${row.split(' ').at(-1)}`)
-          : (isEn ? 'I found several prices. Say which item to read.' : 'พบหลายราคา ลองระบุชื่อรายการที่ต้องการอ่าน') };
-      }
-      if (scene.id === 'document') {
-        return {
-          text: isEn
-            ? 'From the bottom section of the document: Event budget 9,000 THB.'
-            : 'จากเอกสารส่วนล่าง: งบประมาณจัดงาน 9,000 บาท'
-        };
-      }
-    }
-
-    if (/กี่โมง|เวลา|เปิด|ปิด|time|hour|open|when/i.test(qLower)) {
-      setActivePipelineStage('vision');
-      if (scene.id === 'cafe') {
-        return {
-          text: isEn
-            ? 'The sign at the top right reads: OPEN 9 AM - 8 PM.'
-            : 'ป้ายด้านขวาบนระบุเวลาเปิดทำการ: OPEN 9 AM - 8 PM (9 โมงเช้า ถึง 2 ทุ่ม)'
-        };
-      }
-      if (scene.id === 'document') {
-        return {
-          text: isEn
-            ? 'Meeting on Friday at 10 AM; submit documents by Monday.'
-            : 'ประชุมโครงการวันศุกร์ เวลา 10 โมง และส่งเอกสารภายในวันจันทร์'
-        };
-      }
-      if (scene.id === 'desk') {
-        return {
-          text: isEn
-            ? 'The laptop screen shows: Meeting at 14:30 · Room 402.'
-            : 'หน้าจอโน้ตบุ๊กระบุ: Meeting at 14:30 · Room 402'
-        };
-      }
-      if (scene.id === 'simulator') {
-        return {
-          text: 'TOP: Meeting Friday at 10 AM'
-        };
-      }
-    }
-
-    if (/งบประมาณ|budget/i.test(qLower)) {
-      setActivePipelineStage('vision');
-      if (scene.id === 'document') {
-        return {
-          text: isEn
-            ? 'The document states: Event budget 9,000 THB (submit documents by Monday).'
-            : 'เอกสารระบุว่า: งบประมาณจัดงาน 9,000 บาท (ส่งเอกสารภายในวันจันทร์)'
-        };
-      }
-      return {
-        text: isEn
-          ? 'No budget figure appears in this photo. Switch to the “Project meeting notice” scene to test reading the 9,000 THB budget.'
-          : 'ไม่พบตัวเลขงบประมาณในภาพนี้ ลองสลับไปที่ฉาก “เอกสารนัดประชุมโครงการ” เพื่อทดสอบอ่านงบประมาณ 9,000 บาท'
-      };
-    }
-
-    if (/อ่านข้อความ|read text|อ่านทั้งหมด/i.test(qLower)) {
-      setActivePipelineStage('vision');
-      const formatted = (scene.sources || []).map(s => `[${getSourceTitle(s)}]\n${s.text}`).join('\n\n');
-      return { text: formatted || (isEn ? 'No text detected.' : 'ไม่พบข้อความในภาพ') };
+      const whole = /ทั้งภาพ|ทั้งรูป|\b(?:whole|entire|full)\s+(?:photo|image|picture)\b/i.test(q);
+      return readTextRequest(request, whole ? scene.sources : selectedTextSources());
     }
 
     // 4. General Visual Q&A (Qwen3-VL-2B-Instruct)
@@ -1349,7 +1443,7 @@
     if (workRow) workRow.hidden = !state.isWorking;
   }
 
-  function runQuestionTurn(questionText, openConvAfter = false) {
+  function runQuestionTurn(questionText, openConvAfter = false, sourceChoice = null) {
     if (isMediaPreview()) return;
     cancelShutterHold();
     clearTimeout(state.answerTimer);
@@ -1364,7 +1458,7 @@
 
     state.answerTimer = setTimeout(() => {
       state.answerTimer = null;
-      const result = evaluateQuestion(q);
+      const result = evaluateQuestion(q, sourceChoice);
       state.isWorking = false;
       state.currentAnswer = result.text;
 
@@ -1381,8 +1475,7 @@
       state.messages.push({
         isUser: false,
         action: 'question',
-        text: result.text,
-        distance: result.distance || null
+        ...result
       });
 
       renderConversationMessages();
@@ -1395,7 +1488,7 @@
       }
       speakAnswer(result.text);
 
-      if (openConvAfter) {
+      if (openConvAfter || result.action === 'summarize' || result.choices || result.choosePoint) {
         openSheet('conversation');
       }
     }, 360);
@@ -1414,19 +1507,8 @@
       return;
     }
 
-    // Filter sources by selected source or region
-    let sources = scene.sources || [];
-    if (state.selectedSourceId !== null && sources[state.selectedSourceId]) {
-      sources = [sources[state.selectedSourceId]];
-    } else if (state.region.w < 0.95 || state.region.h < 0.95) {
-      sources = sources.filter(s => {
-        const cx = s.rect.x + s.rect.w / 2;
-        const cy = s.rect.y + s.rect.h / 2;
-        return cx >= state.region.x && cx <= state.region.x + state.region.w &&
-               cy >= state.region.y && cy <= state.region.y + state.region.h;
-      });
-      if (!sources.length) sources = scene.sources || [];
-    }
+    state.pendingTextRequest = null;
+    const sources = selectedTextSources();
 
     const regionTitle = state.selectedSourceId !== null && scene.sources[state.selectedSourceId]
       ? getSourceTitle(scene.sources[state.selectedSourceId])
@@ -1439,7 +1521,7 @@
         text: L.modeRead,
         regionTitle
       });
-      const combined = sources.map(s => `[${getSourceTitle(s)}]\n${s.text}`).join('\n\n');
+      const combined = sourceText(sources) || L.missingText;
       state.messages.push({
         isUser: false,
         action: 'read',
@@ -1455,7 +1537,7 @@
     }
 
     if (state.photoAction === 'summarize') {
-      setActivePipelineStage('qwen');
+      setActivePipelineStage('vision');
       const focusNote = input?.value.trim();
       if (input) input.value = '';
       state.messages.push({
@@ -1463,11 +1545,8 @@
         text: focusNote ? `${L.modeSummarize}: ${focusNote}` : L.modeSummarize,
         regionTitle
       });
-      const isEn = state.appLang === 'en';
-      const summaryText = sources.length === 1
-        ? (isEn ? sources[0].summaryEn : sources[0].summaryTh)
-        : (isEn ? scene.summaryEn : scene.summaryTh);
-      const rawSource = sources.map(s => `[${getSourceTitle(s)}]\n${s.text}`).join('\n\n');
+      const summaryText = extractSummary(sources, focusNote || '') || L.missingText;
+      const rawSource = sourceText(sources);
       state.messages.push({
         isUser: false,
         action: 'summarize',
@@ -1579,6 +1658,26 @@
           body.textContent = msg.sourceText;
           det.append(sum, body);
           row.appendChild(det);
+        }
+
+        if (msg.choices && msg.choices === state.pendingTextRequest?.sources) {
+          msg.choices.forEach(source => {
+            const choose = document.createElement('button');
+            choose.type = 'button';
+            choose.className = 'chat-mini-btn';
+            choose.textContent = getSourceTitle(source);
+            choose.addEventListener('click', () => runQuestionTurn(getSourceTitle(source), true, source.id));
+            row.appendChild(choose);
+          });
+        }
+
+        if (msg.choosePoint) {
+          const choose = document.createElement('button');
+          choose.type = 'button';
+          choose.className = 'chat-mini-btn';
+          choose.textContent = L.chooseDistancePoint;
+          choose.addEventListener('click', () => openSheet('distance'));
+          row.appendChild(choose);
         }
 
         const copyBtn = document.createElement('button');
@@ -1888,6 +1987,9 @@
     setTxt('dist-sheet-heading', L.tapObjectDist);
     setTxt('distanceCenter', L.chooseCenter);
     setTxt('closePerformance', L.done);
+    setTxt('pf-mod-note', state.appLang === 'en'
+      ? 'The vision model answers questions about photos. Reading and summaries use the text OCR finds.'
+      : 'โมเดลช่วยตอบคำถามจากภาพ ส่วนการอ่านและสรุปข้อความใช้ข้อมูลที่ OCR อ่านได้');
     setTxt('ab-back-lbl', L.back);
 
     updateRegionLabels();
@@ -2018,6 +2120,7 @@
 
     if (heldMs < 240 && !state.isListening) {
       // Short tap: capture only
+      state.pendingTextRequest = null;
       state.hasCapturedPhoto = true;
       state.isListening = false;
       const voiceStatus = document.getElementById('voiceStatus');
@@ -2079,7 +2182,11 @@
   document.getElementById('cameraSettings')?.addEventListener('click', () => openSheet('settings'));
   document.getElementById('closeSettings')?.addEventListener('click', () => openSheet('camera'));
   document.getElementById('btn-open-conv-inline')?.addEventListener('click', () => openSheet('conversation'));
-  document.getElementById('retake')?.addEventListener('click', () => openSheet('camera'));
+  document.getElementById('retake')?.addEventListener('click', () => {
+    state.pendingTextRequest = null;
+    stopSpeaking();
+    openSheet('camera');
+  });
   document.getElementById('conv-perf-btn')?.addEventListener('click', () => openSheet('performance'));
   document.getElementById('cameraPerformance')?.addEventListener('click', () => openSheet('performance'));
   document.getElementById('closePerformance')?.addEventListener('click', () => openSheet('camera'));
@@ -2129,6 +2236,7 @@
     state.currentTranscript = '';
     state.currentAnswer = '';
     state.selectedSourceId = null;
+    state.pendingTextRequest = null;
     state.region = { x: 0, y: 0, w: 1, h: 1 };
     stopSpeaking();
     updateRegionLabels();
@@ -2368,6 +2476,7 @@
     state.customImage = null;
     state.cameraError = false;
     state.selectedSourceId = null;
+    state.pendingTextRequest = null;
     state.region = { x: 0, y: 0, w: 1, h: 1 };
     if (shouldClear) clearAllContext();
     if (sceneId === 'walkway') {
@@ -2413,9 +2522,10 @@
       let scene = state.sceneId;
       if (/กุญแจ|keys/i.test(prompt)) scene = 'desk';
       else if (/งบประมาณ|budget/i.test(prompt)) scene = 'document';
-      else if (/น้ำส้ม|orange|เมนู|menu|เวลาเปิด|opening|ราคา|price|ขวด|bottles?/i.test(prompt)) scene = 'cafe';
+      else if (/น้ำส้ม|orange|เมนู|menu|เวลาเปิด|opening|ราคา|price|ขวด|bottles?|ฉลาก|\blabel\b/i.test(prompt)) scene = 'cafe';
       selectScene(scene);
 
+      setPhotoAction('question');
       openSheet('camera');
       runQuestionTurn(prompt, false);
       scrollToPhoneOnMobile();

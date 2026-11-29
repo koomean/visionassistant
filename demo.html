@@ -64,7 +64,7 @@
   <link rel="stylesheet" href="demo.css?v=luna-20261111-demo-redesign">
   <script src="site-shell.js?v=luna-20261118-moon-return" defer></script>
   <script src="docs-language.js?v=luna-20261031-nav" defer></script>
-  <script src="demo.js?v=luna-20261117-plain-language" defer></script>
+  <script src="demo.js?v=luna-20261130-v410" defer></script>
   <title data-title-th="ทดลองแอป — LunaV" data-title-en="Web Demo — LunaV">ทดลองแอป — LunaV</title>
 </head>
 <body class="demo-page">
@@ -131,9 +131,9 @@
   <main class="demo-main" id="main">
     <div class="wrap demo-workspace">
       <header class="demo-intro">
-        <p class="demo-edition"><span class="tiny-orbit" aria-hidden="true"></span><span data-en="Web demo">ทดลองบนเว็บ</span><span class="demo-version">3.2.1</span></p>
+        <p class="demo-edition"><span class="tiny-orbit" aria-hidden="true"></span><span data-en="Web demo">ทดลองบนเว็บ</span><span class="demo-version">4.1.0</span></p>
         <h1 data-en="Try LunaV">ลองใช้ LunaV</h1>
-        <p class="demo-lead" data-en="Choose a sample photo, then try a question or read text in the image.">เลือกภาพตัวอย่าง แล้วลองถามหรือให้อ่านข้อความในภาพ</p>
+        <p class="demo-lead" data-en="Try the café photo. Ask LunaV to read a label or summarise the menu.">ลองใช้ภาพร้านกาแฟ แล้วขอให้ LunaV อ่านฉลากหรือสรุปเมนู</p>
         <p class="demo-scope" id="demo-scope" data-en="Answers are simulated from sample scenes. Your camera and photos are for preview.">คำตอบจำลองอิงจากภาพตัวอย่าง คุณเปิดกล้องหรือเลือกรูปของตัวเองมาดูได้</p>
       </header>
 
@@ -664,7 +664,7 @@
                         <div class="labeled-row"><span id="pf-mod-name">ชื่อ</span><strong>Qwen3-VL-2B-Instruct</strong></div>
                         <div class="labeled-row"><span id="pf-mod-quant">น้ำหนักภาษา</span><strong>4-bit · group 64</strong></div>
                         <div class="labeled-row"><span id="pf-mod-run">ประมวลผล</span><strong>MLX · Metal GPU</strong></div>
-                        <p class="settings-footnote" id="pf-mod-note">ความละเอียดปรับตามเครื่อง ถามภาพตอบสั้น ส่วนอ่านข้อความใช้ OCR บนเครื่องและสรุปด้วยโมเดล</p>
+                        <p class="settings-footnote" id="pf-mod-note">โมเดลช่วยตอบคำถามจากภาพ ส่วนการอ่านและสรุปข้อความใช้ข้อมูลที่ OCR อ่านได้</p>
                       </div>
                     </div>
                     <div class="settings-group">
@@ -694,9 +694,9 @@
                       <div class="settings-brand-name">LunaV<span>.</span></div>
                     </div>
                     <div class="settings-panel">
-                      <div class="labeled-row"><span id="ab-ver-lbl">เวอร์ชันแอป</span><strong class="mono" id="aboutVersion">3.2.1</strong></div>
+                      <div class="labeled-row"><span id="ab-ver-lbl">เวอร์ชันแอป</span><strong class="mono" id="aboutVersion">4.1.0</strong></div>
                       <hr class="settings-sep">
-                      <div class="labeled-row"><span id="ab-bld-lbl">บิลด์</span><strong class="mono" id="aboutBuild">6</strong></div>
+                      <div class="labeled-row"><span id="ab-bld-lbl">บิลด์</span><strong class="mono" id="aboutBuild">9</strong></div>
                     </div>
                     <div class="about-author-block">
                       <span class="app-gold-label" id="ab-author-lbl">จัดทำโดย</span>
@@ -795,6 +795,18 @@
                 <span data-en="Read only the price of tea">อ่านเฉพาะราคาชา</span>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
               </button>
+              <button type="button" class="prompt-chip" data-voice-prompt="ช่วยอ่านฉลากให้ฟัง" data-voice-prompt-en="Read the label aloud">
+                <span data-en="Read the label aloud">ช่วยอ่านฉลากให้ฟัง</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
+              </button>
+              <button type="button" class="prompt-chip" data-voice-prompt="ช่วยสรุปเมนูให้ฟัง" data-voice-prompt-en="Summarize the menu">
+                <span data-en="Summarize the menu">ช่วยสรุปเมนูให้ฟัง</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
+              </button>
+            </div>
+            <details class="demo-disclosure more-prompts">
+              <summary data-en="More questions">คำถามเพิ่มเติม</summary>
+              <div class="prompt-chips">
               <button type="button" class="prompt-chip" data-voice-prompt="ขวดน้ำอยู่ห่างกล้องกี่เมตร?" data-voice-prompt-en="How far is the water bottle from the camera?">
                 <span data-en="How far is the water bottle?">ขวดน้ำอยู่ห่างแค่ไหน?</span>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
@@ -803,10 +815,6 @@
                 <span data-en="Help me find the water bottle">ช่วยหาขวดน้ำ</span>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
               </button>
-            </div>
-            <details class="demo-disclosure more-prompts">
-              <summary data-en="More questions">คำถามเพิ่มเติม</summary>
-              <div class="prompt-chips">
               <button type="button" class="prompt-chip" data-voice-prompt="มีขวดอะไรบ้างและสีอะไร?" data-voice-prompt-en="What bottles are visible and what color are they?">
                 <span data-en="What bottles are visible?">มีขวดอะไรบ้าง?</span>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
@@ -868,7 +876,7 @@
               </button>
               <button type="button" class="jumper-btn" data-open-screen="about">
                 <strong data-en="About LunaV">เกี่ยวกับ LunaV</strong>
-                <small data-en="Version 3.2.1, build 6, and creator">เวอร์ชัน 3.2.1 บิลด์ 6 และผู้จัดทำ</small>
+                <small data-en="Version 4.1.0, build 9, and creator">เวอร์ชัน 4.1.0 บิลด์ 9 และผู้จัดทำ</small>
               </button>
             </div>
           </details>
