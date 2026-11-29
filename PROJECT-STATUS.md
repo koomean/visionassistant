@@ -12,10 +12,10 @@ One iPhone 14 Pro running iOS 27.2.1 compared **LiDAR** and **Depth Anything 3 M
 
 | What was measured | LiDAR (cm) | DA3 (cm) |
 | --- | ---: | ---: |
-| Target object in photo 5 | 290.0 | 299.0 |
-| Median at the centre of the frame across five photos | 230.5 | 230.0 |
+| Photo 5 target | 290.0 | 299.0 |
+| Frame centre (median) | 230.5 | 230.0 |
 
-The rows measure different points. The first answers a question about a specific object. The second summarises five readings at the centre of the frame. These values show how the sources compare in this scene. Absolute accuracy would need an independent measurement of the actual distance.
+The first row measures the target in photo 5. The second shows the middle value from five readings at the centre of the frame. The test compared the two sources in one scene. Absolute accuracy would need an independent measurement of the actual distance.
 
 In the final corner check, the app was asked for a distance to an object at the lower right. Both sources reported that they could not find the object in the requested corner and left the distance blank.
 
