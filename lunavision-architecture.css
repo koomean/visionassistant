@@ -68,7 +68,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: 52px; align-items: center; }
 .hero h1 { font-size: clamp(2.7rem, 4.2vw, 3.8rem); line-height: 1.42; letter-spacing: -.05em; }
 .hero-copy > p { max-width: 38ch; margin-top: 23px; color: var(--muted); font-size: .99rem; line-height: 1.9; }
-.hero-actions { display: flex; margin-top: 28px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 52px; padding: 12px 22px; border: 1px solid transparent; border-radius: 5px; font-size: .81rem; font-weight: 550; line-height: 1.5; transition: background .2s, border-color .2s, transform .25s var(--ease); }
 .button:hover { transform: translateY(-3px); }
 .button .icon { width: 17px; height: 17px; }
@@ -198,12 +198,61 @@ main, .site-footer { position: relative; z-index: 1; }
 .flow-caption[data-active] { visibility: visible; opacity: 1; }
 .flow-caption h2 { font-size: clamp(1.17rem, 2.2vw, 1.65rem); line-height: 1.5; text-wrap: pretty; letter-spacing: -.02em; }
 .flow-caption p { color: var(--muted); margin-top: 7px; font-size: .86rem; line-height: 1.8; }
-.flow-routes { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 12px 0 0; list-style: none; }
-.flow-routes li { border: 1px solid #a7bded42; border-radius: 4px; padding: 3px 8px; color: #cdd8eb; font-size: .72rem; line-height: 1.6; }
+.flow-models {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: -16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.flow-model, .model-card { --model-accent: var(--gold); }
+.model-depth { --model-accent: var(--blue); }
+.flow-model {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0d182e;
+  transition: border-color .6s, background .6s;
+}
+.flow-model .icon { color: var(--model-accent); }
+.flow-model strong, .flow-model small { display: block; line-height: 1.45; }
+.flow-model strong { color: var(--paper); font-size: .94rem; font-weight: 720; }
+.flow-model small { margin-top: 3px; color: #b7c3d9; font-size: .74rem; }
+.flow-player[data-flow-step='2'] .flow-model, .flow-model:hover, .flow-model:focus-visible {
+  border-color: var(--model-accent);
+  background: color-mix(in srgb, var(--model-accent) 13%, #0d182e);
+}
 .flow-controls { display: flex; align-items: stretch; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .flow-pause { min-width: 115px; }
 .flow-pause[aria-disabled='true'] { opacity: .45; cursor: default; transform: none; }
 .flow-player[data-reduced-motion] *, .flow-player[data-reduced-motion] *::after { transition: none; }
+
+.model-section { padding-top: 55px; }
+.model-grid, .model-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.model-grid { margin-top: 30px; }
+.model-card {
+  min-width: 0;
+  padding: clamp(24px, 3.35vw, 42px);
+  border: 1px solid var(--line);
+  border-top-color: var(--model-accent);
+  border-radius: 12px;
+  background: #0d182e;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--model-accent) 12%, #0d182e), #0d182e 75%);
+}
+.model-card:target { border-color: var(--model-accent); }
+.model-role { display: flex; align-items: center; gap: 11px; color: var(--model-accent); font-size: .9rem; font-weight: 650; }
+.model-card h3 { margin-top: 12px; font-size: clamp(1.85rem, 3.5vw, 3.15rem); font-weight: 730; line-height: 1.16; letter-spacing: -.045em; }
+.model-variant { margin-top: 7px; color: var(--model-accent); font-size: .84rem; }
+.model-description { max-width: 51ch; margin-top: 18px; color: #c1cbe0; font-size: .93rem; line-height: 1.8; }
+.model-tools { margin: 18px 0 0; }
+.model-tools > div { padding: 15px 0 0; border-top: 1px solid var(--line); }
+.model-tools dt { color: var(--paper); font-size: .92rem; font-weight: 700; }
+.model-tools dd { max-width: 53ch; margin: 3px 0 0; color: var(--muted); font-size: .86rem; }
 
 .flow-explanation { border-block: 1px solid var(--line); background: linear-gradient(180deg, #0c162c7a, transparent); }
 .flow-explanation-grid { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 70px; }
@@ -228,10 +277,8 @@ main, .site-footer { position: relative; z-index: 1; }
   font-size: .78rem;
 }
 .flow-details h3 { font-size: 1.18rem; line-height: 1.65; }
-.flow-details p, .flow-tool-list dd { margin: 8px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.9; }
-.flow-tool-list { display: grid; gap: 14px; margin: 14px 0; padding-left: 16px; border-left: 1px solid #dac7a04c; }
-.flow-tool-list dt { color: var(--blue); font-size: .86rem; }
-.flow-tool-list dd { margin-top: 2px; }
+.flow-details p { margin: 8px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.9; }
+.flow-model-link { display: inline-block; margin-top: 8px; color: var(--blue); font-size: .86rem; text-decoration: underline; text-underline-offset: 3px; }
 .flow-details .flow-distance-note { color: #bdc9df; font-size: .8rem; }
 
 .feature-tabs { display: flex; flex-wrap: wrap; gap: 12px 34px; margin-top: 44px; border-bottom: 1px solid var(--line); }
@@ -322,11 +369,17 @@ main, .site-footer { position: relative; z-index: 1; }
   .flow-node-icon .icon { width: 20px; height: 20px; }
   .flow-captions { padding-top: 14px; }
   .flow-caption p { font-size: .8rem; }
-  .flow-routes { margin-top: 9px; }
-  .flow-routes li { font-size: .66rem; }
+  .flow-models { margin-top: -10px; gap: 8px; }
+  .flow-model { padding: 9px; gap: 7px; }
+  .flow-model .icon { width: 17px; height: 17px; }
+  .flow-model strong { font-size: .8rem; }
+  .flow-model small { font-size: .68rem; }
   .flow-controls { margin-top: 10px; }
   .flow-pause { min-width: 97px; }
   .section { padding-block: 66px; }
+  .model-section { padding-top: 20px; }
+  .model-grid, .model-tools { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .model-grid { margin-top: 20px; }
   .section-heading h2, .trust-copy h2 { font-size: clamp(1.85rem, 7.8vw, 2.4rem); line-height: 1.5; }
   .section-heading > p, .trust-copy > p { font-size: .9rem; margin-top: 18px; }
   .flow-details > li { gap: 11px; }

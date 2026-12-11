@@ -58,12 +58,12 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/moon.webp" as="image" fetchpriority="high">
   <title data-title-th="แผนผังการทำงาน — LunaV" data-title-en="How LunaV works">แผนผังการทำงาน — LunaV</title>
-  <link rel="stylesheet" href="lunavision-architecture.css?v=luna-20261117-flow">
+  <link rel="stylesheet" href="lunavision-architecture.css?v=luna-20261211-models">
   <link rel="stylesheet" href="site-shell.css?v=luna-20261118-moon-return">
   <script>(()=>{let saved;try{saved=localStorage.getItem('lunav-language')}catch{}const requested=new URLSearchParams(location.search).get('lang');document.documentElement.lang=(requested||saved)==='en'?'en':'th'})();</script>
   <script src="site-shell.js?v=luna-20261118-moon-return" defer></script>
   <script src="docs-language.js?v=luna-20261031-nav" defer></script>
-  <script src="lunavision-architecture.js?v=luna-20261117-flow" defer></script>
+  <script src="lunavision-architecture.js?v=luna-20261211-models" defer></script>
 </head>
 <body class="architecture-page">
   <a class="skip-link" href="#main"><span data-en="Skip to content">ข้ามไปยังเนื้อหา</span></a>
@@ -126,8 +126,9 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title"><span data-en="From a photo">จากภาพถ่าย</span><br> <span data-en="to an answer you can hear">สู่คำตอบที่ฟังได้</span></h1>
-          <p data-en="Follow a question through LunaV, from the shutter to the answer on your iPhone.">ตามดูว่า LunaV ทำอะไรบ้าง ตั้งแต่กดชัตเตอร์จนได้คำตอบบน iPhone</p>
+          <p data-en="See how LunaV uses AI models to understand photos and estimate distance on your iPhone.">ดูว่า LunaV ใช้โมเดล AI ทำความเข้าใจภาพและประมาณระยะบน iPhone อย่างไร</p>
           <div class="hero-actions">
+            <a class="button button-primary" href="#models"><span data-en="Explore the models">ดูโมเดลที่ใช้</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
             <a class="button button-secondary" href="#flow-details"><span data-en="Read the steps">อ่านรายละเอียด</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
           </div>
         </div>
@@ -170,19 +171,24 @@
                 <p data-en="Apple Dictation turns your words into text in the language you selected.">Apple Dictation แปลงคำพูดเป็นข้อความตามภาษาที่เลือกไว้</p>
               </div>
               <div class="flow-caption" data-flow-caption>
-                <h2 data-en="Choose how to answer">เลือกวิธีตอบ</h2>
-                <p data-en="The tools LunaV uses depend on what you ask.">แอปเลือกเครื่องมือตามสิ่งที่คุณถาม</p>
-                <ul class="flow-routes">
-                  <li data-en="Read text">อ่านข้อความ</li>
-                  <li data-en="Analyse the photo">วิเคราะห์ภาพ</li>
-                  <li data-en="Check distance">ดูระยะ</li>
-                </ul>
+                <h2 data-en="Choose a model or tool">เลือกโมเดลหรือเครื่องมือ</h2>
+                <p data-en="LunaV picks a route for the question. Apple Vision reads text, and supported rear LiDAR can supply depth.">LunaV เลือกวิธีตามคำถาม โดยใช้ Apple Vision อ่านตัวอักษร และใช้ LiDAR ด้านหลังสำหรับข้อมูลความลึกเมื่ออุปกรณ์รองรับ</p>
               </div>
               <div class="flow-caption" data-flow-caption>
                 <h2 data-en="Show and read the answer">แสดงคำตอบและอ่านให้ฟัง</h2>
                 <p data-en="The question and answer appear together. By default, LunaV reads the answer aloud.">คำถามและคำตอบแสดงคู่กัน ตามค่าเริ่มต้น LunaV จะอ่านคำตอบให้ฟัง</p>
               </div>
             </div>
+            <ul class="flow-models" role="list" aria-label="โมเดล AI บน iPhone" data-en-aria="AI models on iPhone">
+              <li><a class="flow-model" href="#qwen-model">
+                <svg class="icon" aria-hidden="true"><use href="#icon-eye"/></svg>
+                <span><strong>Qwen3-VL</strong><small data-en="Understand photos">ทำความเข้าใจภาพ</small></span>
+              </a></li>
+              <li><a class="flow-model model-depth" href="#depth-model">
+                <svg class="icon" aria-hidden="true"><use href="#icon-depth"/></svg>
+                <span><strong>Depth Anything 3</strong><small data-en="Estimate distance">ประมาณระยะ</small></span>
+              </a></li>
+            </ul>
           </div>
 
           <div class="flow-controls" data-flow-controls hidden>
@@ -197,6 +203,38 @@
             </button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="model-section section" id="models" aria-labelledby="models-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="models-title" data-en="AI models on your iPhone">โมเดล AI บน iPhone</h2>
+        </div>
+        <div class="model-grid">
+          <article class="model-card" id="qwen-model" aria-labelledby="qwen-title" tabindex="-1">
+            <div class="model-role"><svg class="icon" aria-hidden="true"><use href="#icon-eye"/></svg><span data-en="Understand photos">ทำความเข้าใจภาพ</span></div>
+            <h3 id="qwen-title">Qwen3-VL</h3>
+            <p class="model-variant">2B Instruct · MLX / Metal</p>
+            <p class="model-description" data-en="Uses your question and photo together to describe what’s in the frame, such as the colour of an object or where it appears. It can also summarise text read by Apple Vision.">ใช้ภาพกับคำถามเพื่ออธิบายสิ่งที่อยู่ในภาพ เช่น สีของวัตถุหรือตำแหน่งในกรอบภาพ และช่วยสรุปข้อความที่ Apple Vision อ่านได้</p>
+          </article>
+          <article class="model-card model-depth" id="depth-model" aria-labelledby="depth-title" tabindex="-1">
+            <div class="model-role"><svg class="icon" aria-hidden="true"><use href="#icon-depth"/></svg><span data-en="Estimate distance">ประมาณระยะ</span></div>
+            <h3 id="depth-title">Depth Anything 3</h3>
+            <p class="model-variant">Metric Large · Core ML</p>
+            <p class="model-description" data-en="Estimates distance from a photo taken in LunaV and camera lens data. LunaV uses it on compatible iPhones without rear LiDAR, or when you choose it in Settings before taking a new photo.">ประมาณระยะจากภาพที่ถ่ายใน LunaV และข้อมูลเลนส์ แอปใช้โมเดลนี้บน iPhone ที่รองรับและไม่มี LiDAR ด้านหลัง หรือเมื่อคุณเลือกใช้โมเดลนี้ในการตั้งค่าก่อนถ่ายภาพใหม่</p>
+          </article>
+        </div>
+        <dl class="model-tools">
+          <div>
+            <dt>Apple Vision</dt>
+            <dd data-en="Reads text directly from photos, such as a label or price.">อ่านข้อความจากภาพโดยตรง เช่น ฉลากหรือราคา</dd>
+          </div>
+          <div>
+            <dt data-en="Rear LiDAR">LiDAR ด้านหลัง</dt>
+            <dd data-en="The default depth source on iPhones with a supported rear sensor. LunaV shows which source produced the distance.">แหล่งข้อมูลระยะเริ่มต้นบน iPhone ที่มีเซ็นเซอร์ด้านหลังที่รองรับ LunaV ระบุที่มาของระยะในคำตอบ</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -224,20 +262,8 @@
             <span class="flow-detail-number" aria-hidden="true">3</span>
             <div>
               <h3 id="core-title" data-en="Pick the tools for the question">เลือกเครื่องมือตามคำถาม</h3>
-              <dl class="flow-tool-list">
-                <div>
-                  <dt data-en="Read text">อ่านข้อความ</dt>
-                  <dd data-en="Apple Vision reads text such as a label heading or the price on the right. When you ask for a summary, the app uses the text it read to prepare one.">Apple Vision อ่านข้อความ เช่น หัวฉลากหรือราคาด้านขวา ถ้าขอให้สรุป แอปจะนำข้อความที่อ่านได้ไปสรุป</dd>
-                </div>
-                <div>
-                  <dt data-en="Answer from a photo">ตอบจากภาพ</dt>
-                  <dd data-en="Qwen3-VL uses the photo and your question to describe what’s visible, such as an object’s colour or where it is in the frame.">Qwen3-VL ใช้ภาพกับคำถามเพื่ออธิบายสิ่งที่เห็น เช่น สีของวัตถุหรือตำแหน่งในกรอบภาพ</dd>
-                </div>
-                <div>
-                  <dt data-en="Check a distance">ดูระยะ</dt>
-                  <dd data-en="When you ask about distance or choose a point, LunaV uses rear LiDAR data saved with the photo. On iPhone models without LiDAR, Depth Anything 3 estimates distance from the photo and lens data. The result identifies the source.">เมื่อถามระยะหรือเลือกจุด LunaV ใช้ข้อมูล LiDAR จากกล้องหลังที่บันทึกคู่กับภาพ สำหรับ iPhone ที่ไม่มี LiDAR แอปใช้ Depth Anything 3 ประมาณระยะจากภาพและข้อมูลเลนส์ คำตอบจะระบุที่มาของระยะ</dd>
-                </div>
-              </dl>
+              <p data-en="LunaV uses the question to decide whether to look up text, analyse the scene or check a distance.">LunaV ดูจากคำถามว่าควรค้นหาข้อความ วิเคราะห์ภาพ หรือดูระยะ</p>
+              <a class="flow-model-link" href="#models" data-en="See the models and tools">ดูโมเดลและเครื่องมือที่ใช้</a>
               <p class="flow-distance-note" data-en="The distance refers to when you took the photo. Optional live obstacle alerts require rear LiDAR and vibration support. LunaV gives no walking directions.">ระยะอ้างอิงตอนถ่ายภาพ การสั่นเตือนสิ่งกีดขวางขณะเปิดกล้องเป็นตัวเลือกสำหรับเครื่องที่มี LiDAR ด้านหลังและระบบสั่น LunaV ไม่มีระบบนำทางเดิน</p>
             </div>
           </li>
