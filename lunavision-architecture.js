@@ -13,7 +13,7 @@
   const pauseLabel = pause.querySelector('[data-flow-pause-label]');
   const resumeLabel = pause.querySelector('[data-flow-resume-label]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const duration = [2600, 2800, 5000, 2600];
+  const duration = [3400, 4400, 6000, 3800];
 
   let current = -1;
   let state = 'ready';
