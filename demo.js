@@ -659,6 +659,7 @@
     region: { x: 0, y: 0, w: 1, h: 1 },
     selectedSourceId: null,
     pendingTextRequest: null,
+    confirmedObject: null,
     distancePoint: { x: 0.5, y: 0.58 },
     messages: [],
     currentTranscript: '',
@@ -787,6 +788,7 @@
       missingText: 'ไม่พบข้อความที่ตรงกับคำขอในส่วนที่เลือก',
       chooseDistancePoint: 'เลือกจุดวัดจากภาพนี้',
       missingDistanceTarget: 'ยังระบุจุดวัดของวัตถุที่ถามไม่ได้ ลองเลือกจุดจากภาพนี้',
+      needDistanceSubject: 'ลองขอให้หาวัตถุในภาพนี้ก่อน แล้วถามระยะต่อ',
       copyBtn: 'คัดลอก',
       copiedBtn: 'คัดลอกแล้ว'
     },
@@ -902,6 +904,7 @@
       missingText: 'I couldn’t find text that matches your request in this area.',
       chooseDistancePoint: 'Choose a point on this photo',
       missingDistanceTarget: 'I couldn’t identify a point for the requested object. Try choosing a point on this photo.',
+      needDistanceSubject: 'Ask to find an object in this photo first, then ask about its distance.',
       copyBtn: 'Copy',
       copiedBtn: 'Copied'
     }
@@ -1330,6 +1333,7 @@
     if (isFinder) {
       setActivePipelineStage('qwen');
       const matched = findNamedObject(qLower, scene.objects || []);
+      state.confirmedObject = matched;
       if (!matched) {
         return {
           text: isEn
@@ -1355,11 +1359,13 @@
     }
 
     // 2. Distance Question (LiDARMeasurement.swift + AutomaticDistanceResolver.swift)
-    const isDistance = /กี่เมตร|กี่เซน|ห่าง|ไกลแค่ไหน|ระยะ|how far|distance|meters|centimeters/i.test(qLower);
-    if (isDistance) {
+    const isDistance = /กี่เมตร|กี่เซน|ห่าง|ไกลแค่ไหน|ระยะ|how far|distance|meters|centimeters|centimetres/i.test(qLower);
+    const followUp = /^(?:แล้วห่าง(?:เท่าไหร่|เท่าไร|แค่ไหน)|ขอเป็นเซนติเมตร|how far is it|in centim(?:eters|etres)(?:,? please)?)[?.!]*$/.test(qLower);
+    if (isDistance || followUp) {
       setActivePipelineStage('vision');
-      const inCm = /เซน|cm|centimeter/i.test(qLower);
-      const matched = findNamedObject(qLower, scene.objects || []);
+      const inCm = /เซน|\bcm\b|centim(?:eter|etre)/i.test(qLower);
+      const matched = followUp ? state.confirmedObject : findNamedObject(qLower, scene.objects || []);
+      if (followUp && !matched) return { text: t().needDistanceSubject };
       const corner = /มุม\s*(?:ซ้าย\s*บน|ขวา\s*บน|ซ้าย\s*ล่าง|ขวา\s*ล่าง|บน\s*ซ้าย|บน\s*ขวา|ล่าง\s*ซ้าย|ล่าง\s*ขวา)|\b(?:top|upper|bottom|lower)[ -](?:left|right)\s+corner\b/i.exec(q)?.[0];
       const requestedArea = corner ? areaMentioned(corner) : null;
       const withinCorner = !requestedArea || matched && (
@@ -1369,6 +1375,7 @@
       if (!matched || !withinCorner) {
         return { text: t().missingDistanceTarget, choosePoint: true };
       }
+      state.confirmedObject = matched;
       state.distancePoint = { ...matched.point };
       return {
         text: formatDistanceAnswer(matched.nameTh, matched.nameEn, matched.depth, inCm),
@@ -1414,7 +1421,7 @@
       else if (state.isWorking) voiceStatus.textContent = L.analyzing;
       else if (state.isSpeaking) voiceStatus.textContent = L.readingAloud;
       else if (!browserSpeechEnabled()) voiceStatus.textContent = L.holdSample;
-      else if (state.reusePhotoOnHold && state.hasCapturedPhoto) voiceStatus.textContent = L.holdReuse;
+      else if ((state.reusePhotoOnHold || state.confirmedObject) && state.hasCapturedPhoto) voiceStatus.textContent = L.holdReuse;
       else voiceStatus.textContent = L.holdToAsk;
     }
 
@@ -2121,6 +2128,7 @@
     if (heldMs < 240 && !state.isListening) {
       // Short tap: capture only
       state.pendingTextRequest = null;
+      state.confirmedObject = null;
       state.hasCapturedPhoto = true;
       state.isListening = false;
       const voiceStatus = document.getElementById('voiceStatus');
@@ -2184,6 +2192,7 @@
   document.getElementById('btn-open-conv-inline')?.addEventListener('click', () => openSheet('conversation'));
   document.getElementById('retake')?.addEventListener('click', () => {
     state.pendingTextRequest = null;
+    state.confirmedObject = null;
     stopSpeaking();
     openSheet('camera');
   });
@@ -2233,6 +2242,7 @@
     state.answerTimer = null;
     state.isWorking = false;
     state.messages = [];
+    state.confirmedObject = null;
     state.currentTranscript = '';
     state.currentAnswer = '';
     state.selectedSourceId = null;

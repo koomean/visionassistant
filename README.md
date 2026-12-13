@@ -6,7 +6,7 @@
 
 **Current source releases**
 
-[**LunaV 4.1.0 (build 9)**](https://github.com/koomean/visionassistant/releases/tag/v4.1.0-source) · [**LunaV Lite 4.2.0 (build 9)**](https://github.com/koomean/visionassistant/releases/tag/v4.2.0-lite)
+[**LunaV 4.2.0 (build 10)**](https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source) · [**LunaV Lite 4.2.0 (build 9)**](https://github.com/koomean/visionassistant/releases/tag/v4.2.0-lite)
 
 ### Ask about the world around you. Privately, on your iPhone.
 
@@ -48,11 +48,11 @@ It is a **research prototype**, not a certified accessibility or mobility produc
 
 | Capability | How it works |
 | --- | --- |
-| **Ask about a scene** | Capture an image and ask a question using Qwen3-VL-2B-Instruct running through MLX/Metal. |
+| **Ask about a scene** | Ask about a captured photo with Qwen3-VL-2B-Instruct through MLX/Metal. Follow up about a confirmed object in the same photo or clarify the side or colour when several objects match. |
 | **Speak in Thai or English** | Hold the main button, speak in the selected Dictation language, and release to submit. |
-| **Read printed text** | Apple Vision OCR can find details such as a price, expiry date, phone number, or opening time. If several areas match, name the area to continue on the same photo. |
-| **Summarise text** | Summarise a selected text group or area using the wording and numbers printed in the photo. |
-| **Check distance** | Use LiDAR depth captured with the photo or an estimate from Depth Anything 3 Metric (DA3). Supported cameras offer source selection and calibration per camera and source. |
+| **Read printed text** | Apple Vision OCR can find details such as a price, expiry date, phone number, or opening time. LunaV checks printed times and ranges against the OCR text. If several areas match, name the area to continue on the same photo. |
+| **Summarise text** | Summarise a selected text group or area using the recognised text. Focused Thai summaries keep related lines together. |
+| **Check distance** | Use LiDAR depth captured with the photo or an estimate from Depth Anything 3 Metric (DA3). LunaV checks camera distance and object dimensions separately. Calibrate with measured samples at several distances for each camera and depth source. |
 | **Hear the response** | Play answers using installed Apple system voices. Spoken text can switch between Thai and English when both voices are installed. |
 | **Choose your language** | Switch the app interface between Thai and English independently of speech and voice settings. |
 
@@ -61,21 +61,23 @@ It is a **research prototype**, not a certified accessibility or mobility produc
 ## On-device by design
 
 ```text
-                iPhone camera + microphone
-                            |
-                     LunaV (SwiftUI)
-                            |
-       +--------------------+--------------------+
-       |                    |                    |
-  Visual questions      Text reading       Distance requests
-  Qwen3-VL-2B           Apple Vision OCR    Rear LiDAR or
-  MLX / Metal                               DA3 Metric
-       |                    |                    |
-       +--------------------+--------------------+
-                            |
-                    Answer / summary
-                            |
-                  Apple system voice
+                       AVFoundation
+                     /              \
+                  Photo       Voice recording
+                     \        Apple Speech
+                      \            |
+                       Photo + question
+                             |
+        +--------------------+--------------------+
+        |                    |                    |
+   Visual questions      Text reading       Distance requests
+   Qwen3-VL-2B           Apple Vision OCR    Rear LiDAR or
+   MLX / Metal                               DA3 Metric
+        |                    |                    |
+        +--------------------+--------------------+
+                             |
+                   Answer in SwiftUI
+                    AVSpeechSynthesizer
 ```
 
 LunaV processes its core image, depth, OCR, question-transcription, and answer-generation tasks locally. **No cloud AI service or API key is required for those tasks.**
@@ -86,15 +88,15 @@ LunaV processes its core image, depth, OCR, question-transcription, and answer-g
 
 The repository's `main` branch contains the **project website**, documentation, and licensing notices. **The Xcode app source is distributed through GitHub Releases**, not directly in the root repository tree.
 
-| | **LunaV 4.1.0 (build 9)** | **LunaV Lite 4.2.0 (build 9)** |
+| | **LunaV 4.2.0 (build 10)** | **LunaV Lite 4.2.0 (build 9)** |
 | --- | --- | --- |
 | Focus | On-device visual question answering | A separate, lighter photo/text toolset |
 | Device and OS | iPhone with iOS 27.0 or later | iPhone or iPad with iOS or iPadOS 27.0 or later |
 | Core technology | Qwen3-VL-2B-Instruct, MLX/Metal, Apple Vision, LiDAR / DA3 Metric | Apple Vision and a compressed DA3 model |
-| Source package | [`LunaV-4.1.0-source.zip`](https://github.com/koomean/visionassistant/releases/download/v4.1.0-source/LunaV-4.1.0-source.zip) | [`LunaV-Lite-4.2.0-source.zip`](https://github.com/koomean/visionassistant/releases/download/v4.2.0-lite/LunaV-Lite-4.2.0-source.zip) |
+| Source package | [`LunaV-4.2.0-source.zip`](https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/LunaV-4.2.0-source.zip) | [`LunaV-Lite-4.2.0-source.zip`](https://github.com/koomean/visionassistant/releases/download/v4.2.0-lite/LunaV-Lite-4.2.0-source.zip) |
 | Model setup | Prepare the model weights using `app/README.md` in the ZIP | The Xcode project includes the compressed Depth Anything 3 model |
 
-Verify each ZIP with the `SHA256SUMS.txt` file from its release. Both packages contain Xcode projects for building from source. [LunaV release](https://github.com/koomean/visionassistant/releases/tag/v4.1.0-source) · [LunaV Lite release](https://github.com/koomean/visionassistant/releases/tag/v4.2.0-lite)
+Verify each ZIP with the `SHA256SUMS.txt` file from its release. Both packages contain Xcode projects for building from source. [LunaV release](https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source) · [LunaV Lite release](https://github.com/koomean/visionassistant/releases/tag/v4.2.0-lite)
 
 **LunaV Lite 4.2.0** adds a three-step guide on first launch. To import an image, open **Settings → Photo tools → Choose a photo**. Voice questions use English Apple Dictation when its language files are already on the device. [LunaV Lite website](https://lunavision.koomean.com/lite.html)
 
@@ -108,13 +110,14 @@ See the edition-specific setup in each release archive and the [device compatibi
 
 ## Research and testing
 
-The latest documented run for **LunaV 4.1.0 (build 9)** used an **iPhone 17e Simulator with iOS 27.2** on **29 November 2026**.
+The focused tests for **LunaV 4.2.0 (build 10)** ran on an Apple Silicon Mac on **13 December 2026**.
 
 | Test group | Passed | What was checked |
 | --- | --- | --- |
-| Unit tests | **322/322** | App logic, including reading text, looking up printed details, and reading answers aloud. |
-| Selected interface tests | **3/3** | Same-photo follow-up, reading a price, and reading a prominent label heading. |
-| **Total** | **325/325** | The two groups in this Simulator run. |
+| Distance and calibration | **64/64** | Automatic target distance, calibration, follow-up references, LiDAR sampling logic and object-surface selection. |
+| OCR and summaries | **18/18** | Printed details and summaries assembled from recognised text. |
+
+Voice and distance workflows also exercised simulated inputs. Physical iPhone measurements and extended memory and battery comparisons for this build are pending.
 
 **[Read the full project status, methodology, and limitations →](PROJECT-STATUS.md)**
 
@@ -151,9 +154,9 @@ Useful pages: [Website](https://lunavision.koomean.com/) · [Architecture](https
 
 - **Interface:** SwiftUI with a shared LunaVision/LunaV visual identity, language controls, accessible motion preferences, and on-device voice playback.
 - **Speech** uses Apple's `SpeechAnalyzer` and `DictationTranscriber`. Choose the Dictation language separately from the app interface language.
-- **Text:** Apple Vision OCR, region selection, and text summarisation tools.
-- **Depth** uses rear LiDAR by default on supported cameras. You can choose DA3 for new captures and calibrate each camera and depth source using a measured reference distance.
-- **Memory** management limits metadata caches and releases idle model weights on lower-memory devices. The app may load a model again for the next question.
+- **Text:** Apple Vision recognises text. Question and reading tools can share OCR results for the same photo. Apple Natural Language helps select relevant passages for summaries.
+- **Depth** uses rear LiDAR by default on supported cameras. You can choose DA3 for new captures and combine several measured calibration samples per camera and depth source.
+- **Memory** management checks the memory available to the app before loading large models and releases idle model weights on lower-memory devices. The app may load a model again for the next question.
 - **Website** motion uses `intro.js` and `motion.css`. The main scripts handle navigation and language preferences. Thai document sources are in `docs/th/`.
 
 </details>
@@ -168,11 +171,11 @@ Useful pages: [Website](https://lunavision.koomean.com/) · [Architecture](https
 - **ความเป็นส่วนตัว:** ประมวลผล AI หลักในเครื่อง ไม่ต้องใช้ Cloud AI หรือ API Key
 - **ข้อควรทราบ:** บางภาษาอาจต้องดาวน์โหลดไฟล์เสียงของ Apple ก่อนจึงจะใช้ Dictation แบบออฟไลน์ได้ และแอปยังเป็นต้นแบบวิจัย **ไม่ใช่เครื่องมือนำทางหรืออุปกรณ์ทดแทนไม้เท้าขาว**
 
-**LunaV 4.1.0 (บิลด์ 9)** ถามให้อ่านข้อมูลเฉพาะ เช่น ราคา วันหมดอายุ หรือเวลาเปิดร้านได้ หากแอปถามตำแหน่งเพิ่ม คุณตอบต่อได้จากภาพเดิม ตัวซอร์สสำหรับรุ่นหลักใช้ Xcode 27.1 ขึ้นไปและต้องเตรียมไฟล์โมเดลก่อน [ดาวน์โหลดซอร์ส LunaV 4.1.0](https://github.com/koomean/visionassistant/releases/tag/v4.1.0-source)
+**LunaV 4.2.0 (บิลด์ 10)** ถามต่อถึงวัตถุที่ยืนยันแล้วในภาพเดิมได้ เช่น หาขวดน้ำแล้วถามระยะเป็นเซนติเมตร แอปตรวจเวลาและช่วงเวลาจากข้อความในภาพ และรวมตัวอย่างปรับเทียบจากหลายระยะแยกตามกล้องและแหล่งข้อมูลระยะ ซอร์สรุ่นหลักใช้ Xcode 27.1 ขึ้นไปและต้องเตรียมไฟล์โมเดลก่อน [ดาวน์โหลดซอร์ส LunaV 4.2.0](https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source)
 
 **LunaV Lite 4.2.0 (บิลด์ 9)** ใช้ได้บน iPhone และ iPad ที่ใช้ iOS หรือ iPadOS 27 ขึ้นไป มีคู่มือเปิดแอป 3 ขั้นตอน และเลือกภาพได้ที่ **Settings → Photo tools → Choose a photo** ไฟล์ ZIP มีโปรเจกต์สำหรับ Xcode 27 ขึ้นไปและโมเดลระยะในชุดเดียวกัน [ดาวน์โหลดซอร์ส LunaV Lite 4.2.0](https://github.com/koomean/visionassistant/releases/tag/v4.2.0-lite)
 
-**ผลทดสอบรุ่นหลัก** ผ่าน **325/325 รายการ** บนเครื่องจำลอง iPhone 17e ที่ใช้ iOS 27.2 เมื่อ 29 พฤศจิกายน 2026 แบ่งเป็นการทดสอบการทำงานย่อย 322 รายการและหน้าจอที่เลือก 3 รายการ [อ่านผลทดสอบภาษาไทย](docs/th/PROJECT-STATUS.md)
+**ผลทดสอบรุ่นหลัก** การทดสอบเฉพาะส่วนบน Mac ชิป Apple Silicon เมื่อ 13 ธันวาคม 2026 ผ่าน **64/64** รายการด้านวัดระยะและปรับเทียบ และ **18/18** รายการด้าน OCR และสรุปข้อความ ผลวัดระยะของบิลด์นี้บน iPhone จริงยังรอการทดสอบ [อ่านผลทดสอบภาษาไทย](docs/th/PROJECT-STATUS.md)
 
 ## Contributing and feedback
 
@@ -193,5 +196,5 @@ Third-party models, libraries, fonts, and assets retain their respective license
 <div align="center">
   <strong>Built to explore more private, accessible interactions with on-device AI.</strong>
   <br>
-  <sub>Research prototype · Release and test information reviewed 30 November 2026</sub>
+  <sub>Research prototype · Release and test information reviewed 13 December 2026</sub>
 </div>

@@ -64,7 +64,7 @@
   <link rel="stylesheet" href="demo.css?v=luna-20261111-demo-redesign">
   <script src="site-shell.js?v=luna-20261118-moon-return" defer></script>
   <script src="docs-language.js?v=luna-20261031-nav" defer></script>
-  <script src="demo.js?v=luna-20261130-v410" defer></script>
+  <script src="demo.js?v=luna-20261213-v420" defer></script>
   <title data-title-th="ทดลองแอป — LunaV" data-title-en="Web Demo — LunaV">ทดลองแอป — LunaV</title>
 </head>
 <body class="demo-page">
@@ -131,10 +131,10 @@
   <main class="demo-main" id="main">
     <div class="wrap demo-workspace">
       <header class="demo-intro">
-        <p class="demo-edition"><span class="tiny-orbit" aria-hidden="true"></span><span data-en="Web demo">ทดลองบนเว็บ</span><span class="demo-version">4.1.0</span></p>
+        <p class="demo-edition"><span class="tiny-orbit" aria-hidden="true"></span><span data-en="Web demo">ทดลองบนเว็บ</span><span class="demo-version" data-en="4.2.0 (Build 10)">4.2.0 (บิลด์ 10)</span></p>
         <h1 data-en="Try LunaV">ลองใช้ LunaV</h1>
-        <p class="demo-lead" data-en="Try the café photo. Ask LunaV to read a label or summarise the menu.">ลองใช้ภาพร้านกาแฟ แล้วขอให้ LunaV อ่านฉลากหรือสรุปเมนู</p>
-        <p class="demo-scope" id="demo-scope" data-en="Answers are simulated from sample scenes. Your camera and photos are for preview.">คำตอบจำลองอิงจากภาพตัวอย่าง คุณเปิดกล้องหรือเลือกรูปของตัวเองมาดูได้</p>
+        <p class="demo-lead" data-en="Try the café photo. Ask LunaV to find a bottle, then follow up about its distance.">ลองใช้ภาพร้านกาแฟ ขอให้ LunaV หาขวดน้ำ แล้วถามระยะต่อจากภาพเดิม</p>
+        <p class="demo-scope" id="demo-scope" data-en="The demo simulates answers and distance using sample scenes. You can preview your own photos or camera feed.">เว็บใช้ภาพตัวอย่างจำลองคำตอบและระยะ คุณเปิดกล้องหรือเลือกรูปของตัวเองมาดูได้</p>
       </header>
 
         <section class="phone-stage" aria-label="หน้าจอจำลอง LunaV" data-en-aria="LunaV simulator" aria-describedby="demo-scope">
@@ -694,9 +694,9 @@
                       <div class="settings-brand-name">LunaV<span>.</span></div>
                     </div>
                     <div class="settings-panel">
-                      <div class="labeled-row"><span id="ab-ver-lbl">เวอร์ชันแอป</span><strong class="mono" id="aboutVersion">4.1.0</strong></div>
+                      <div class="labeled-row"><span id="ab-ver-lbl">เวอร์ชันแอป</span><strong class="mono" id="aboutVersion">4.2.0</strong></div>
                       <hr class="settings-sep">
-                      <div class="labeled-row"><span id="ab-bld-lbl">บิลด์</span><strong class="mono" id="aboutBuild">9</strong></div>
+                      <div class="labeled-row"><span id="ab-bld-lbl">บิลด์</span><strong class="mono" id="aboutBuild">10</strong></div>
                     </div>
                     <div class="about-author-block">
                       <span class="app-gold-label" id="ab-author-lbl">จัดทำโดย</span>
@@ -785,6 +785,24 @@
 
           <!-- 2. One-Click Voice & Question Prompts -->
           <div class="control-card">
+            <h2 data-en="Follow up on the same photo">ถามต่อจากภาพเดิม</h2>
+            <div class="prompt-chips">
+              <button type="button" class="prompt-chip" data-voice-prompt="ช่วยหาขวดน้ำตรงกลาง" data-voice-prompt-en="Help me find the water bottle">
+                <span data-en="Help me find the water bottle">ช่วยหาขวดน้ำ</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
+              </button>
+              <button type="button" class="prompt-chip" data-voice-prompt="แล้วห่างเท่าไหร่?" data-voice-prompt-en="How far is it?">
+                <span data-en="How far is it?">แล้วห่างเท่าไหร่?</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
+              </button>
+              <button type="button" class="prompt-chip" data-voice-prompt="ขอเป็นเซนติเมตร" data-voice-prompt-en="In centimeters, please.">
+                <span data-en="In centimeters, please">ขอเป็นเซนติเมตร</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-card">
             <h2 data-en="Try a question">ลองถาม</h2>
             <div class="prompt-chips">
               <button type="button" class="prompt-chip" data-voice-prompt="ในภาพมีอะไรบ้าง?" data-voice-prompt-en="What is in this photo?">
@@ -809,10 +827,6 @@
               <div class="prompt-chips">
               <button type="button" class="prompt-chip" data-voice-prompt="ขวดน้ำอยู่ห่างกล้องกี่เมตร?" data-voice-prompt-en="How far is the water bottle from the camera?">
                 <span data-en="How far is the water bottle?">ขวดน้ำอยู่ห่างแค่ไหน?</span>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
-              </button>
-              <button type="button" class="prompt-chip" data-voice-prompt="ช่วยหาขวดน้ำตรงกลาง" data-voice-prompt-en="Help me find the water bottle">
-                <span data-en="Help me find the water bottle">ช่วยหาขวดน้ำ</span>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
               </button>
               <button type="button" class="prompt-chip" data-voice-prompt="มีขวดอะไรบ้างและสีอะไร?" data-voice-prompt-en="What bottles are visible and what color are they?">
@@ -876,7 +890,7 @@
               </button>
               <button type="button" class="jumper-btn" data-open-screen="about">
                 <strong data-en="About LunaV">เกี่ยวกับ LunaV</strong>
-                <small data-en="Version 4.1.0, build 9, and creator">เวอร์ชัน 4.1.0 บิลด์ 9 และผู้จัดทำ</small>
+                <small data-en="Version 4.2.0, build 10, and creator">เวอร์ชัน 4.2.0 บิลด์ 10 และผู้จัดทำ</small>
               </button>
             </div>
           </details>
@@ -908,7 +922,7 @@
                 <span class="pipe-dot"></span>
                 <div>
                   <strong data-en="2. Transcribe the question">2. ถอดเสียงคำถาม</strong>
-                  <small id="pipe-desc-speech" data-en="Apple Dictation turns Thai or English speech into text">Apple Dictation แปลงเสียงพูดไทยหรืออังกฤษเป็นข้อความ</small>
+                  <small id="pipe-desc-speech" data-en="Apple Speech uses SpeechAnalyzer and DictationTranscriber to transcribe Thai or English on iPhone">Apple Speech ใช้ SpeechAnalyzer และ DictationTranscriber ถอดเสียงไทยหรืออังกฤษบน iPhone</small>
                 </div>
               </li>
               <li class="pipe-step" data-pipe="vision">

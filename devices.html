@@ -112,7 +112,7 @@
   <main id="main" class="devices-main">
     <header class="devices-hero wrap">
       <div class="devices-hero-copy">
-        <p class="section-kicker"><span class="tiny-orbit" aria-hidden="true"></span><span>LunaV 3.2.1</span></p>
+        <p class="section-kicker"><span class="tiny-orbit" aria-hidden="true"></span><span data-en="LunaV 4.2.0 (build 10)">LunaV 4.2.0 (บิลด์ 10)</span></p>
         <h1 data-en="Supported devices">อุปกรณ์ที่รองรับ</h1>
         <section id="device-check" class="device-check" aria-labelledby="device-check-title" hidden>
           <h2 id="device-check-title" data-en="Your device">อุปกรณ์ของคุณ</h2>
@@ -144,7 +144,7 @@
     <section id="build" class="devices-section wrap" aria-labelledby="build-title">
       <div class="devices-section-heading">
         <h2 id="build-title" data-en="Build on a Mac">สร้างแอปจากซอร์สบน Mac</h2>
-        <p data-en="Use Xcode on a Mac to build LunaV for iPhone.">ใช้ Xcode บน Mac เพื่อสร้างแอป LunaV สำหรับ iPhone</p>
+        <p data-en="Use Xcode on a Mac to build LunaV 4.2.0 (build 10) for iPhone. Follow the release’s instructions to prepare the model files.">ใช้ Xcode บน Mac เพื่อสร้าง LunaV 4.2.0 (บิลด์ 10) สำหรับ iPhone เตรียมไฟล์โมเดลตามคู่มือในรีลีส</p>
       </div>
       <dl class="build-specs">
         <div><dt data-en="Processor">ชิป</dt><dd><strong>Apple silicon</strong><span data-en="M1 or later, or A18 Pro on MacBook Neo.">M1 ขึ้นไป หรือ A18 Pro บน MacBook Neo</span></dd></div>
@@ -164,6 +164,7 @@
       <div class="build-footnotes">
         <p data-en="To install on an iPhone, select a Development Team in Xcode, pair your phone, and enable Developer Mode. LunaVModelCheck needs macOS 27.0 or later.">ถ้าจะติดตั้งแอปบน iPhone ให้เลือก Development Team ใน Xcode จับคู่โทรศัพท์ แล้วเปิด Developer Mode เครื่องมือ LunaVModelCheck ต้องใช้ macOS 27.0 ขึ้นไป</p>
         <ul class="devices-links" aria-label="ข้อมูลสำหรับสร้างแอป" data-en-aria="Build sources">
+          <li><a href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source" data-en="LunaV 4.2.0 source release">ซอร์ส LunaV 4.2.0 บน GitHub</a></li>
           <li><a href="https://developer.apple.com/xcode/system-requirements/" data-en="Apple’s Xcode requirements">ข้อกำหนด Xcode จาก Apple</a></li>
           <li><a href="https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes?changes=la__8" data-en="Xcode 27 release notes">รายละเอียด Xcode 27</a></li>
           <li><a href="https://support.apple.com/en-us/116943" data-en="Apple silicon Mac models">รายชื่อ Mac ชิป Apple silicon</a></li>
@@ -175,11 +176,11 @@
     <section id="iphone" class="devices-section wrap" aria-labelledby="iphone-title">
       <div class="devices-section-heading">
         <h2 id="iphone-title" data-en="Find your iPhone">ค้นหารุ่น iPhone</h2>
-        <p data-en="LunaV requires iOS 27 or later. Each model shows how the app measures distance. Test labels appear where results are available.">LunaV ต้องใช้ iOS 27 ขึ้นไป แต่ละรุ่นมีป้ายบอกวิธีวัดระยะและระบุว่าเคยทดสอบอะไรบ้าง</p>
+        <p data-en="LunaV requires iOS 27 or later. Each model shows the default distance method. Test labels identify the app version used for each result.">LunaV ต้องใช้ iOS 27 ขึ้นไป รายการนี้แสดงวิธีวัดระยะเริ่มต้นของ iPhone แต่ละรุ่น ป้ายผลทดสอบระบุเวอร์ชันแอปที่ใช้ทดสอบ</p>
       </div>
       <div class="depth-guide" aria-label="วิธีวัดระยะ" data-en-aria="Depth sources">
-        <div><strong class="depth-key depth-key-lidar">LiDAR</strong><p data-en="The rear LiDAR sensor measures distance. Live obstacle alerts also need vibration support.">เซ็นเซอร์ LiDAR ด้านหลังวัดระยะ การเตือนสิ่งกีดขวางขณะเปิดกล้องต้องรองรับการสั่นด้วย</p></div>
-        <div><strong class="depth-key depth-key-da3" data-en="Depth estimate">ระยะประมาณ</strong><p data-en="Depth Anything 3 estimates distance from a photo taken in LunaV. It needs lens data and enough free memory.">Depth Anything 3 ประมาณระยะจากภาพที่ถ่ายใน LunaV โดยต้องมีข้อมูลเลนส์และหน่วยความจำว่างพอ</p></div>
+        <div><strong class="depth-key depth-key-lidar">LiDAR</strong><p data-en="LunaV uses rear LiDAR by default on supported cameras. Live obstacle alerts also need vibration support.">LunaV ใช้ LiDAR ด้านหลังเป็นค่าเริ่มต้นบนกล้องที่รองรับ การสั่นเตือนสิ่งกีดขวางขณะเปิดกล้องต้องใช้เครื่องที่รองรับการสั่นด้วย</p></div>
+        <div><strong class="depth-key depth-key-da3" data-en="Depth estimate">ระยะประมาณ</strong><p data-en="Depth Anything 3 estimates distance from photos taken in LunaV using lens data. On supported LiDAR cameras, you can choose DA3 in Settings before taking a new photo. The model needs enough available memory.">Depth Anything 3 ประมาณระยะจากภาพที่ถ่ายใน LunaV และข้อมูลเลนส์ หากกล้อง LiDAR รองรับ คุณเลือก DA3 ในการตั้งค่าก่อนถ่ายภาพใหม่ได้ โมเดลต้องใช้หน่วยความจำว่างเพียงพอ</p></div>
       </div>
       <div class="catalog-tools" id="catalog-tools" hidden>
         <label class="model-search" for="model-search">

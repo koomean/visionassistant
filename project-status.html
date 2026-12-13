@@ -110,68 +110,84 @@
   <main id="main" class="wrap document-main">
     <a class="document-back" href="./"><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-en="Back to LunaV">กลับหน้า LunaV</span></a>
     <nav class="document-navigation" aria-label="เอกสาร" data-en-aria="Project documents"><a href="resources.html"><span data-en="All resources">เอกสารทั้งหมด</span></a><a href="demo.html"><span data-en="Try demo">ทดลองแอป</span></a><a href="lunavision-architecture.html"><span data-en="How LunaV works">แผนผังการทำงาน</span></a><a href="devices.html"><span data-en="Supported devices">อุปกรณ์ที่รองรับ</span></a><a href="project-status.html" aria-current="page"><span data-en="Project status">สถานะโครงการ</span></a><a href="licensing.html"><span data-en="Licensing">สิทธิการใช้งาน</span></a><a href="credits.html"><span data-en="Credits and sources">เครดิตและแหล่งที่มา</span></a></nav>
-    <article class="document" data-document-language="th" lang="th">
+    <article class="document">
+<div><div data-document-language="th" lang="th">
 <h1 lang="th">สถานะโครงการ LunaV</h1>
-<p lang="th"><strong>LunaV 4.1.0 (บิลด์ 9)</strong> คือบิลด์ปัจจุบันของแอปต้นแบบวิจัย ใช้กับ iOS 27.0 ขึ้นไป เผยแพร่ซอร์สโค้ดเมื่อ <strong>30 พฤศจิกายน 2026</strong> ตามเวลาไทย <a href="https://github.com/koomean/visionassistant/releases/tag/v4.1.0-source">ดูซอร์ส LunaV 4.1.0</a></p>
+<p lang="th"><strong>LunaV 4.2.0 (บิลด์ 10)</strong> คือบิลด์ปัจจุบันของแอปต้นแบบวิจัยสำหรับ iPhone ใช้กับ iOS 27.0 ขึ้นไป เผยแพร่ซอร์สโค้ดเมื่อ <strong>13 ธันวาคม 2026</strong> ตามเวลาไทย</p>
+<h2 lang="th">สิ่งที่เปลี่ยนใน 4.2.0</h2>
+<ul>
+<li lang="th"><strong>ถามต่อเรื่องวัตถุเดิม</strong> เมื่อ LunaV ระบุวัตถุได้แล้ว คุณถามระยะต่อหรือขอให้ตอบเป็นเซนติเมตรได้ ถ้ามีหลายชิ้นตรงกับคำถาม แอปจะขอให้ระบุด้านหรือสี</li>
+<li lang="th"><strong>วัดระยะจากกล้องถึงผิววัตถุ</strong> แอปตรวจหลายจุดบนผิววัตถุเพื่อลดผลจากพื้นหลัง และแยกคำถามเรื่องขนาดวัตถุไว้คนละขั้นตอน คุณเพิ่มค่าปรับเทียบจากหลายระยะสำหรับกล้องและแหล่งข้อมูลระยะเดียวกันได้</li>
+<li lang="th"><strong>อ่านราคาและเวลาที่พิมพ์ไว้</strong> แอปใช้ผล Apple Vision OCR ตรวจราคา เวลาเต็ม และช่วงเวลา การสรุปข้อความภาษาไทยเฉพาะเรื่องจะเก็บบรรทัดที่เกี่ยวข้องไว้ด้วยกัน</li>
+<li lang="th"><strong>ลดงานที่ทำซ้ำ</strong> แอปเริ่มเตรียม Apple Dictation ก่อน และใช้ผลอ่านตัวอักษรจากภาพเดิมซ้ำได้ บนเครื่องที่ใช้ Depth Anything 3 แอปขอให้ระบุวัตถุเพิ่มได้ก่อนประเมินระยะ และตรวจหน่วยความจำที่ iOS อนุญาตให้ใช้ก่อนโหลดโมเดลขนาดใหญ่</li>
+</ul>
+<p lang="th"><a href="demo.html">ลองขั้นตอนบนเว็บเดโม</a> · <a href="lunavision-architecture.html">ดูแผนผังการทำงาน</a></p>
+</div><div data-document-language="en" lang="en">
+<h1>LunaV project status</h1>
+<p><strong>LunaV 4.2.0 (build 10)</strong> is the current research build for iPhone and requires iOS 27.0 or later. The source release was published on <strong>13 December 2026</strong> in Thailand.</p>
+<h2>What changed in 4.2.0</h2>
+<ul>
+<li><strong>Ask about the same object.</strong> After LunaV identifies an object, you can ask how far away it is and then request centimetres. When several objects match, LunaV asks you to specify a side or colour.</li>
+<li><strong>Measure from the camera to the object.</strong> LunaV checks several points on the object’s surface to limit interference from the background. It handles requests for an object’s dimensions separately. You can calibrate the same camera and depth source with reference measurements taken at several distances.</li>
+<li><strong>Read printed prices and times.</strong> LunaV uses Apple Vision OCR to check prices, complete times and time ranges against the text in the photo. Focused Thai summaries keep related lines together.</li>
+<li><strong>Reduce repeated work.</strong> Apple Dictation starts preparing first. Questions about the same photo can reuse its scanned text. On phones that use Depth Anything 3, LunaV can ask for clarification before estimating depth. Large model loads use the memory budget iOS reports.</li>
+</ul>
+<p><a href="demo.html">Try the workflow in the web demo</a> · <a href="lunavision-architecture.html">See how the app works</a></p>
+</div></div>
+<div id="test-results"><div data-document-language="th" lang="th">
 <h2 lang="th">ผลทดสอบล่าสุด</h2>
-<p lang="th">ทดสอบบิลด์ 9 เมื่อ <strong>29 พฤศจิกายน 2026</strong> บน <strong>เครื่องจำลอง iPhone 17e ที่ใช้ iOS 27.2</strong> รอบล่าสุดผ่าน <strong>325 จาก 325 รายการ</strong></p>
+<p lang="th">วันที่ <strong>13 ธันวาคม 2026</strong> ทดสอบโค้ด Swift ของซอร์ส 4.2.0 เฉพาะส่วนบน <strong>Mac ชิป Apple Silicon</strong> ด้วยข้อมูลจำลอง ผ่าน <strong>82 จาก 82 กรณี</strong> ในสองชุดด้านล่าง</p>
 <div class="document-table" role="region" tabindex="0" aria-label="ตาราง: ผลทดสอบล่าสุด"><table><thead><tr>
 <th scope="col">ชุดทดสอบ</th>
 <th scope="col">ผ่าน</th>
 <th scope="col">สิ่งที่ตรวจ</th>
 </tr></thead><tbody>
 <tr>
-<td>การทำงานย่อย</td>
-<td><strong>322/322</strong></td>
-<td>การทำงานของแอป รวมถึงการอ่านข้อความ การหาข้อมูลที่พิมพ์ไว้ เช่น วันหมดอายุ และการอ่านออกเสียง</td>
+<td>ระยะและการปรับเทียบ</td>
+<td><strong>64/64</strong></td>
+<td>เลือกวัตถุให้ตรงคำถาม ขอข้อมูลเพิ่มเมื่อกำกวม คัดค่าจากพื้นหลัง ตรวจจุดบนผิววัตถุ และรวมค่าปรับเทียบ</td>
 </tr>
 <tr>
-<td>หน้าจอที่เลือกทดสอบ</td>
-<td><strong>3/3</strong></td>
-<td>ระบุพื้นที่จากภาพเดิมเมื่อแอปถามกลับ อ่านราคาจากข้อความในภาพ และอ่านหัวฉลากเด่น</td>
+<td>การอ่านข้อความและสรุป</td>
+<td><strong>18/18</strong></td>
+<td>การค้นข้อความที่พิมพ์ไว้ 15 กรณี รวมราคาและช่วงเวลา และการสรุปโดยคงบรรทัดที่เกี่ยวข้องไว้ด้วยกัน 3 กรณี</td>
 </tr>
 </tbody></table></div>
-<p lang="th">ผลทดสอบหน้าจอครอบคลุมสามกรณีที่ระบุไว้บนเครื่องจำลอง</p>
-<h2 lang="th">สิ่งที่เปลี่ยนใน 4.1.0</h2>
-<ul>
-<li lang="th"><strong>ถามข้อมูลเฉพาะจุด</strong> ขอให้อ่านราคา วันหมดอายุ เบอร์โทร หรือเวลาเปิดร้านที่พิมพ์อยู่ในภาพ ถ้ามีหลายส่วนตรงกับคำถาม บอกตำแหน่งเพิ่มได้ เช่น «ด้านขวา» แล้วแอปจะใช้ภาพเดิม</li>
-<li lang="th"><strong>เลือกกลุ่มข้อความได้ทันทีที่แสดง</strong> เลือกกลุ่มได้ระหว่างรอป้ายกำกับ เช่น เมนูหรือป้าย คำถามต่อไปจะใช้กลุ่มที่เลือก</li>
-<li lang="th"><strong>ลองอ่านข้อความตัวเล็กอีกครั้ง</strong> แอปลองอ่านจากส่วนย่อยของภาพต้นฉบับได้ ถ้ายืนยันตัวเลขไม่ได้ แอปจะขอภาพที่ถ่ายใกล้ขึ้น</li>
-<li lang="th"><strong>สรุปจากข้อความในภาพ</strong> ขอให้สรุปเฉพาะเรื่องหรือสรุปทั้งหมดในพื้นที่ที่เลือก ถ้าหาข้อมูลที่ขอไม่เจอ แอปจะแจ้งให้ทราบ</li>
-<li lang="th"><strong>ฟังไทยและอังกฤษในคำตอบเดียว</strong> แอปคงตัวเลขตามต้นฉบับ และสลับภาษาอ่านได้เมื่อมีเสียงระบบของ Apple ทั้งสองภาษาบนเครื่อง</li>
-</ul>
-<p lang="th"><a href="demo.html">ลองอ่านฉลากหรือสรุปเมนูบนเดโม</a></p>
-</article><article class="document" data-document-language="en" lang="en">
-<h1>LunaV project status</h1>
-<p><strong>LunaV 4.1.0 (build 9)</strong> is the current research build and requires iOS 27.0 or later. The source was published on <strong>30 November 2026</strong> in Thailand. <a href="https://github.com/koomean/visionassistant/releases/tag/v4.1.0-source">Get the LunaV 4.1.0 source</a>.</p>
+<p lang="th">ผลนี้ครอบคลุมการทำงานของโค้ด Swift ตามกรณีในตาราง การตรวจกล้อง ไมโครโฟน และ LiDAR บน iPhone จริง รวมถึงการวัดหน่วยความจำและแบตเตอรี่ต่อเนื่องของบิลด์ 10 ยังรอดำเนินการ</p>
+</div><div data-document-language="en" lang="en">
 <h2>Latest test results</h2>
-<p>Build 9 ran on an <strong>iPhone 17e Simulator with iOS 27.2</strong> on <strong>29 November 2026</strong>. The latest run passed <strong>325 of 325 tests</strong>.</p>
+<p>On <strong>13 December 2026</strong>, focused Swift tests for the 4.2.0 source ran on an <strong>Apple Silicon Mac</strong> with simulated inputs. <strong>82 of 82 cases passed</strong> across the two groups below.</p>
 <div class="document-table" role="region" tabindex="0" aria-label="Latest test results table"><table><thead><tr>
 <th scope="col">Test group</th>
 <th scope="col">Passed</th>
 <th scope="col">What it covered</th>
 </tr></thead><tbody>
 <tr>
-<td>Unit tests</td>
-<td><strong>322/322</strong></td>
-<td>App logic, including text reading, printed details such as expiry dates, and answer speech.</td>
+<td>Distance and calibration</td>
+<td><strong>64/64</strong></td>
+<td>Matching the right object, rejecting ambiguous targets and background readings, checking surface samples, and combining calibration samples.</td>
 </tr>
 <tr>
-<td>Selected interface tests</td>
-<td><strong>3/3</strong></td>
-<td>Choosing an area in the same photo after a follow-up, reading a price from OCR, and reading a prominent label heading.</td>
+<td>Printed text and summaries</td>
+<td><strong>18/18</strong></td>
+<td>15 checks for finding printed text, including prices and full time ranges, and 3 checks for summaries that keep related text together.</td>
 </tr>
 </tbody></table></div>
-<p>The interface tests cover the three workflows listed above on a simulated device.</p>
-<h2>What changed in 4.1.0</h2>
+<p>These tests cover the Swift logic for the listed cases. Camera, microphone and LiDAR performance on a physical iPhone, plus extended memory and battery comparisons for build 10, are pending.</p>
+</div></div>
+<div id="releases"><div data-document-language="th" lang="th">
+<h2 lang="th">ดาวน์โหลดซอร์สโค้ด</h2>
 <ul>
-<li><strong>Ask for a specific detail.</strong> You can ask for a printed price, expiry date, phone number, or opening time. If several areas match, say where to look, for example “on the right”. LunaV uses the same photo.</li>
-<li><strong>Choose a text group as soon as it appears.</strong> You can choose a group while labels such as “menu” or “sign” are still being added. Follow-up questions use the selected group.</li>
-<li><strong>Read small print.</strong> LunaV can try reading a smaller part of the original photo. If it cannot confirm a number, it asks for a closer photo.</li>
-<li><strong>Summarise what is printed.</strong> Ask for a topic or request a general summary of the selected area. The summary uses the text in the photo and says when the requested detail is missing.</li>
-<li><strong>Listen to Thai and English in the same answer.</strong> Printed numbers are kept. Reading can switch between Thai and English when both Apple system voices are installed.</li>
+<li lang="th"><strong>LunaV 4.2.0 (บิลด์ 10)</strong> เปิดซอร์สด้วย Xcode 27.1 ขึ้นไป แล้วทำตาม README ของแอปเพื่อเตรียมโมเดลและตั้งค่าการเซ็นแอป <a href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source">รายละเอียดรุ่น</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/LunaV-4.2.0-source.zip">ซอร์ส ZIP</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/SHA256SUMS.txt">ค่า SHA-256</a></li>
+<li lang="th"><strong>LunaV Lite 4.2.0 (บิลด์ 9)</strong> รุ่นสำหรับ iPhone และ iPad ที่ใช้ iOS หรือ iPadOS 27.0 ขึ้นไป <a href="lite.html">หน้า LunaV Lite</a> · <a href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-lite">ซอร์สรุ่น Lite</a></li>
 </ul>
-<p><a href="demo.html">Try reading a label or summarising a menu in the web demo</a>.</p>
+</div><div data-document-language="en" lang="en">
+<h2>Source releases</h2>
+<ul>
+<li><strong>LunaV 4.2.0 (build 10).</strong> Open the source in Xcode 27.1 or later. Follow the app README to prepare the models and configure signing. <a href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source">Release notes</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/LunaV-4.2.0-source.zip">Source ZIP</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/SHA256SUMS.txt">SHA-256 checksum</a></li>
+<li><strong>LunaV Lite 4.2.0 (build 9).</strong> The separate edition for iPhone and iPad requires iOS or iPadOS 27.0 or later. <a href="lite.html">LunaV Lite</a> · <a href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-lite">Lite source release</a></li>
+</ul>
+</div></div>
 </article>
     <div class="document-source"><a href="docs/th/PROJECT-STATUS.md" data-document-original="PROJECT-STATUS.md" data-en="Read the English Markdown original">อ่านต้นฉบับ Markdown ภาษาไทย</a><span aria-hidden="true">·</span><a href="https://github.com/koomean/visionassistant/blob/main/docs/th/PROJECT-STATUS.md" data-document-github="PROJECT-STATUS.md" data-en="View document source on GitHub">ดูซอร์สเอกสารบน GitHub</a></div>
   </main>
