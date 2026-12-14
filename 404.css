@@ -1,38 +1,100 @@
 /* Copyright (C) 2026 Wachirawich Kripindakul. SPDX-License-Identifier: AGPL-3.0-or-later. See LICENSE. */
-.not-found-page{min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 82% 35%,rgba(50,74,122,.17),transparent 42rem),var(--night)}
-.lost-main{flex:1;display:grid;align-items:center;padding-top:calc(var(--site-header-height) + 55px);padding-bottom:55px;isolation:isolate}
-.lost-layout{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:65px}
-.lost-copy{max-width:600px;position:relative;z-index:1}
-.lost-label{font-size:.8rem;color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:8px;min-height:1.85em}
-.lost-label-code,.lost-label-message,.lost-label-divider{display:inline-block;line-height:1}
-.lost-label-code{font-weight:500}
-.lost-label::before{content:'';width:28px;height:1px;background:var(--gold);opacity:.65}
-html .not-found-page .lost-copy h1{font-size:clamp(2.8rem,4.6vw,4.4rem);letter-spacing:-.05em;line-height:1.18;max-width:15ch}
-html[lang=th] .not-found-page .lost-copy h1{font-size:clamp(2.5rem,3.6vw,3.65rem);line-height:1.5;letter-spacing:-.04em;max-width:17ch}
-.lost-description{color:var(--muted);max-width:43ch;font-size:.96rem;line-height:1.95;margin-top:23px}
-.lost-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.lost-actions .button{gap:12px}
-.lost-help{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin-top:27px;font-size:.75rem;color:var(--blue)}
-.lost-help a:hover{text-decoration:underline;text-underline-offset:5px;color:var(--gold)}
-.lost-scene{position:relative;width:min(440px,100%);aspect-ratio:1;justify-self:center;pointer-events:none;overflow:clip}
-.lost-orbit{position:absolute;inset:5%;border:1px solid rgba(167,189,237,.2);border-radius:50%;transform:rotate(-25deg);animation:lost-outer-orbit 48s linear infinite}
-.lost-orbit::before{content:'';position:absolute;width:7px;height:7px;border-radius:50%;top:18%;left:10%;background:var(--gold);box-shadow:0 0 20px #dac7a044}
-.lost-orbit-inner{inset:14%;border-style:dashed;border-color:rgba(167,189,237,.13);transform:rotate(20deg);animation-name:lost-inner-orbit;animation-duration:64s;animation-direction:reverse}
-.lost-moon-body{position:absolute;inset:22%;aspect-ratio:1;filter:drop-shadow(0 0 45px #a7bded12)}
-.lost-moon{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
-.lost-moon-shadow{position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,transparent 32%,#080f2020 58%,#080f20c4 95%)}
-.lost-star-track{position:absolute;inset:4%;animation:lost-star-orbit 36s linear infinite}
-.lost-star-track-inner{animation-duration:52s;animation-direction:reverse}
-.lost-star{position:absolute;color:var(--blue);font-size:23px;line-height:1;font-weight:300;left:10%;bottom:13%;animation:lost-star-counter 36s linear infinite}
-.lost-star-small{left:auto;bottom:auto;right:13%;top:12%;font-size:15px;color:var(--gold);animation-duration:52s;animation-direction:reverse}
-.lost-coordinate{position:absolute;bottom:0;left:0;right:0;text-align:center;color:var(--faint);font-size:.68rem;letter-spacing:.03em}
-.lost-footer{border-top:1px solid var(--line);padding:22px 0;color:var(--faint);font-size:.68rem}
-.lost-footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.lost-footer a{color:var(--blue)}
-.lost-footer a:hover{color:var(--gold)}
-@media(max-width:880px){.lost-layout{gap:25px}.lost-description{font-size:.87rem}.lost-actions .button{font-size:.74rem;padding-inline:17px}.lost-help{font-size:.7rem;gap:9px 18px}}
-@media(max-width:640px){.lost-main{padding-top:calc(var(--site-header-height) + 24px);padding-bottom:35px}.lost-layout{grid-template-columns:1fr;gap:28px}.lost-scene{grid-row:1;width:min(260px,72vw)}.lost-copy{text-align:center;max-width:480px;margin-inline:auto}.lost-label{justify-content:center;font-size:.72rem;margin-bottom:16px}.lost-label::before{width:22px}html .not-found-page .lost-copy h1{font-size:2.7rem;margin-inline:auto;max-width:15ch}html[lang=th] .not-found-page .lost-copy h1{font-size:2.45rem;max-width:17ch}.lost-description{margin:15px auto 0;font-size:.86rem;max-width:42ch}.lost-actions,.lost-help{justify-content:center}.lost-actions{margin-top:24px;gap:10px}.lost-actions .button{font-size:.74rem;min-height:49px}.lost-help{margin-top:23px}.lost-footer{text-align:center;padding-block:18px}.lost-footer .wrap{justify-content:center;gap:8px 20px}}
-@media(max-width:360px){html .not-found-page .lost-copy h1{font-size:2.4rem}html[lang=th] .not-found-page .lost-copy h1{font-size:2.1rem}.lost-actions .button{font-size:.7rem;padding-inline:14px}.lost-main{padding-top:calc(var(--site-header-height) + 16px)}.lost-layout{gap:23px}}
+.not-found-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 74% 47%, #1e3a685c, transparent 42rem), var(--night);
+}
+.lost-main {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  padding-block: calc(var(--site-header-height) + 48px) 48px;
+  isolation: isolate;
+}
+.lost-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.14fr;
+  gap: clamp(24px, 4vw, 70px);
+  align-items: center;
+}
+.lost-copy { position: relative; z-index: 1; }
+.lost-label {
+  color: var(--gold);
+  font-size: 1.05rem;
+  font-weight: 580;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+}
+.lost-label-code,.lost-label-message,.lost-label-divider { display: inline-block; line-height: 1.45; }
+.lost-label::before { content: ''; width: 28px; height: 1px; background: var(--gold); opacity: .65; }
+html .not-found-page .lost-copy h1 {
+  font-size: clamp(3rem, 5.25vw, 5rem);
+  letter-spacing: -.05em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+html[lang=th] .not-found-page .lost-copy h1 { font-size: clamp(2.5rem, 4.25vw, 4rem); letter-spacing: -.035em; line-height: 1.44; }
+.lost-description { max-width: 42ch; font-size: clamp(1.05rem,1.45vw,1.2rem); line-height: 1.8; color: #b9c8df; margin-top: 18px; text-wrap: pretty; }
+.lost-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.lost-actions .button {
+  min-height: 54px;
+  display: inline-flex;
+  justify-content: center;
+  gap: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 11px 22px;
+  border-radius: 12px;
+}
+.lost-help { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 22px; margin-top: 20px; font-size: 1rem; color: var(--blue); }
+.lost-help a, .lost-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.lost-help a:is(:hover,:focus-visible),.lost-footer a:is(:hover,:focus-visible) { color: var(--gold); text-decoration: underline; text-underline-offset: 5px; }
+
+/* The moon replaces the zero. Size its orbital plane from one square so the
+   artwork stays circular even in narrow or landscape Safari viewports. */
+.lost-scene { position: relative; width: min(620px,100%); aspect-ratio: 600 / 380; justify-self: center; pointer-events: none; }
+.lost-digits { display: block; width: 100%; height: auto; }
+.lost-sky { position: absolute; width: 60%; aspect-ratio: 1; left: 20%; top: 50%; transform: translateY(-50%); }
+.lost-orbit { position: absolute; inset: 5%; border: 1px solid #a7c9ff45; border-radius: 50%; animation: lost-outer-orbit 48s linear infinite; }
+.lost-orbit::before { content: ''; position: absolute; width: 7px; height: 7px; border-radius: 50%; top: 20%; left: 10%; transform: translate(-50%, -50%); background: var(--gold); box-shadow: 0 0 14px #e6cea1; }
+.lost-orbit-inner { inset: 14%; border-style: dashed; border-color: #a7c9ff36; animation-name: lost-inner-orbit; animation-duration: 64s; animation-direction: reverse; }
+.lost-moon-body { position: absolute; width: 51%; aspect-ratio: 1; top: 24.5%; left: 24.5%; filter: drop-shadow(0 0 30px #a7bded42); }
+.lost-moon { display: block; width: 100%; height: auto; object-fit: contain; }
+.lost-moon-shadow { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 25%, transparent 25%, #080f2044 50%, #080f20df 74%); }
+.lost-star-track { position: absolute; inset: 5%; animation: lost-star-orbit 36s linear infinite; }
+.lost-star-track-inner { inset: 14%; animation-duration: 52s; animation-direction: reverse; }
+.lost-star { position: absolute; width: 9%; fill: var(--blue); right: 15.5%; top: 5.5%; animation: lost-star-counter 36s linear infinite; }
+.lost-star-small { top: auto; right: auto; left: 16%; bottom: 6%; width: 8%; fill: var(--gold); animation-duration: 52s; animation-direction: reverse; }
+.lost-footer { border-top: 1px solid var(--line); padding-top: 20px; color: #aabbd3; font-size: .925rem; }
+.lost-footer .wrap { display: flex; justify-content: space-between; gap: 5px 18px; align-items: center; flex-wrap: wrap; }
+.lost-footer a { color: var(--blue); }
+
+@media(max-width: 1020px) {
+  .lost-layout { grid-template-columns: 1.2fr 1fr; }
+  .lost-actions .button { padding-inline: 16px; }
+}
+@media(max-width: 820px) {
+  .lost-main { padding-block: calc(var(--site-header-height) + 25px) 36px; }
+  .lost-layout { grid-template-columns: 1fr; gap: 22px; }
+  .lost-scene { grid-row: 1; width: min(400px,82vw,44svh); }
+  .lost-copy { text-align: center; max-width: 550px; margin-inline: auto; }
+  .lost-label { justify-content: center; margin-bottom: 10px; }
+  .lost-label::before { display: none; }
+  html .not-found-page .lost-copy h1 { font-size: clamp(2.2rem, 8.4vw, 3.5rem); }
+  html[lang=th] .not-found-page .lost-copy h1 { font-size: clamp(1.9rem, 8.3vw, 3.35rem); }
+  .lost-description { margin: 12px auto 0; font-size: 1rem; max-width: 35ch; }
+  .lost-actions, .lost-help, .lost-footer .wrap { justify-content: center; }
+  .lost-actions { margin-top: 23px; gap: 10px; }
+  .lost-help { gap: 0 16px; margin-top: 14px; font-size: .94rem; }
+  .lost-footer { text-align: center; }
+}
+@media(max-width: 375px) {
+  .lost-actions .button { width: 100%; }
+  .lost-help { display: grid; grid-template-columns: repeat(2,auto); justify-items: center; }
+}
 /* Only the decorative tracks orbit; the Moon and the recovery controls stay still. */
 @keyframes lost-outer-orbit{from{transform:rotate(-25deg)}to{transform:rotate(335deg)}}
 @keyframes lost-inner-orbit{from{transform:rotate(20deg)}to{transform:rotate(380deg)}}

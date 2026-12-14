@@ -101,6 +101,22 @@
     }
   }
 
+  // Manual selection holds that step for reading until the visitor resumes.
+  nodes.forEach((node, index) => {
+    node.addEventListener('click', () => {
+      clearTimeout(timer);
+      observer?.disconnect();
+      autoplay = false;
+      showStep(index);
+      playLabel.hidden = true;
+      replayLabel.hidden = false;
+      remaining = duration[index];
+      setState(index === nodes.length - 1 ? 'complete' : 'paused');
+    });
+  });
+  player.querySelector('.flow-captions').addEventListener('focusin', () => {
+    if (state === 'playing') pausePlayback();
+  });
   replay.addEventListener('click', start);
   pause.addEventListener('click', () => {
     if (state === 'playing') pausePlayback();

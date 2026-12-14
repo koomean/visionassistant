@@ -18,6 +18,38 @@
   let sceneCentre = 0;
   let revealObserver;
 
+  // Keep the mailto link and selectable address available without clipboard access.
+  const copyButton = document.querySelector('.copy-email');
+  const address = document.querySelector('.email-address');
+  const status = document.querySelector('.contact-mail-status');
+  if (copyButton && address && status && navigator.clipboard?.writeText) {
+    let reset;
+    const clearResult = () => {
+      status.textContent = '';
+      copyButton.classList.remove('copied');
+      clearTimeout(reset);
+    };
+    // Cloudflare can temporarily render an email placeholder on the published page.
+    const checkAddress = () => { copyButton.hidden = !address.textContent.includes('@'); };
+    checkAddress();
+    window.addEventListener('load', checkAddress, { once: true });
+    copyButton.addEventListener('click', async () => {
+      clearResult();
+      try {
+        await navigator.clipboard.writeText(address.textContent.trim());
+        copyButton.classList.add('copied');
+        status.textContent = root.lang === 'en' ? 'Email address copied.' : 'คัดลอกอีเมลแล้ว';
+      } catch {
+        const selection = window.getSelection();
+        selection?.selectAllChildren(address);
+        status.textContent = root.lang === 'en' ? 'Copy the selected address manually.' : 'กรุณาคัดลอกอีเมลที่เลือกไว้';
+      }
+      reset = setTimeout(clearResult, 3500);
+    });
+    window.addEventListener('lunav:languagechange', clearResult);
+    window.addEventListener('pagehide', clearResult);
+  }
+
   function seeded(seed) {
     return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   }

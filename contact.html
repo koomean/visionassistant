@@ -59,11 +59,11 @@
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/noto-sans-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=luna-20261103-safari">
-  <link rel="stylesheet" href="site-shell.css?v=luna-20261118-moon-return">
-  <link rel="stylesheet" href="contact.css?v=luna-20261102-polish">
-  <script src="site-shell.js?v=luna-20261118-moon-return" defer></script>
-  <script src="docs-language.js?v=luna-20261031-nav" defer></script>
-  <script src="contact.js?v=luna-20261102-polish" defer></script>
+  <link rel="stylesheet" href="site-shell.css?v=luna-20261214-sky">
+  <link rel="stylesheet" href="contact.css?v=luna-20261214-sky">
+  <script src="site-shell.js?v=luna-20261214-sky" defer></script>
+  <script src="docs-language.js?v=luna-20261214-sky" defer></script>
+  <script src="contact.js?v=luna-20261214-sky" defer></script>
   <title data-title-th="ติดต่อ LunaV" data-title-en="Contact LunaV">ติดต่อ LunaV</title>
 </head>
 <body class="contact-page">
@@ -76,35 +76,38 @@
       <a class="brand" href="/#overview" data-home-anchor="overview" aria-label="LunaV หน้าแรก" data-en-aria="LunaV home"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M26 19.1A12 12 0 0 1 12.9 6 12 12 0 1 0 26 19.1Z"/><path d="m23 3 .9 3.1L27 7l-3.1.9L23 11l-.9-3.1L19 7l3.1-.9Z"/></svg><span>LunaV<span class="brand-dot">.</span></span></a>
       <nav id="navigation" aria-label="เมนูหลัก" data-en-aria="Main navigation">
         <a href="/#features" data-home-anchor="features" data-en="Features">ความสามารถ</a>
-        <a href="/#how" data-home-anchor="how" data-en="How to use it">วิธีใช้แอป</a>
-        <a href="/#models" data-home-anchor="models" data-en="Technology">เทคโนโลยี</a>
-        <a href="/#privacy" data-home-anchor="privacy" data-en="Privacy">ความเป็นส่วนตัว</a>
-        <a href="/#opensource" data-home-anchor="opensource" data-en="Open source">โอเพนซอร์ส</a>
-        <a href="/demo.html" data-secondary-link data-en="Try demo">ทดลองแอป</a>
-        <a href="/contact.html" aria-current="page" data-en="Contact">ติดต่อ</a>
+        <a href="/#how" data-home-anchor="how" data-en="How to use">วิธีใช้แอป</a>
+        <a href="/devices.html" data-secondary-link data-en="Devices">รุ่นที่รองรับ</a>
+        <a class="lite-link" href="/lite.html" data-secondary-link>LunaV Lite</a>
         <div class="nav-more">
-          <button class="nav-more-toggle" type="button" aria-expanded="false" aria-controls="more-navigation"><span data-en="More">อื่น ๆ</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
+          <button class="nav-more-toggle" type="button" aria-expanded="false" aria-controls="more-navigation"><span data-en="Project">โครงการ</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
           <div class="nav-more-panel" id="more-navigation" hidden>
-            <div class="nav-more-heading"><span data-en="About the project">ข้อมูลโครงการ</span></div>
             <div class="nav-more-grid">
               <a class="nav-more-link" href="/lunavision-architecture.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="6" rx="1.5"/><rect x="2" y="16" width="8" height="6" rx="1.5"/><rect x="14" y="16" width="8" height="6" rx="1.5"/><path d="M12 8v4M6 16v-4h12v4"/></svg><span><strong data-en="How LunaV works">แผนผังการทำงาน</strong><small data-en="From the camera to an answer">จากกล้องถึงคำตอบ</small></span></a>
               <a class="nav-more-link" href="/project-status.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m0 16h16M8 15l4-5 4 3 5-7"/></svg><span><strong data-en="Project status">สถานะโครงการ</strong><small data-en="Current version and test results">เวอร์ชันล่าสุดและผลทดสอบ</small></span></a>
-              <a class="nav-more-link" href="/devices.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg><span><strong data-en="Supported devices">อุปกรณ์ที่รองรับ</strong><small data-en="iPhone compatibility and Mac setup">รุ่น iPhone ที่รองรับและการเตรียม Mac</small></span></a>
+              <a class="nav-more-link" href="/#models" data-home-anchor="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/></svg><span><strong data-en="Technology">เทคโนโลยี</strong><small data-en="On-device models and tools">โมเดลและเครื่องมือบน iPhone</small></span></a>
+              <a class="nav-more-link" href="/#faq" data-home-anchor="faq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 1 20 0 10 10 0 0 1-20 0Zm7-3a3 3 0 1 1 5 2c-1.5 1-2 1.3-2 3m0 3v.25"/></svg><span><strong data-en="FAQ">คำถามที่พบบ่อย</strong><small data-en="Setup, voices and app settings">การติดตั้ง เสียงอ่าน และการตั้งค่า</small></span></a>
+              <a class="nav-more-link" href="/#privacy" data-home-anchor="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.8 5v6c0 4.9 4.4 8.8 8.2 11 3.8-2.2 8.2-6.1 8.2-11V5ZM8 11.5l3 3 5-5"/></svg><span><strong data-en="Privacy">ความเป็นส่วนตัว</strong><small data-en="How photos and audio are handled">การจัดการภาพและเสียง</small></span></a>
+              <a class="nav-more-link" href="/#opensource" data-home-anchor="opensource"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span><strong data-en="Open source">โอเพนซอร์ส</strong><small data-en="App source and releases">ซอร์สโค้ดและเวอร์ชันของแอป</small></span></a>
               <a class="nav-more-link" href="/licensing.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H5V3Zm8 0v5h5M8 12h8m-8 4h6"/></svg><span><strong data-en="Licensing">สิทธิการใช้งาน</strong><small data-en="AGPL and commercial licences">AGPL และสิทธิเชิงพาณิชย์</small></span></a>
               <a class="nav-more-link" href="/credits.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1Z"/></svg><span><strong data-en="Credits and sources">เครดิตและแหล่งที่มา</strong><small data-en="Models, images, and fonts">โมเดล ภาพ และฟอนต์</small></span></a>
             </div>
             <a class="nav-more-all" href="/resources.html" data-secondary-link><span data-en="All project resources">ดูเอกสารและลิงก์ทั้งหมด</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </div>
+        <a href="/contact.html" data-secondary-link data-en="Contact">ติดต่อ</a>
+        <a class="mobile-demo" href="/demo.html" data-secondary-link data-en="Try demo">ทดลองแอป</a>
+        <a class="mobile-project" href="https://github.com/koomean/visionassistant">GitHub</a>
         <noscript><a class="nav-more-fallback" href="/resources.html">ข้อมูลเพิ่มเติม / Resources</a></noscript>
       </nav>
       <div class="header-actions">
         <div class="language-switch" role="group" aria-label="เลือกภาษา" data-en-aria="Choose language">
-          <button type="button" data-language="th" aria-pressed="true" lang="th">TH</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-pressed="false" lang="en">EN</button>
+          <button type="button" data-language="th" aria-pressed="true" lang="th" aria-label="ภาษาไทย">TH</button>
+          <button type="button" data-language="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
         </div>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="เปิดเมนู" data-en-aria="Toggle menu"><span></span><span></span></button>
         <a class="github-link" href="https://github.com/koomean/visionassistant" aria-label="LunaV บน GitHub" data-en-aria="LunaV on GitHub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .5a12 12 0 0 0-3.793 23.385c.6.11.82-.26.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.839 1.237 1.839 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.304-5.467-1.333-5.467-5.932 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.52 11.52 0 0 1 12 6.3c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.654 1.652.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.807 5.625-5.479 5.922.43.372.823 1.102.823 2.222v3.293c0 .32.216.694.825.576A12 12 0 0 0 12 .5Z"/></svg></a>
-        <a class="lite-link" href="/lite.html" data-secondary-link aria-label="เกี่ยวกับ LunaV Lite" data-en-aria="About LunaV Lite"><span class="lite-link-brand">LunaV </span>Lite</a>
+        <a href="/demo.html" data-secondary-link class="nav-demo"><svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M5 3.9a1.1 1.1 0 0 1 1.65-.96l10.3 6.1a1.1 1.1 0 0 1 0 1.92l-10.3 6.1A1.1 1.1 0 0 1 5 16.1Z"/></svg><span data-en="Try demo">ทดลองแอป</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="เมนูหลัก" data-en-aria="Main menu"><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -114,26 +117,48 @@
       <section class="contact-hero wrap" aria-labelledby="page-title">
         <div class="contact-hero-copy">
           <h1 id="page-title" data-en="Contact LunaV">ติดต่อ LunaV</h1>
-          <p class="contact-hero-description" data-en="Ask a question, share feedback, or propose working together.">ส่งคำถาม ข้อเสนอแนะ หรือไอเดียที่อยากทำร่วมกันได้เลย</p>
+          <p class="contact-hero-description" data-en="Ask a question, share feedback, or propose working together.">สอบถามการใช้งาน แนะนำสิ่งที่อยากให้ปรับปรุง หรือคุยเรื่องความร่วมมือกับเราได้ทางอีเมล</p>
+          <div class="contact-mail">
+            <a class="email-link" href="mailto:lunav@koomean.com">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 7.5 6a2.5 2.5 0 0 0 3 0L21 6"/></svg>
+              <span class="email-address">lunav@koomean.com</span>
+            </a>
+            <button type="button" class="copy-email" hidden>
+              <svg class="icon copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2"/></svg>
+              <svg class="icon copied-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 12 6 6L21 6"/></svg>
+              <span data-en="Copy email">คัดลอกอีเมล</span>
+            </button>
+          </div>
+          <p role="status" class="contact-mail-status"></p>
         </div>
         <div class="contact-lunar-scene" aria-hidden="true">
-          <div class="contact-lunar-orbit contact-orbit-outer"><span class="contact-orbit-satellite"></span></div>
-          <div class="contact-lunar-orbit contact-orbit-inner"></div>
-          <svg class="contact-constellation" viewBox="0 0 600 600"><path d="m25 158 101-44 71 54M424 472l74-76 66 27"/><g><circle cx="25" cy="158" r="3"/><circle cx="126" cy="114" r="2"/><circle cx="197" cy="168" r="3"/><circle cx="424" cy="472" r="2"/><circle cx="498" cy="396" r="3"/><circle cx="564" cy="423" r="2"/></g></svg>
+          <svg class="contact-constellation" viewBox="0 0 570 420" fill="none">
+            <g stroke="currentColor"><circle cx="284" cy="205" r="165"/><circle cx="284" cy="205" r="198" stroke-dasharray="2 10"/><path d="m36 152 69-44 56 38m244 141 69-12 58 43"/></g>
+            <g fill="var(--blue)"><circle cx="36" cy="152" r="2"/><circle cx="105" cy="108" r="3"/><circle cx="161" cy="146" r="2"/><circle cx="405" cy="287" r="2"/><circle cx="474" cy="275" r="3"/><circle cx="532" cy="318" r="2"/></g>
+            <g fill="var(--gold)"><path d="m158 35 3 9 9 3-9 3-3 9-3-9-9-3 9-3Zm277 277 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><circle cx="230" cy="361" r="4"/></g>
+          </svg>
           <div class="contact-moon-body"><img class="contact-moon-image" src="assets/moon.webp" width="1400" height="1400" alt=""><div class="contact-moon-shadow"></div></div>
-          <span class="contact-lunar-cross contact-cross-one">+</span><span class="contact-lunar-cross contact-cross-two">+</span>
+          <svg class="contact-flight" viewBox="0 0 570 420" fill="none">
+            <defs>
+              <linearGradient id="flight-ink" x1="0" x2="1" y1="0" y2="0">
+                <stop stop-color="#e6cea1" stop-opacity="0"/><stop offset=".38" stop-color="#e6cea1"/><stop offset="1" stop-color="#fff2d7"/>
+              </linearGradient>
+            </defs>
+            <path d="M8 246C35 408 267 288 376 216S490 116 499 103" stroke="url(#flight-ink)" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+            <g transform="translate(478 93) rotate(-15)">
+              <path d="M0 0 89-26 46 43 33 15Z" fill="#fff4d9"/>
+              <path d="M33 15 89-26 49 12 46 43Z" fill="#b29562"/>
+              <path d="M89-26 49 12 64 39Z" fill="#e6cea1"/>
+            </g>
+          </svg>
         </div>
       </section>
 
       <section class="contact wrap" aria-labelledby="contact-title">
         <div class="contact-heading">
-          <h2 id="contact-title" data-en="Email and social links">อีเมลและช่องทางอื่น ๆ</h2>
+          <h2 id="contact-title" data-en="Find LunaV online">ช่องทางอื่น ๆ</h2>
         </div>
         <div class="contact-methods">
-          <a class="email-link" href="mailto:lunav@koomean.com">
-            <span class="email-copy"><span class="email-label" data-en="Email">อีเมล</span><span class="email-address">lunav@koomean.com</span></span>
-            <svg class="email-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5.5h18v13H3v-13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m4 6.5 8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
           <ul class="social-list">
             <li><a class="social-link" href="https://www.instagram.com/lunavision_th/" target="_blank" rel="noopener noreferrer" aria-label="เปิด Instagram lunavision_th" data-en-aria="Open Instagram lunavision_th">
               <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.3" y="3.3" width="17.4" height="17.4" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.7"/><circle cx="17.7" cy="6.5" r="1" fill="currentColor"/></svg></span>

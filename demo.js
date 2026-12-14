@@ -143,78 +143,81 @@
         }
       ],
       draw(ctx, w, h) {
-        ctx.fillStyle = '#dbdde0';
-        ctx.fillRect(0, 0, w, h);
-        // Subtle tabletop below
-        ctx.fillStyle = '#c8ccd2';
-        ctx.fillRect(0, h * 0.78, w, h * 0.22);
-
-        // 1. Menu card on left
-        const mx = w * 0.04, my = h * 0.14, mw = w * 0.29, mh = h * 0.74;
-        ctx.fillStyle = '#fafafa';
-        ctx.strokeStyle = '#111827';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.roundRect(mx, my, mw, mh, 8);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#0f172a';
-        ctx.textAlign = 'center';
-        ctx.font = `700 ${Math.round(w * 0.036)}px Manrope, sans-serif`;
-        ctx.fillText('MENU', mx + mw / 2, my + mh * 0.14);
-        ctx.font = `600 ${Math.round(w * 0.025)}px Manrope, sans-serif`;
-        ctx.fillText('Fried rice 60', mx + mw / 2, my + mh * 0.34);
-        ctx.fillText('Tom yum 80', mx + mw / 2, my + mh * 0.43);
-        ctx.fillText('Tea 30', mx + mw / 2, my + mh * 0.52);
-
-        // 2. Dark blue OPEN sign top right
-        const sx = w * 0.39, sy = h * 0.07, sw = w * 0.49, sh = h * 0.17;
-        ctx.fillStyle = '#0d2659';
-        ctx.strokeStyle = '#081430';
-        ctx.beginPath();
-        ctx.roundRect(sx, sy, sw, sh, 8);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = `700 ${Math.round(w * 0.034)}px Manrope, sans-serif`;
-        ctx.fillText('OPEN', sx + sw / 2, sy + sh * 0.44);
-        ctx.fillText('9 AM - 8 PM', sx + sw / 2, sy + sh * 0.78);
-
-        // Helper for bottles
-        const drawBottle = (bx, bodyColor, lines) => {
-          const bw = w * 0.19;
-          const by = h * 0.39;
-          const bh = h * 0.50;
-          // Neck
-          ctx.fillStyle = bodyColor;
-          ctx.strokeStyle = '#111827';
-          ctx.lineWidth = 2.5;
-          ctx.fillRect(bx + bw * 0.28, by - h * 0.08, bw * 0.44, h * 0.09);
-          ctx.strokeRect(bx + bw * 0.28, by - h * 0.08, bw * 0.44, h * 0.09);
-          // Cap
-          ctx.fillStyle = '#4b5563';
-          ctx.fillRect(bx + bw * 0.25, by - h * 0.11, bw * 0.50, h * 0.04);
-          ctx.strokeRect(bx + bw * 0.25, by - h * 0.11, bw * 0.50, h * 0.04);
-          // Body
-          ctx.fillStyle = bodyColor;
+        // Keep the illustrated signs, menu and bottles aligned with the OCR
+        // and depth regions above, regardless of the destination canvas size.
+        ctx.save();
+        ctx.scale(w / 768, h / 960);
+        function gradient(x1, y1, x2, y2, colors) {
+          const g = ctx.createLinearGradient(x1, y1, x2, y2);
+          colors.forEach((color, i) => g.addColorStop(i / (colors.length - 1), color));
+          return g;
+        }
+        function box(x, y, width, height, r, fill, stroke) {
           ctx.beginPath();
-          ctx.roundRect(bx, by, bw, bh, 38);
+          ctx.roundRect(x, y, width, height, r);
+          ctx.fillStyle = fill;
           ctx.fill();
-          ctx.stroke();
-          // White label
-          const lx = bx + bw * 0.06, ly = by + bh * 0.31, lw = bw * 0.88, lh = bh * 0.38;
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(lx, ly, lw, lh);
-          ctx.strokeRect(lx, ly, lw, lh);
-          ctx.fillStyle = '#0f172a';
-          ctx.font = `700 ${Math.round(w * 0.022)}px Manrope, sans-serif`;
-          lines.forEach((line, idx) => {
-            ctx.fillText(line, lx + lw / 2, ly + lh * (0.30 + idx * 0.26));
-          });
-        };
+          if (stroke) {
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+        }
+        function label(text, x, y, size, color) {
+          ctx.textAlign = 'center';
+          ctx.fillStyle = color;
+          ctx.font = '750 ' + size + 'px Manrope, sans-serif';
+          ctx.fillText(text, x, y);
+        }
+        const brass = gradient(0, 0, 230, 100, ['#cca16d', '#ffedcf', '#a77147']);
+        const ink = '#132338';
+        const paper = '#fff4d6';
 
-        drawBottle(w * 0.41, '#4c8c64', ['SPRING', 'WATER', '500 ml']);
-        drawBottle(w * 0.70, '#ef9243', ['ORANGE', 'JUICE', '250 ml']);
+        // Evening sky through the café window.
+        box(0, 0, 768, 960, 0, gradient(0, 0, 0, 770, ['#182b4b', '#496183', '#b18e88', '#e9b273']));
+        for (let i = 1; i < 44; i++) {
+          const r = i % 3 + 1;
+          box((i * 257) % 761, (i * 73) % 452, r, r, r, '#fff9daa1');
+        }
+        for (let i = 0; i < 18; i++) {
+          box(i * 50, 567 - (i * 37) % 135, 50, 320, 0, '#15254164');
+        }
+        for (const x of [14, 265, 708]) box(x, 0, 16, 760, 0, ink);
+        box(0, 310, 768, 14, 0, ink);
+        box(0, 732, 768, 19, 0, ink);
+        box(0, 751, 768, 209, 0, gradient(0, 750, 0, 960, ['#c08854', '#e6af75', '#895235']));
+        for (const y of [800, 889]) box(0, y, 768, 4, 0, '#53352a66');
+
+        // Menu and suspended opening-hours sign.
+        box(30, 134, 222, 710, 12, brass, ink);
+        box(37, 141, 208, 696, 9, paper);
+        box(48, 152, 186, 674, 7, 'transparent', '#bb9b69');
+        label('MENU', 141, 250, 38, ink);
+        box(79, 279, 124, 3, 1, '#bb9b69');
+        ['Fried rice 60', 'Tom yum 80', 'Tea 30'].forEach((line, i) => label(line, 141, 357 + i * 76, 26, ink));
+        for (const x of [352, 619]) box(x, 0, 5, 70, 0, '#d5b389');
+        box(300, 67, 376, 163, 13, ink, '#f8d69b');
+        label('OPEN', 488, 135, 40, '#ffe3a4');
+        label('9 AM - 8 PM', 488, 193, 35, paper);
+
+        function bottle(x, colors, lines) {
+          ctx.save();
+          ctx.translate(x, 0);
+          const glass = gradient(0, 0, 146, 0, colors);
+          box(-9, 815, 213, 50, 25, '#4b272988');
+          box(42, 292, 62, 125, 15, gradient(42, 0, 104, 0, colors));
+          box(34, 268, 78, 42, 9, gradient(34, 0, 112, 0, ['#907048', '#fff1d2', '#c09565', '#805732']));
+          for (let i = 41; i < 111; i += 7) box(i, 273, 2, 31, 1, '#41291669');
+          box(0, 371, 146, 483, [58,58,26,26], glass);
+          box(13, 414, 9, 392, 5, '#ffffff69');
+          box(27, 402, 4, 397, 2, '#ffffff3d');
+          box(0, 510, 146, 190, 6, gradient(0, 0, 146, 0, ['#d8cbb3', '#fff9e7', '#fff4d6', '#cfb987']));
+          lines.forEach((line, i) => label(line, 73, 567 + i * 46, i === 2 ? 21 : 26, ink));
+          ctx.restore();
+        }
+        bottle(315, ['#123f39', '#469e78', '#208562', '#0d644e', '#0b413d'], ['SPRING', 'WATER', '500 ml']);
+        bottle(538, ['#c06625', '#ffbf64', '#ff9a2c', '#f88720', '#b4591e'], ['ORANGE', 'JUICE', '250 ml']);
+        ctx.restore();
       }
     },
 
@@ -1401,6 +1404,8 @@
   /* ==========================================================================
      9. Executing Voice / Manual Turns & Updating UI
      ========================================================================== */
+  const guide = document.querySelector('.demo-guide');
+  const distancePrompt = guide.querySelector('button:nth-child(2)').dataset;
   function updateCameraStatus() {
     const L = t();
     const voiceStatus = document.getElementById('voiceStatus');
@@ -1448,6 +1453,8 @@
       if (ansText) ansText.textContent = state.currentAnswer;
     }
     if (workRow) workRow.hidden = !state.isWorking;
+    const askedDistance = [distancePrompt.voicePromptEn, distancePrompt.voicePrompt].includes(state.currentTranscript);
+    guide.dataset.next = !state.confirmedObject ? '1' : askedDistance ? '3' : '2';
   }
 
   function runQuestionTurn(questionText, openConvAfter = false, sourceChoice = null) {
@@ -2023,7 +2030,7 @@
     retired.classList.remove('is-striking', 'is-collapsed');
     lockup.classList.remove('is-docking');
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (reduceMotion()) {
       retired.classList.add('is-collapsed');
       introTimerIds.push(setTimeout(() => { overlay.hidden = true; }, 260));
       return;
@@ -2472,9 +2479,15 @@
     }
   }
 
+  function reduceMotion() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    try { return localStorage.getItem('lunav-reduce-motion') === 'true'; }
+    catch { return false; }
+  }
+
   function scrollToPhoneOnMobile() {
     if (!window.matchMedia('(max-width: 760px)').matches) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = reduceMotion();
     document.getElementById('iphone-frame')?.scrollIntoView({ block: 'start', behavior: reduced ? 'instant' : 'smooth' });
   }
 
@@ -2501,8 +2514,17 @@
     updateCameraStatus();
   }
 
+  // Draw each sample from the same fixture as the phone so the previews match.
   document.querySelectorAll('[data-scene]').forEach(card => {
-    card.addEventListener('click', () => selectScene(card.dataset.scene));
+    const canvas = card.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.scale(canvas.width / 768, canvas.height / 960);
+    SCENES[card.dataset.scene].draw(ctx, 768, 960);
+    card.addEventListener('click', () => {
+      selectScene(card.dataset.scene);
+      openSheet('camera');
+      scrollToPhoneOnMobile();
+    });
   });
 
   document.querySelectorAll('[data-depth-mode]').forEach(pill => {
@@ -2636,5 +2658,4 @@
   applyAppLanguage(document.documentElement.lang);
   renderAllCanvases();
   renderConversationMessages();
-  setTimeout(playAppIntro, 220);
 })();

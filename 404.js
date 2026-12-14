@@ -33,6 +33,7 @@
     if (document.hidden) finish();
   }
   systemMotion.addEventListener('change', updateMotion);
+  window.addEventListener('lunav:motionchange', updateMotion);
   window.addEventListener('storage', event => { if (event.key === 'lunav-reduce-motion') updateMotion(); });
   document.addEventListener('visibilitychange', updateVisibility);
   updateMotion();

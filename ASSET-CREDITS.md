@@ -11,6 +11,8 @@
 
 LunaV uses this image of a past Moon phase as decoration. Its use implies no NASA endorsement.
 
+The mountain lake in `assets/night-lake.webp` and café in `assets/cafe-example.webp` were generated with OpenAI ImageGen for LunaV. The sample descriptions are illustrative. The café distance is simulated.
+
 ## Social preview
 
 `assets/social.jpg` is a 1200 × 630 screenshot of the website’s English homepage. It uses the credited Moon image, fonts, and original site design.

@@ -1,37 +1,98 @@
 /* Copyright (C) 2026 Wachirawich Kripindakul. SPDX-License-Identifier: AGPL-3.0-or-later. See LICENSE. */
+.lite-page { background: radial-gradient(ellipse 680px 480px at 78% 310px, #1c365c99, transparent 75%), var(--night); }
+.lite-main { padding-top: var(--site-header-height); flex: 1; }
 .lite-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .55fr);
+  grid-template-columns: minmax(0,1fr) minmax(0,.95fr);
   align-items: center;
-  gap: clamp(28px, 5vw, 64px);
-  padding-block: 24px 58px;
+  gap: clamp(26px, 4vw, 56px);
+  padding-block: clamp(48px,6vw,94px);
 }
-
-.lite-version { margin-bottom: 14px; color: var(--gold); font-size: .78rem; }
-.lite-version span { margin-inline: .3em; }
-.lite-hero h1 { font-size: clamp(3.1rem, 7vw, 5.45rem); line-height: 1.15; }
+.lite-version { color: var(--gold); display: flex; align-items: center; gap: 0 10px; flex-wrap: wrap; font-size: .95rem; }
+.lite-page .lite-hero h1 {
+  font-size: clamp(3.4rem, 6.8vw, 6rem);
+  letter-spacing: -.065em;
+  font-weight: 580;
+  line-height: 1.24;
+  margin-top: 14px;
+}
 .lite-hero h1 span { color: var(--gold); }
-.lite-lead { margin-top: 22px; max-width: 56ch; color: var(--muted); }
-.lite-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
-.lite-actions .lite-download { background: var(--gold); color: var(--night); font-weight: 700; }
-.lite-actions .lite-download:hover { background: var(--paper); }
-.lite-file-meta { margin-top: 12px; color: var(--muted); font-size: .75rem; }
-.lite-moon { width: min(100%, 280px); height: auto; justify-self: center; }
-
-.lite-section { padding-block: 32px; border-top: 1px solid var(--line); }
-.lite-section h2 { margin-bottom: 18px; font-size: clamp(1.6rem, 3.5vw, 2.35rem); text-wrap: initial; }
-.lite-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; }
-.lite-features dt { color: var(--paper); font-weight: 650; }
-.lite-features dd { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
-.lite-setup p { margin-top: 12px; color: var(--muted); font-size: .92rem; }
-
-@media (max-width: 720px) {
-  .lite-hero { grid-template-columns: 1fr; padding-block: 12px 36px; }
-  .lite-moon { display: none; }
-  .lite-features { grid-template-columns: 1fr; gap: 18px; }
+.lite-lead { margin-top: 16px; max-width: 52ch; color: var(--muted); font-size: clamp(1.04rem,1.35vw,1.18rem); line-height: 1.85; text-wrap: pretty; }
+.lite-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 28px; }
+.lite-actions .lite-download {
+  background: var(--gold);
+  color: var(--night);
+  font-size: 1rem;
+  font-weight: 700;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 20px;
+  border-radius: 12px;
 }
-
-@media (prefers-reduced-motion: reduce) {
+.lite-download:hover, .lite-download:focus-visible { background: var(--paper); }
+.lite-build, .lite-release { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 1rem; font-weight: 550; color: var(--blue); }
+.lite-build .icon { width: 18px; }
+.lite-build:is(:hover,:focus-visible), .lite-release:is(:hover,:focus-visible) { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+.lite-file-meta { margin-top: 16px; color: var(--muted); font-size: .95rem; }
+.lite-devices { width: 100%; max-width: 560px; justify-self: center; filter: drop-shadow(0 22px 24px #04091261); }
+.lite-section { padding-block: clamp(46px,5vw,78px); border-top: 1px solid var(--line); }
+.lite-section h2 { font-size: clamp(2rem,3.1vw,2.75rem); line-height: 1.4; letter-spacing: -.038em; }
+.lite-features { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(24px,4.5vw,76px); margin: 38px 0 0; }
+.lite-features dt { display: flex; gap: 14px; align-items: center; color: var(--paper); font-size: 1.23rem; line-height: 1.5; font-weight: 590; }
+.lite-features .icon { color: var(--gold); width: 30px; height: 30px; }
+.lite-features dd, .lite-setup p { color: var(--muted); margin: 13px 0 0; line-height: 1.85; font-size: 1.05rem; overflow-wrap: anywhere; }
+.lite-setup { display: grid; grid-template-columns: minmax(0,.72fr) minmax(0,1fr); gap: clamp(32px,6vw,98px); }
+.lite-requirements { max-width: 36ch; }
+.lite-steps { list-style: none; margin: 0; padding: 0; counter-reset: setup-step; }
+.lite-steps li { position: relative; counter-increment: setup-step; padding-left: 60px; padding-bottom: 36px; }
+.lite-steps li:last-child { padding-bottom: 0; }
+.lite-steps li:not(:last-child)::after { content: ''; position: absolute; inset: 45px auto 6px 19px; width: 1px; background: #a7c9ff55; }
+.lite-steps li::before {
+  content: counter(setup-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  box-sizing: border-box;
+  border: 1px solid #e6cea190;
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 630;
+  display: grid;
+  place-items: center;
+}
+.lite-steps h3 { font-weight: 590; font-size: 1.2rem; line-height: 1.8; }
+.lite-steps p { margin-top: 7px; }
+@media(max-width: 950px) {
+  .lite-hero { grid-template-columns: 1.2fr 1fr; }
+  .lite-features { gap: 22px; }
+  .lite-features dt { flex-direction: column; align-items: flex-start; }
+}
+@media(max-width: 780px) {
+  .lite-hero, .lite-setup, .lite-features { grid-template-columns: 1fr; }
+  .lite-hero { padding-block: 36px 42px; }
+  .lite-devices { width: min(100%,420px); }
+  .lite-features { gap: 30px; margin-top: 26px; }
+  .lite-features dt { flex-direction: row; align-items: center; }
+  .lite-features dd { margin-top: 9px; }
+  .lite-section { padding-block: 36px; }
+  .lite-steps li { padding-left: 50px; padding-bottom: 26px; }
+  .lite-requirements { max-width: none; }
+  .lite-actions { gap: 6px 15px; }
+}
+@media(max-width: 450px) {
+  .lite-version { display: block; font-size: .89rem; }
+  .lite-version span:first-child { display: block; }
+  .lite-version span[aria-hidden] { display: none; }
+  .lite-page .lite-hero h1 { margin-top: 9px; }
+  .lite-actions { margin-top: 20px; gap: 6px 11px; }
+  .lite-actions .lite-download { padding-inline: 14px; }
+  .lite-build { gap: 3px; }
+  .lite-file-meta { margin-top: 10px; }
+}
+@media(prefers-reduced-motion: reduce) {
   .lite-actions .button { transition: none; }
   .lite-actions .button:hover { transform: none; }
 }

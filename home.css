@@ -1,0 +1,278 @@
+/* Copyright (C) 2026 Wachirawich Kripindakul. SPDX-License-Identifier: AGPL-3.0-or-later. See LICENSE. */
+/* Scene, lens and sample description share the same focal point. */
+.home-page .hero {
+  --lens:clamp(202px,min(21vw,33svh),340px);
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:1fr auto; align-items:center;
+  min-height:clamp(700px,98svh,1020px); padding:var(--site-header-height) 0 0;
+  isolation:isolate; overflow:clip; position:relative;
+}
+.nightscape {
+  position:absolute; inset:var(--site-header-height) 0 0; z-index:-1;
+  background:
+    linear-gradient(to top,var(--night),#040c1a50 12%,transparent 31%),
+    linear-gradient(to right,#040b19a8,transparent 79%),
+    url(assets/night-lake.webp) 71% 62% / cover no-repeat;
+}
+.hero .hero-layout {
+  display:grid; grid-template-columns:1.12fr 1fr; align-items:center;
+  gap:26px; padding-block:56px 52px;
+}
+.hero .hero-copy { padding:0 }
+.hero .project-label {
+  font-size:1rem; font-weight:550; color:var(--gold); gap:11px; margin-bottom:20px;
+}
+.project-label .icon { width:21px; height:21px }
+.hero #hero-title {
+  font-size:clamp(3.6rem,5.8vw,5.65rem); line-height:1.1; font-weight:580;
+  letter-spacing:-.063em; text-wrap:initial;
+}
+html[lang=th] .hero #hero-title {
+  font-size:clamp(3.45rem,5.5vw,5.15rem); letter-spacing:-.036em; line-height:1.27;
+}
+.hero .hero-description {
+  color:#d0dbed; font-size:clamp(1.1rem,1.35vw,1.24rem); line-height:1.8; max-width:46ch;
+  margin-top:21px; text-wrap:pretty;
+}
+html[lang=th] .hero .hero-description { max-width:26em }
+.hero .hero-actions { gap:14px; margin-top:31px }
+.home-page .button {
+  border-radius:13px; min-height:54px; font-size:1rem; font-weight:620;
+  padding:13px 22px; gap:10px;
+}
+.home-page .button .icon { width:21px; height:21px }
+.home-page .button-primary { background:var(--gold); color:#111b2e }
+.home-page .button-primary:hover { background:#ffebc6 }
+.home-page .button-outline { background:#0c192da6; border-color:#c1d5f670 }
+.home-page .button-outline:hover { background:#172743; border-color:var(--blue) }
+.hero-source {
+  display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px;
+  color:#c2cfe1; font-size:.91rem; min-height:44px; margin-top:13px;
+}
+.hero-source:hover { color:white; text-decoration:underline; text-underline-offset:.27em }
+.hero-source .icon { width:17px; height:17px; margin-right:3px }
+.hero-source .hero-footnote { color:inherit; font-size:inherit; margin:0 }
+.hero .lunar-scene {
+  width:100%; aspect-ratio:auto; position:relative; display:grid; align-content:center; justify-items:center;
+  transform:none; will-change:auto; translate:0 -4%;
+}
+.sight {
+  position:relative; display:grid; place-items:center; width:var(--lens); aspect-ratio:1;
+  transform:translateY(calc(var(--hero-shift) * .42));
+}
+.sight .moon-body {
+  position:relative; width:84%; inset:auto; border-radius:100%;
+  background:#e6dcc8;
+  filter:drop-shadow(0 0 15px #ffeac945) drop-shadow(0 0 52px #b4d7ff78);
+}
+.sight .moon-image {
+  display:block; width:100%; height:100%; filter:brightness(1.13) sepia(.18) saturate(.64);
+  border-radius:100%; mix-blend-mode:luminosity; opacity:.88;
+}
+.finder { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:#fff6d8c2; stroke-width:1.55; stroke-linecap:round }
+.scene-example { position:relative; display:grid; justify-items:center; margin-top:33px }
+#describe-scene:not([hidden]) {
+  display:inline-flex; align-items:center; gap:13px; padding:12px 19px;
+  min-height:52px; border-radius:32px; color:white; font-weight:540; font-size:.98rem;
+  border:1px solid #d0e2ff55; background:#09162cd9; backdrop-filter:blur(14px);
+  box-shadow:0 7px 32px #020c2155;
+}
+#describe-scene:hover { border-color:var(--paper); background:#162644 }
+#describe-scene .icon { color:var(--gold) }
+.waveform { color:var(--gold); stroke:currentColor; stroke-width:2.3; stroke-linecap:round }
+.waveform path { transform-origin:0 50% }
+.motion-enabled .is-speaking .waveform path { animation:voice .58s var(--phase) ease-in-out infinite alternate }
+@keyframes voice { from { transform:scaleY(.33) } to { transform:scaleY(1.12) } }
+#scene-text {
+  position:absolute; top:calc(100% + 10px); width:min(390px,43vw); z-index:1;
+  border-radius:15px; padding:14px 18px; border:1px solid #bcd2ec4d;
+  background:#09162cf5; text-align:center; font-size:1rem; line-height:1.65;
+}
+#scene-text small { color:var(--gold) }
+.hero .hero-bottom {
+  position:relative; inset:auto; align-items:center; gap:30px;
+  padding-block:18px 24px; color:#d0daed; font-size:.92rem;
+}
+.hero-bottom .hero-detail .icon { width:20px; height:20px }
+.hero-bottom .scroll-link { color:var(--paper); gap:12px; min-height:42px }
+.scroll-link .ui-arrow { width:20px; height:20px; color:var(--gold) }
+.scroll-link:hover { color:var(--gold) }
+@media(min-aspect-ratio:2/1) {
+  .nightscape { background-size:cover,cover,100% 100% }
+}
+@media(max-width:1050px) {
+  .hero .hero-layout { padding-block:48px 32px; grid-template-columns:1.2fr 1fr; gap:10px }
+  .hero #hero-title { font-size:clamp(3rem,5.9vw,4.1rem) }
+  .home-page .button { padding:13px 16px; gap:8px; font-size:.96rem }
+  .hero .hero-actions { gap:10px }
+  .hero .hero-bottom { gap:22px; font-size:.85rem }
+}
+@media(max-width:820px) {
+  .home-page .hero { --lens:clamp(146px,38vw,200px); grid-template-rows:auto auto; min-height:0 }
+  .hero .hero-layout { display:flex; flex-direction:column; gap:0; padding:38px 0 0 }
+  .hero .hero-copy { width:100%; text-align:center }
+  .hero .project-label { justify-content:center; font-size:.93rem; margin-bottom:12px }
+  .hero #hero-title, html[lang=th] .hero #hero-title { font-size:clamp(2.65rem,10.7vw,4.3rem) }
+  .hero .hero-description { margin:16px auto 0; text-wrap:balance; font-size:1.03rem; line-height:1.72 }
+  .hero .hero-actions { justify-content:center; margin-top:22px }
+  .hero-source { font-size:.88rem; margin-top:8px }
+  .hero .lunar-scene { translate:none; padding:18px 0 97px; width:100% }
+  .sight { transform:none }
+  .scene-example { margin-top:31px }
+  #scene-text { top:calc(100% + 8px); width:min(410px,89vw); padding:8px 14px; line-height:1.45; font-size:.95rem }
+  .nightscape {
+    inset:auto 0 0; height:calc(var(--lens) + 385px);
+    background:
+      linear-gradient(var(--night) 1%,#080f2040 30%,transparent 45%,transparent 68%,var(--night) 100%),
+      url(assets/night-lake.webp) 82% 50% / cover no-repeat;
+  }
+  .hero .hero-bottom { flex-wrap:wrap; justify-content:center; padding-block:15px; gap:8px 20px; font-size:.86rem }
+  .hero-bottom .hero-detail { gap:6px }
+  .hero-bottom .scroll-link { display:none }
+}
+@media(max-width:480px) {
+  .home-page .hero .button { padding-inline:12px; min-height:51px; gap:6px; font-size:.93rem }
+  .hero .hero-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .hero .hero-actions .icon { width:18px; height:18px }
+  .hero .hero-bottom { font-size:.8rem }
+  .hero .hero-detail:last-of-type { display:none }
+}
+@media(max-width:395px) {
+  html[lang=en] .hero .hero-actions .icon { display:none }
+  .home-page .hero .button { padding-inline:6px }
+}
+@media(max-width:349px) {
+  .hero .hero-actions .icon { display:none }
+  .home-page .hero .button { font-size:.855rem }
+}
+@media print {
+  .home-page .hero { display:block; padding:0; min-height:auto }
+  .home-page .hero .lunar-scene,.nightscape,.home-page .hero-actions,.hero .hero-bottom { display:none }
+  .home-page .hero .hero-description { color:inherit }
+}
+
+/* Keep the subject, the selected region and the example answer together. */
+.home-page .section-space { padding-block:clamp(66px,7vw,104px) }
+.home-page .text-link { font-size:1rem; font-weight:570; min-height:44px }
+.home-page .text-link .icon { width:21px; height:21px }
+.home-page h2 { font-weight:570 }
+.home-page .features { background:radial-gradient(ellipse at 74% 55%,#192d5155,transparent 65%) }
+.features .feature-tabs { gap:36px; margin-top:20px }
+.features .feature-tab { font-size:1.04rem; padding:14px 0; font-weight:520; color:var(--muted) }
+.features .feature-tab:is(:hover,.is-active) { color:var(--gold) }
+.features .feature-tab .icon { width:22px; height:22px }
+.features .feature-stage { padding-top:42px }
+.features .feature-panel {
+  grid-template-columns:1fr 1.1fr; min-height:0; gap:clamp(36px,7vw,100px);
+}
+.features .feature-copy { padding:0 }
+.features .feature-copy h3 { font-size:clamp(1.85rem,3vw,2.6rem); line-height:1.42; font-weight:530; margin-top:0 }
+.features .feature-copy p { font-size:1.09rem; line-height:1.85; margin-top:16px }
+.feature-copy .text-link { margin-top:22px }
+.sample-photo {
+  overflow:hidden; position:relative; border:1px solid #a7c9ff35;
+  border-radius:25px; background:#0e1c32; margin:0;
+}
+.sample-view { position:relative; isolation:isolate; overflow:hidden }
+.sample-photo img { width:100%; height:auto }
+.sample-photo .target {
+  position:absolute; inset:15% 42% 19% 41%; border:2px solid #f7dea8;
+  border-radius:12px; box-shadow:0 0 0 90vw #02112849,0 0 16px #060e29b3;
+}
+#panel-reading .target { inset:30% 65% 30% 13% }
+#panel-distance .target {
+  inset:48% auto auto 49.5%; translate:-50% -50%; width:28px; height:28px;
+  border:3px solid #fff; border-radius:50%; background:var(--gold);
+  box-shadow:0 0 0 10px #ffe69d44,0 0 0 11px white,0 0 0 90vw #0815303d;
+}
+.sample-photo figcaption { padding:18px 24px 21px; font-size:1.06rem; line-height:1.55 }
+.sample-photo figcaption span { display:block; margin-bottom:4px; color:var(--gold); font-size:.9rem; font-weight:610 }
+.home-page .section-kicker { font-size:1rem; gap:12px; margin-bottom:16px }
+.home-page .section-heading>p, .home-page .section-lead { font-size:1.1rem; line-height:1.85 }
+.home-page .how-section { border-top:1px solid var(--line) }
+.home-page .how-section .journey>li { min-height:0; padding-bottom:50px }
+.home-page .how-section .journey>li:last-child { padding-bottom:0 }
+.home-page .step-number { font-size:.95rem; font-weight:610 }
+.home-page .journey h3 { font-size:1.38rem; margin-top:3px }
+.home-page .journey p { font-size:1.04rem; line-height:1.78; margin-top:9px }
+.home-page .technology-row h3 { font-size:1.27rem; overflow-wrap:anywhere }
+.home-page .tech-meta { font-size:.91rem; line-height:1.6; margin-top:6px }
+.home-page .tech-glyph { width:48px; height:48px; background:#172744; border-radius:50%; border:1px solid #b4cfff2e }
+.home-page .technology-row p,.home-page .privacy-list dd,.home-page .faq-answer p,.home-page .license-grid p { font-size:1.03rem; line-height:1.8 }
+.home-page .privacy-list dt,.home-page .license-grid h3 { font-size:1.2rem; color:var(--paper); font-weight:570 }
+.home-page .privacy-halo { background:radial-gradient(circle,#253f7059,transparent 65%); box-shadow:0 0 110px #3d5e9e22 }
+.home-page .privacy-art>svg { width:65%; height:65%; left:19%; top:17%; fill:var(--paper) }
+.home-page .status-section { padding-bottom:0 }
+.status-section .wrap { display:grid; grid-template-columns:.95fr 1fr; column-gap:44px; align-items:start; padding-bottom:72px; border-bottom:1px solid var(--line) }
+.status-section .status-heading { display:contents }
+.status-section .wrap>.text-link { justify-self:start; margin-top:12px }
+.test-data { grid-column:2; grid-row:span 2 }
+.test-data dl { margin:0 0 15px; display:flex; gap:42px; flex-wrap:wrap }
+.test-data dl>div { display:flex; flex-direction:column-reverse; gap:8px }
+.test-data dt { font-weight:560 }
+.test-data dd { font-size:2.5rem; line-height:1.1; letter-spacing:-.04em; margin:0; color:var(--gold) }
+.test-data dd span { font-size:1.4rem; letter-spacing:0; color:var(--muted) }
+.test-data p { color:var(--muted); font-size:1rem; line-height:1.8 }
+.home-page .faq-layout { gap:48px; grid-template-columns:.75fr 1.25fr }
+.home-page .faq-list summary { font-size:1.12rem; gap:12px; min-height:60px; padding:20px 0 }
+.home-page .faq-list details[open] summary { color:var(--gold) }
+.home-page .faq-answer .text-link { font-size:.97rem }
+.home-page .license-grid { margin-top:54px }
+.home-page .license-footnote { font-size:.95rem }
+.home-page .footer-links a,.home-page .footer-bottom,.home-page .footer-bottom button,.home-page .footer-sources { font-size:.9rem }
+.home-page .site-footer :is(a,button) { display:inline-flex; align-items:center; min-height:44px }
+.home-page .footer-links,.home-page .footer-sources { gap:0 24px }
+@media(max-width:880px) {
+  .home-page .faq-layout { grid-template-columns:1fr; gap:22px }
+  .features .feature-panel { gap:32px; grid-template-columns:1fr 1fr }
+  .home-page .technology-row { padding-block:21px }
+  .home-page .license-grid { gap:30px }
+  .status-section .wrap { grid-template-columns:1fr; row-gap:20px; padding-bottom:54px }
+  .test-data { grid-column:1; grid-row:auto }
+  .test-data dl { gap:20px 42px }
+  .home-page .status-section .wrap>.text-link { margin-top:0 }
+  .home-page .footer-bottom { gap:2px 16px; flex-wrap:wrap }
+}
+@media(max-width:760px) {
+  .home-page .section-space { padding-block:52px }
+  .home-page .status-section { padding-bottom:0 }
+  .home-page .section-heading h2,.home-page .opensource-heading h2,.home-page .privacy-copy h2,.home-page .status-heading h2 { font-size:1.93rem }
+  .home-page .section-heading>p, .home-page .section-lead { font-size:1.02rem; margin-top:12px }
+  .home-page .section-kicker { font-size:.92rem; margin-bottom:10px }
+  .features .feature-tabs { justify-content:space-between; gap:8px; margin-top:18px }
+  .features .feature-tab { flex:1; font-size:.96rem; flex-direction:column; line-height:1.45; justify-content:center; padding-block:11px; gap:6px }
+  .features .feature-panel { grid-template-columns:minmax(0,1fr); gap:25px }
+  .features .feature-stage { padding-top:25px }
+  .features .feature-copy h3 { font-size:1.65rem }
+  .features .feature-copy p { font-size:1.02rem; margin-top:12px }
+  .features .feature-copy .text-link { margin-top:10px }
+  .sample-photo { grid-row:1; border-radius:16px }
+  .sample-photo figcaption { font-size:1rem; padding:14px 17px }
+  .home-page .how-section .journey>li { padding-bottom:36px; padding-left:68px }
+  .home-page .journey h3 { font-size:1.22rem }
+  .home-page .technology-row h3 { font-size:1.15rem }
+  .home-page .technology-row { gap:13px }
+  .home-page .tech-glyph { width:38px; height:38px }
+  .home-page .privacy-art { max-width:150px }
+  .home-page .privacy-layout { gap:24px }
+  .home-page .privacy-halo::after { inset:12px }
+  .home-page .faq-list summary { font-size:1.05rem }
+  .home-page .faq-answer { padding-right:0 }
+  .home-page .license-grid { margin-top:34px }
+  .home-page .license-grid article { padding-top:20px }
+  .home-page .license-footnote { margin-top:24px; padding-top:20px }
+  .home-page .footer-sources { padding-block:14px }
+}
+@media(max-width:460px) {
+  .home-page .test-data dl { display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:.95rem }
+  .test-data dd { font-size:2.1rem }
+}
+@media(max-width:375px) {
+  .features .feature-tab { font-size:.85rem }
+  .home-page .technology-row h3 { font-size:1.07rem }
+}
+@media print {
+  .home-page .section-space { padding:18pt 0 }
+  .sample-photo,.test-data dd,.home-page .license-grid h3,.home-page .privacy-list dt { color:inherit; background:none }
+  .home-page .features .feature-panel { display:block; break-inside:avoid }
+  .sample-photo .sample-view { display:none }
+}

@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 TRANSITION_HEAD = (ROOT / 'partials' / 'page-transition-head.html').read_text().rstrip()
-SITE_SHELL_VERSION = 'luna-20261118-moon-return'
+SITE_SHELL_VERSION = 'luna-20261214-sky'
 PAGES = [
     ('PROJECT-STATUS.md', 'project-status.html', 'Project status', 'สถานะโครงการ',
      'Current LunaV version, test results, and how to read them.',
@@ -92,13 +92,22 @@ def render_markdown(source, locale='en'):
             continue
         if line.startswith('|') and index + 1 < len(lines) and re.match(r'^\s*\|[\s:|\-]+\|\s*$', lines[index + 1]):
             headers = table_cells(line)
-            output.append('<div class="document-table" role="region" tabindex="0" aria-label="' + escape(('ตาราง: ' + current_heading) if locale == 'th' else (current_heading + ' table'), quote=True) + '"><table><thead><tr>')
-            output.extend('<th scope="col">' + inline(cell) + '</th>' for cell in headers)
-            output.append('</tr></thead><tbody>')
+            # Narrow screens stack labelled cells. Keep explicit table roles for
+            # browsers that would otherwise drop them after changing the layout.
+            label = ('ตาราง ' if locale == 'th' else '') + current_heading
+            output.append('<div class="document-table"><table role="table" aria-label="' +
+                          escape(label, quote=True) + '"><thead role="rowgroup"><tr role="row">')
+            output.extend('<th scope="col" role="columnheader">' + inline(cell) + '</th>' for cell in headers)
+            output.append('</tr></thead><tbody role="rowgroup">')
             index += 2
             while index < len(lines) and lines[index].strip().startswith('|'):
-                output.append('<tr>')
-                output.extend('<td>' + inline(cell) + '</td>' for cell in table_cells(lines[index]))
+                cells = table_cells(lines[index])
+                if len(cells) != len(headers):
+                    raise ValueError(f'Mismatched columns in {current_heading}')
+                output.append('<tr role="row">')
+                for heading, cell in zip(headers, cells):
+                    output.append('<td role="cell"><span class="cell-heading" aria-hidden="true">' +
+                                  inline(heading) + '</span>' + inline(cell) + '</td>')
                 output.append('</tr>')
                 index += 1
             output.append('</tbody></table></div>')
@@ -128,45 +137,47 @@ def translated(th, en):
 
 
 def render_articles(source):
-    originals = {
-        'th': (ROOT / 'docs' / 'th' / source).read_text(),
-        'en': (ROOT / source).read_text(),
-    }
-    if source != 'PROJECT-STATUS.md':
-        return ''.join(f'<article class="document" data-document-language="{locale}" lang="{locale}">\n'
-                       f'{render_markdown(markdown, locale)}\n</article>'
-                       for locale, markdown in originals.items())
+    """Pair bilingual sections so the two languages share one table of contents."""
+    def split_document(markdown):
+        blocks = re.split(r'^(?=## )', markdown, flags=re.M)
+        anchors = []
+        # Keep explicit Markdown anchors such as #test-results and #releases.
+        for index, block in enumerate(blocks[:-1]):
+            marker = re.search(r'<!-- section:([a-z][a-z0-9-]*) -->\s*$', block)
+            anchors.append(marker[1] if marker else '')
+            if marker:
+                blocks[index] = block[:marker.start()]
+        return blocks, anchors
 
-    sections = {}
-    for locale, markdown in originals.items():
-        initial, *parts = re.split(r'^<!-- section:([a-z][a-z0-9-]*) -->$', markdown, flags=re.M)
-        sections[locale] = {'': initial, **dict(zip(parts[::2], parts[1::2]))}
-    if list(sections['th']) != list(sections['en']):
-        raise ValueError('Project status section IDs must match in both languages')
+    thai, markers = split_document((ROOT / 'docs' / 'th' / source).read_text())
+    english, en_markers = split_document((ROOT / source).read_text())
+    if markers != en_markers:
+        raise ValueError(f'Check the number and order of translated sections in {source}')
 
-    blocks = []
-    for section in sections['th']:
-        shared_id = f' id="{section}"' if section else ''
-        content = ''.join(f'<div data-document-language="{locale}" lang="{locale}">\n'
-                          f'{render_markdown(markdown[section], locale)}\n</div>'
-                          for locale, markdown in sections.items())
-        blocks.append(f'<div{shared_id}>{content}</div>')
-    return '<article class="document">\n' + '\n'.join(blocks) + '\n</article>'
+    def localized(index):
+        return ''.join(f'<div data-document-language="{locale}" lang="{locale}">\n'
+                       f'{render_markdown(blocks[index], locale)}\n</div>'
+                       for locale, blocks in [('th', thai), ('en', english)])
+
+    contents = []
+    articles = []
+    ids = set()
+    for index, marker in enumerate(markers, 1):
+        th = thai[index].splitlines()[0][3:].strip()
+        en = english[index].splitlines()[0][3:].strip()
+        slug = marker or 'doc-' + re.sub(r'[^a-z0-9]+', '-', en.lower()).strip('-')
+        if slug in ids:
+            raise ValueError(f'Duplicate heading in {source}. Add a unique section marker.')
+        ids.add(slug)
+        contents.append(f'<a href="#{slug}">{translated(th, en)}</a>')
+        articles.append(f'<section id="{slug}" tabindex="-1">{localized(index)}</section>')
+    return localized(0), ''.join(contents), '\n'.join(articles)
 
 
 def render_page(source, target, title_en, title_th, description_en, description_th):
-    navigation = [
-        '<a href="resources.html">' + translated('เอกสารทั้งหมด', 'All resources') + '</a>',
-        '<a href="demo.html">' + translated('ทดลองแอป', 'Try demo') + '</a>',
-        '<a href="lunavision-architecture.html">' + translated('แผนผังการทำงาน', 'How LunaV works') + '</a>',
-        '<a href="devices.html">' + translated('อุปกรณ์ที่รองรับ', 'Supported devices') + '</a>',
-    ]
-    for _, href, label_en, label_th, _, _ in PAGES:
-        current = ' aria-current="page"' if href == target else ''
-        navigation.append(f'<a href="{href}"{current}>{translated(label_th, label_en)}</a>')
     header = (ROOT / 'partials' / 'site-header.html').read_text().rstrip()
-    articles = render_articles(source)
-    page_class = 'document-page status-page' if source == 'PROJECT-STATUS.md' else 'document-page'
+    introduction, contents, sections = render_articles(source)
+    page_class = 'document-page reader-page ' + target.replace('project-', '').replace('.html', '-page')
     return f'''<!doctype html>
 <!-- Generated by scripts/render-docs.py from {source} and docs/th/{source}. Edit the Markdown sources. -->
 <!-- Copyright (C) 2026 Wachirawich Kripindakul. SPDX-License-Identifier: AGPL-3.0-or-later. See LICENSE. -->
@@ -189,9 +200,9 @@ def render_page(source, target, title_en, title_th, description_en, description_
   <link rel="preload" href="assets/fonts/noto-sans-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=luna-20261103-safari">
   <link rel="stylesheet" href="site-shell.css?v={SITE_SHELL_VERSION}">
-  <link rel="stylesheet" href="docs.css?v=luna-20261116-results">
+  <link rel="stylesheet" href="docs.css?v=luna-20261214-sky">
   <script src="site-shell.js?v={SITE_SHELL_VERSION}" defer></script>
-  <script src="docs-language.js?v=luna-20261031-nav" defer></script>
+  <script src="docs-language.js?v=luna-20261214-sky" defer></script>
   <title data-title-th="{escape(title_th, quote=True)} — LunaV" data-title-en="{escape(title_en, quote=True)} — LunaV">{escape(title_th)} — LunaV</title>
 </head>
 <body class="{page_class}">
@@ -200,10 +211,40 @@ def render_page(source, target, title_en, title_th, description_en, description_
 {header}
   <!-- site-header:end -->
   <main id="main" class="wrap document-main">
-    <a class="document-back" href="./"><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>{translated('กลับหน้า LunaV', 'Back to LunaV')}</a>
-    <nav class="document-navigation" aria-label="เอกสาร" data-en-aria="Project documents">{''.join(navigation)}</nav>
-    {articles}
-    <div class="document-source"><a href="docs/th/{source}" data-document-original="{source}" data-en="Read the English Markdown original">อ่านต้นฉบับ Markdown ภาษาไทย</a><span aria-hidden="true">·</span><a href="https://github.com/koomean/visionassistant/blob/main/docs/th/{source}" data-document-github="{source}" data-en="View document source on GitHub">ดูซอร์สเอกสารบน GitHub</a></div>
+    <header class="reader-heading document">
+      <div>
+        <a class="document-back" href="resources.html"><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>{translated('ข้อมูลโครงการทั้งหมด', 'All resources')}</a>
+        {introduction}
+      </div>
+      <div class="reader-orbit" aria-hidden="true">
+        <svg viewBox="0 0 340 210" fill="none">
+          <ellipse cx="170" cy="105" rx="169" ry="69" stroke="currentColor" opacity=".36" transform="rotate(-20 170 105)"/>
+          <circle cx="170" cy="105" r="99" stroke="currentColor" stroke-dasharray="3 6" opacity=".4"/>
+          <path d="M43 90l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM280 131l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/>
+          <circle cx="289" cy="27" r="4.5" fill="var(--gold)"/>
+          <circle cx="93" cy="43" r="2.5" fill="var(--paper)"/>
+        </svg>
+        <img src="assets/moon.webp" alt="" width="1400" height="1400">
+      </div>
+    </header>
+    <div class="reader-layout">
+      <nav class="reader-nav" aria-label="สารบัญ" data-en-aria="On this page">
+        <p>{translated('เนื้อหาในหน้านี้', 'On this page')}</p>
+        <button class="reader-toggle" type="button" aria-expanded="false" aria-controls="reader-links">
+          {translated('สารบัญ', 'Contents')}<span class="reader-location"></span>
+          <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+        <div id="reader-links">{contents}</div>
+      </nav>
+      <article class="document reader-body">
+        {sections}
+        <div class="document-source">
+          <a href="docs/th/{source}" data-document-original="{source}" data-en="Read the English Markdown original">อ่านต้นฉบับ Markdown ภาษาไทย</a>
+          <a href="https://github.com/koomean/visionassistant/blob/main/docs/th/{source}" data-document-github="{source}" data-en="View document source on GitHub">ดูซอร์สเอกสารบน GitHub</a>
+          <a href="#main">{translated('กลับด้านบน', 'Back to top')}<svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+        </div>
+      </article>
+    </div>
   </main>
   <footer class="document-footer">
     <div class="wrap document-footer-inner">

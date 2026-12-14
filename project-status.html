@@ -60,13 +60,13 @@
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/noto-sans-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=luna-20261103-safari">
-  <link rel="stylesheet" href="site-shell.css?v=luna-20261118-moon-return">
-  <link rel="stylesheet" href="docs.css?v=luna-20261116-results">
-  <script src="site-shell.js?v=luna-20261118-moon-return" defer></script>
-  <script src="docs-language.js?v=luna-20261031-nav" defer></script>
+  <link rel="stylesheet" href="site-shell.css?v=luna-20261214-sky">
+  <link rel="stylesheet" href="docs.css?v=luna-20261214-sky">
+  <script src="site-shell.js?v=luna-20261214-sky" defer></script>
+  <script src="docs-language.js?v=luna-20261214-sky" defer></script>
   <title data-title-th="สถานะโครงการ — LunaV" data-title-en="Project status — LunaV">สถานะโครงการ — LunaV</title>
 </head>
-<body class="document-page status-page">
+<body class="document-page reader-page status-page">
   <a href="#main" class="skip-link" data-en="Skip to content">ข้ามไปยังเนื้อหา</a>
   <!-- site-header:start -->
   <header class="site-header">
@@ -74,46 +74,76 @@
       <a class="brand" href="/#overview" data-home-anchor="overview" aria-label="LunaV หน้าแรก" data-en-aria="LunaV home"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M26 19.1A12 12 0 0 1 12.9 6 12 12 0 1 0 26 19.1Z"/><path d="m23 3 .9 3.1L27 7l-3.1.9L23 11l-.9-3.1L19 7l3.1-.9Z"/></svg><span>LunaV<span class="brand-dot">.</span></span></a>
       <nav id="navigation" aria-label="เมนูหลัก" data-en-aria="Main navigation">
         <a href="/#features" data-home-anchor="features" data-en="Features">ความสามารถ</a>
-        <a href="/#how" data-home-anchor="how" data-en="How to use it">วิธีใช้แอป</a>
-        <a href="/#models" data-home-anchor="models" data-en="Technology">เทคโนโลยี</a>
-        <a href="/#privacy" data-home-anchor="privacy" data-en="Privacy">ความเป็นส่วนตัว</a>
-        <a href="/#opensource" data-home-anchor="opensource" data-en="Open source">โอเพนซอร์ส</a>
-        <a href="/demo.html" data-secondary-link data-en="Try demo">ทดลองแอป</a>
-        <a href="/contact.html" data-en="Contact">ติดต่อ</a>
+        <a href="/#how" data-home-anchor="how" data-en="How to use">วิธีใช้แอป</a>
+        <a href="/devices.html" data-secondary-link data-en="Devices">รุ่นที่รองรับ</a>
+        <a class="lite-link" href="/lite.html" data-secondary-link>LunaV Lite</a>
         <div class="nav-more">
-          <button class="nav-more-toggle" type="button" aria-expanded="false" aria-controls="more-navigation"><span data-en="More">อื่น ๆ</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
+          <button class="nav-more-toggle" type="button" aria-expanded="false" aria-controls="more-navigation"><span data-en="Project">โครงการ</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
           <div class="nav-more-panel" id="more-navigation" hidden>
-            <div class="nav-more-heading"><span data-en="About the project">ข้อมูลโครงการ</span></div>
             <div class="nav-more-grid">
               <a class="nav-more-link" href="/lunavision-architecture.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="6" rx="1.5"/><rect x="2" y="16" width="8" height="6" rx="1.5"/><rect x="14" y="16" width="8" height="6" rx="1.5"/><path d="M12 8v4M6 16v-4h12v4"/></svg><span><strong data-en="How LunaV works">แผนผังการทำงาน</strong><small data-en="From the camera to an answer">จากกล้องถึงคำตอบ</small></span></a>
               <a class="nav-more-link" href="/project-status.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m0 16h16M8 15l4-5 4 3 5-7"/></svg><span><strong data-en="Project status">สถานะโครงการ</strong><small data-en="Current version and test results">เวอร์ชันล่าสุดและผลทดสอบ</small></span></a>
-              <a class="nav-more-link" href="/devices.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg><span><strong data-en="Supported devices">อุปกรณ์ที่รองรับ</strong><small data-en="iPhone compatibility and Mac setup">รุ่น iPhone ที่รองรับและการเตรียม Mac</small></span></a>
+              <a class="nav-more-link" href="/#models" data-home-anchor="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/></svg><span><strong data-en="Technology">เทคโนโลยี</strong><small data-en="On-device models and tools">โมเดลและเครื่องมือบน iPhone</small></span></a>
+              <a class="nav-more-link" href="/#faq" data-home-anchor="faq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 1 20 0 10 10 0 0 1-20 0Zm7-3a3 3 0 1 1 5 2c-1.5 1-2 1.3-2 3m0 3v.25"/></svg><span><strong data-en="FAQ">คำถามที่พบบ่อย</strong><small data-en="Setup, voices and app settings">การติดตั้ง เสียงอ่าน และการตั้งค่า</small></span></a>
+              <a class="nav-more-link" href="/#privacy" data-home-anchor="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.8 5v6c0 4.9 4.4 8.8 8.2 11 3.8-2.2 8.2-6.1 8.2-11V5ZM8 11.5l3 3 5-5"/></svg><span><strong data-en="Privacy">ความเป็นส่วนตัว</strong><small data-en="How photos and audio are handled">การจัดการภาพและเสียง</small></span></a>
+              <a class="nav-more-link" href="/#opensource" data-home-anchor="opensource"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span><strong data-en="Open source">โอเพนซอร์ส</strong><small data-en="App source and releases">ซอร์สโค้ดและเวอร์ชันของแอป</small></span></a>
               <a class="nav-more-link" href="/licensing.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H5V3Zm8 0v5h5M8 12h8m-8 4h6"/></svg><span><strong data-en="Licensing">สิทธิการใช้งาน</strong><small data-en="AGPL and commercial licences">AGPL และสิทธิเชิงพาณิชย์</small></span></a>
               <a class="nav-more-link" href="/credits.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1Z"/></svg><span><strong data-en="Credits and sources">เครดิตและแหล่งที่มา</strong><small data-en="Models, images, and fonts">โมเดล ภาพ และฟอนต์</small></span></a>
             </div>
             <a class="nav-more-all" href="/resources.html" data-secondary-link><span data-en="All project resources">ดูเอกสารและลิงก์ทั้งหมด</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </div>
+        <a href="/contact.html" data-secondary-link data-en="Contact">ติดต่อ</a>
+        <a class="mobile-demo" href="/demo.html" data-secondary-link data-en="Try demo">ทดลองแอป</a>
+        <a class="mobile-project" href="https://github.com/koomean/visionassistant">GitHub</a>
         <noscript><a class="nav-more-fallback" href="/resources.html">ข้อมูลเพิ่มเติม / Resources</a></noscript>
       </nav>
       <div class="header-actions">
         <div class="language-switch" role="group" aria-label="เลือกภาษา" data-en-aria="Choose language">
-          <button type="button" data-language="th" aria-pressed="true" lang="th">TH</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-pressed="false" lang="en">EN</button>
+          <button type="button" data-language="th" aria-pressed="true" lang="th" aria-label="ภาษาไทย">TH</button>
+          <button type="button" data-language="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
         </div>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="เปิดเมนู" data-en-aria="Toggle menu"><span></span><span></span></button>
         <a class="github-link" href="https://github.com/koomean/visionassistant" aria-label="LunaV บน GitHub" data-en-aria="LunaV on GitHub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .5a12 12 0 0 0-3.793 23.385c.6.11.82-.26.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.839 1.237 1.839 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.304-5.467-1.333-5.467-5.932 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.52 11.52 0 0 1 12 6.3c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.654 1.652.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.807 5.625-5.479 5.922.43.372.823 1.102.823 2.222v3.293c0 .32.216.694.825.576A12 12 0 0 0 12 .5Z"/></svg></a>
-        <a class="lite-link" href="/lite.html" data-secondary-link aria-label="เกี่ยวกับ LunaV Lite" data-en-aria="About LunaV Lite"><span class="lite-link-brand">LunaV </span>Lite</a>
+        <a href="/demo.html" data-secondary-link class="nav-demo"><svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M5 3.9a1.1 1.1 0 0 1 1.65-.96l10.3 6.1a1.1 1.1 0 0 1 0 1.92l-10.3 6.1A1.1 1.1 0 0 1 5 16.1Z"/></svg><span data-en="Try demo">ทดลองแอป</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="เมนูหลัก" data-en-aria="Main menu"><span></span><span></span></button>
       </div>
     </div>
   </header>
   <!-- site-header:end -->
   <main id="main" class="wrap document-main">
-    <a class="document-back" href="./"><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-en="Back to LunaV">กลับหน้า LunaV</span></a>
-    <nav class="document-navigation" aria-label="เอกสาร" data-en-aria="Project documents"><a href="resources.html"><span data-en="All resources">เอกสารทั้งหมด</span></a><a href="demo.html"><span data-en="Try demo">ทดลองแอป</span></a><a href="lunavision-architecture.html"><span data-en="How LunaV works">แผนผังการทำงาน</span></a><a href="devices.html"><span data-en="Supported devices">อุปกรณ์ที่รองรับ</span></a><a href="project-status.html" aria-current="page"><span data-en="Project status">สถานะโครงการ</span></a><a href="licensing.html"><span data-en="Licensing">สิทธิการใช้งาน</span></a><a href="credits.html"><span data-en="Credits and sources">เครดิตและแหล่งที่มา</span></a></nav>
-    <article class="document">
-<div><div data-document-language="th" lang="th">
+    <header class="reader-heading document">
+      <div>
+        <a class="document-back" href="resources.html"><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-en="All resources">ข้อมูลโครงการทั้งหมด</span></a>
+        <div data-document-language="th" lang="th">
 <h1 lang="th">สถานะโครงการ LunaV</h1>
 <p lang="th"><strong>LunaV 4.2.0 (บิลด์ 10)</strong> คือบิลด์ปัจจุบันของแอปต้นแบบวิจัยสำหรับ iPhone ใช้กับ iOS 27.0 ขึ้นไป เผยแพร่ซอร์สโค้ดเมื่อ <strong>13 ธันวาคม 2026</strong> ตามเวลาไทย</p>
+</div><div data-document-language="en" lang="en">
+<h1>LunaV project status</h1>
+<p><strong>LunaV 4.2.0 (build 10)</strong> is the current research build for iPhone and requires iOS 27.0 or later. The source release was published on <strong>13 December 2026</strong> in Thailand.</p>
+</div>
+      </div>
+      <div class="reader-orbit" aria-hidden="true">
+        <svg viewBox="0 0 340 210" fill="none">
+          <ellipse cx="170" cy="105" rx="169" ry="69" stroke="currentColor" opacity=".36" transform="rotate(-20 170 105)"/>
+          <circle cx="170" cy="105" r="99" stroke="currentColor" stroke-dasharray="3 6" opacity=".4"/>
+          <path d="M43 90l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM280 131l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/>
+          <circle cx="289" cy="27" r="4.5" fill="var(--gold)"/>
+          <circle cx="93" cy="43" r="2.5" fill="var(--paper)"/>
+        </svg>
+        <img src="assets/moon.webp" alt="" width="1400" height="1400">
+      </div>
+    </header>
+    <div class="reader-layout">
+      <nav class="reader-nav" aria-label="สารบัญ" data-en-aria="On this page">
+        <p><span data-en="On this page">เนื้อหาในหน้านี้</span></p>
+        <button class="reader-toggle" type="button" aria-expanded="false" aria-controls="reader-links">
+          <span data-en="Contents">สารบัญ</span><span class="reader-location"></span>
+          <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+        <div id="reader-links"><a href="#doc-what-changed-in-4-2-0"><span data-en="What changed in 4.2.0">สิ่งที่เปลี่ยนใน 4.2.0</span></a><a href="#test-results"><span data-en="Latest test results">ผลทดสอบล่าสุด</span></a><a href="#releases"><span data-en="Source releases">ดาวน์โหลดซอร์สโค้ด</span></a></div>
+      </nav>
+      <article class="document reader-body">
+        <section id="doc-what-changed-in-4-2-0" tabindex="-1"><div data-document-language="th" lang="th">
 <h2 lang="th">สิ่งที่เปลี่ยนใน 4.2.0</h2>
 <ul>
 <li lang="th"><strong>ถามต่อเรื่องวัตถุเดิม</strong> เมื่อ LunaV ระบุวัตถุได้แล้ว คุณถามระยะต่อหรือขอให้ตอบเป็นเซนติเมตรได้ ถ้ามีหลายชิ้นตรงกับคำถาม แอปจะขอให้ระบุด้านหรือสี</li>
@@ -123,8 +153,6 @@
 </ul>
 <p lang="th"><a href="demo.html">ลองขั้นตอนบนเว็บเดโม</a> · <a href="lunavision-architecture.html">ดูแผนผังการทำงาน</a></p>
 </div><div data-document-language="en" lang="en">
-<h1>LunaV project status</h1>
-<p><strong>LunaV 4.2.0 (build 10)</strong> is the current research build for iPhone and requires iOS 27.0 or later. The source release was published on <strong>13 December 2026</strong> in Thailand.</p>
 <h2>What changed in 4.2.0</h2>
 <ul>
 <li><strong>Ask about the same object.</strong> After LunaV identifies an object, you can ask how far away it is and then request centimetres. When several objects match, LunaV asks you to specify a side or colour.</li>
@@ -133,49 +161,49 @@
 <li><strong>Reduce repeated work.</strong> Apple Dictation starts preparing first. Questions about the same photo can reuse its scanned text. On phones that use Depth Anything 3, LunaV can ask for clarification before estimating depth. Large model loads use the memory budget iOS reports.</li>
 </ul>
 <p><a href="demo.html">Try the workflow in the web demo</a> · <a href="lunavision-architecture.html">See how the app works</a></p>
-</div></div>
-<div id="test-results"><div data-document-language="th" lang="th">
+</div></section>
+<section id="test-results" tabindex="-1"><div data-document-language="th" lang="th">
 <h2 lang="th">ผลทดสอบล่าสุด</h2>
 <p lang="th">วันที่ <strong>13 ธันวาคม 2026</strong> ทดสอบโค้ด Swift ของซอร์ส 4.2.0 เฉพาะส่วนบน <strong>Mac ชิป Apple Silicon</strong> ด้วยข้อมูลจำลอง ผ่าน <strong>82 จาก 82 กรณี</strong> ในสองชุดด้านล่าง</p>
-<div class="document-table" role="region" tabindex="0" aria-label="ตาราง: ผลทดสอบล่าสุด"><table><thead><tr>
-<th scope="col">ชุดทดสอบ</th>
-<th scope="col">ผ่าน</th>
-<th scope="col">สิ่งที่ตรวจ</th>
-</tr></thead><tbody>
-<tr>
-<td>ระยะและการปรับเทียบ</td>
-<td><strong>64/64</strong></td>
-<td>เลือกวัตถุให้ตรงคำถาม ขอข้อมูลเพิ่มเมื่อกำกวม คัดค่าจากพื้นหลัง ตรวจจุดบนผิววัตถุ และรวมค่าปรับเทียบ</td>
+<div class="document-table"><table role="table" aria-label="ตาราง ผลทดสอบล่าสุด"><thead role="rowgroup"><tr role="row">
+<th scope="col" role="columnheader">ชุดทดสอบ</th>
+<th scope="col" role="columnheader">ผ่าน</th>
+<th scope="col" role="columnheader">สิ่งที่ตรวจ</th>
+</tr></thead><tbody role="rowgroup">
+<tr role="row">
+<td role="cell"><span class="cell-heading" aria-hidden="true">ชุดทดสอบ</span>ระยะและการปรับเทียบ</td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">ผ่าน</span><strong>64/64</strong></td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">สิ่งที่ตรวจ</span>เลือกวัตถุให้ตรงคำถาม ขอข้อมูลเพิ่มเมื่อกำกวม คัดค่าจากพื้นหลัง ตรวจจุดบนผิววัตถุ และรวมค่าปรับเทียบ</td>
 </tr>
-<tr>
-<td>การอ่านข้อความและสรุป</td>
-<td><strong>18/18</strong></td>
-<td>การค้นข้อความที่พิมพ์ไว้ 15 กรณี รวมราคาและช่วงเวลา และการสรุปโดยคงบรรทัดที่เกี่ยวข้องไว้ด้วยกัน 3 กรณี</td>
+<tr role="row">
+<td role="cell"><span class="cell-heading" aria-hidden="true">ชุดทดสอบ</span>การอ่านข้อความและสรุป</td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">ผ่าน</span><strong>18/18</strong></td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">สิ่งที่ตรวจ</span>การค้นข้อความที่พิมพ์ไว้ 15 กรณี รวมราคาและช่วงเวลา และการสรุปโดยคงบรรทัดที่เกี่ยวข้องไว้ด้วยกัน 3 กรณี</td>
 </tr>
 </tbody></table></div>
 <p lang="th">ผลนี้ครอบคลุมการทำงานของโค้ด Swift ตามกรณีในตาราง การตรวจกล้อง ไมโครโฟน และ LiDAR บน iPhone จริง รวมถึงการวัดหน่วยความจำและแบตเตอรี่ต่อเนื่องของบิลด์ 10 ยังรอดำเนินการ</p>
 </div><div data-document-language="en" lang="en">
 <h2>Latest test results</h2>
 <p>On <strong>13 December 2026</strong>, focused Swift tests for the 4.2.0 source ran on an <strong>Apple Silicon Mac</strong> with simulated inputs. <strong>82 of 82 cases passed</strong> across the two groups below.</p>
-<div class="document-table" role="region" tabindex="0" aria-label="Latest test results table"><table><thead><tr>
-<th scope="col">Test group</th>
-<th scope="col">Passed</th>
-<th scope="col">What it covered</th>
-</tr></thead><tbody>
-<tr>
-<td>Distance and calibration</td>
-<td><strong>64/64</strong></td>
-<td>Matching the right object, rejecting ambiguous targets and background readings, checking surface samples, and combining calibration samples.</td>
+<div class="document-table"><table role="table" aria-label="Latest test results"><thead role="rowgroup"><tr role="row">
+<th scope="col" role="columnheader">Test group</th>
+<th scope="col" role="columnheader">Passed</th>
+<th scope="col" role="columnheader">What it covered</th>
+</tr></thead><tbody role="rowgroup">
+<tr role="row">
+<td role="cell"><span class="cell-heading" aria-hidden="true">Test group</span>Distance and calibration</td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">Passed</span><strong>64/64</strong></td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">What it covered</span>Matching the right object, rejecting ambiguous targets and background readings, checking surface samples, and combining calibration samples.</td>
 </tr>
-<tr>
-<td>Printed text and summaries</td>
-<td><strong>18/18</strong></td>
-<td>15 checks for finding printed text, including prices and full time ranges, and 3 checks for summaries that keep related text together.</td>
+<tr role="row">
+<td role="cell"><span class="cell-heading" aria-hidden="true">Test group</span>Printed text and summaries</td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">Passed</span><strong>18/18</strong></td>
+<td role="cell"><span class="cell-heading" aria-hidden="true">What it covered</span>15 checks for finding printed text, including prices and full time ranges, and 3 checks for summaries that keep related text together.</td>
 </tr>
 </tbody></table></div>
 <p>These tests cover the Swift logic for the listed cases. Camera, microphone and LiDAR performance on a physical iPhone, plus extended memory and battery comparisons for build 10, are pending.</p>
-</div></div>
-<div id="releases"><div data-document-language="th" lang="th">
+</div></section>
+<section id="releases" tabindex="-1"><div data-document-language="th" lang="th">
 <h2 lang="th">ดาวน์โหลดซอร์สโค้ด</h2>
 <ul>
 <li lang="th"><strong>LunaV 4.2.0 (บิลด์ 10)</strong> เปิดซอร์สด้วย Xcode 27.1 ขึ้นไป แล้วทำตาม README ของแอปเพื่อเตรียมโมเดลและตั้งค่าการเซ็นแอป <a href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source">รายละเอียดรุ่น</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/LunaV-4.2.0-source.zip">ซอร์ส ZIP</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/SHA256SUMS.txt">ค่า SHA-256</a></li>
@@ -187,9 +215,14 @@
 <li><strong>LunaV 4.2.0 (build 10).</strong> Open the source in Xcode 27.1 or later. Follow the app README to prepare the models and configure signing. <a href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source">Release notes</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/LunaV-4.2.0-source.zip">Source ZIP</a> · <a href="https://github.com/koomean/visionassistant/releases/download/v4.2.0-source/SHA256SUMS.txt">SHA-256 checksum</a></li>
 <li><strong>LunaV Lite 4.2.0 (build 9).</strong> The separate edition for iPhone and iPad requires iOS or iPadOS 27.0 or later. <a href="lite.html">LunaV Lite</a> · <a href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-lite">Lite source release</a></li>
 </ul>
-</div></div>
-</article>
-    <div class="document-source"><a href="docs/th/PROJECT-STATUS.md" data-document-original="PROJECT-STATUS.md" data-en="Read the English Markdown original">อ่านต้นฉบับ Markdown ภาษาไทย</a><span aria-hidden="true">·</span><a href="https://github.com/koomean/visionassistant/blob/main/docs/th/PROJECT-STATUS.md" data-document-github="PROJECT-STATUS.md" data-en="View document source on GitHub">ดูซอร์สเอกสารบน GitHub</a></div>
+</div></section>
+        <div class="document-source">
+          <a href="docs/th/PROJECT-STATUS.md" data-document-original="PROJECT-STATUS.md" data-en="Read the English Markdown original">อ่านต้นฉบับ Markdown ภาษาไทย</a>
+          <a href="https://github.com/koomean/visionassistant/blob/main/docs/th/PROJECT-STATUS.md" data-document-github="PROJECT-STATUS.md" data-en="View document source on GitHub">ดูซอร์สเอกสารบน GitHub</a>
+          <a href="#main"><span data-en="Back to top">กลับด้านบน</span><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+        </div>
+      </article>
+    </div>
   </main>
   <footer class="document-footer">
     <div class="wrap document-footer-inner">

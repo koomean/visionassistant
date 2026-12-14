@@ -8,6 +8,7 @@ import { assessCompatibility, detectDevice, minimumIOS } from './device-compatib
   const result = document.getElementById('catalog-result');
   const catalog = document.getElementById('iphone-catalog');
   const legacy = document.getElementById('legacy-models');
+  const reset = document.getElementById('reset-models');
   const filters = [...tools.querySelectorAll('[data-filter]')];
   const groups = [...catalog.querySelectorAll('.model-family, .legacy-models')];
   const normalize = text => text.toLowerCase().replace(/[^a-z0-9\u0e00-\u0e7f]/g, '');
@@ -140,6 +141,7 @@ import { assessCompatibility, detectDevice, minimumIOS } from './device-compatib
 
   function update() {
     const query = normalize(input.value);
+    reset.hidden = !input.value && selected === 'all';
     const showLegacy = selected === 'legacy' || Boolean(query);
     let count = 0;
     for (const model of models) {
@@ -166,10 +168,16 @@ import { assessCompatibility, detectDevice, minimumIOS } from './device-compatib
   }
 
   input.addEventListener('input', update);
-  for (const button of filters) button.addEventListener('click', () => {
-    selected = button.dataset.filter;
-    for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
+  function selectFilter(value) {
+    selected = value;
+    for (const filter of filters) filter.setAttribute('aria-pressed', String(filter.dataset.filter === value));
     update();
+  }
+  for (const button of filters) button.addEventListener('click', () => selectFilter(button.dataset.filter));
+  reset.addEventListener('click', () => {
+    input.value = '';
+    selectFilter('all');
+    input.focus();
   });
   window.addEventListener('lunav:languagechange', update);
   tools.hidden = false;

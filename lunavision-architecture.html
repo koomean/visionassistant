@@ -58,12 +58,12 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/moon.webp" as="image" fetchpriority="high">
   <title data-title-th="แผนผังการทำงาน — LunaV" data-title-en="How LunaV works">แผนผังการทำงาน — LunaV</title>
-  <link rel="stylesheet" href="lunavision-architecture.css?v=luna-20261212-stack">
-  <link rel="stylesheet" href="site-shell.css?v=luna-20261118-moon-return">
+  <link rel="stylesheet" href="lunavision-architecture.css?v=luna-20261214-sky">
+  <link rel="stylesheet" href="site-shell.css?v=luna-20261214-sky">
   <script>(()=>{let saved;try{saved=localStorage.getItem('lunav-language')}catch{}const requested=new URLSearchParams(location.search).get('lang');document.documentElement.lang=(requested||saved)==='en'?'en':'th'})();</script>
-  <script src="site-shell.js?v=luna-20261118-moon-return" defer></script>
-  <script src="docs-language.js?v=luna-20261031-nav" defer></script>
-  <script src="lunavision-architecture.js?v=luna-20261212-stack" defer></script>
+  <script src="site-shell.js?v=luna-20261214-sky" defer></script>
+  <script src="docs-language.js?v=luna-20261214-sky" defer></script>
+  <script src="lunavision-architecture.js?v=luna-20261214-sky" defer></script>
 </head>
 <body class="architecture-page">
   <a class="skip-link" href="#main"><span data-en="Skip to content">ข้ามไปยังเนื้อหา</span></a>
@@ -87,35 +87,38 @@
       <a class="brand" href="/#overview" data-home-anchor="overview" aria-label="LunaV หน้าแรก" data-en-aria="LunaV home"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M26 19.1A12 12 0 0 1 12.9 6 12 12 0 1 0 26 19.1Z"/><path d="m23 3 .9 3.1L27 7l-3.1.9L23 11l-.9-3.1L19 7l3.1-.9Z"/></svg><span>LunaV<span class="brand-dot">.</span></span></a>
       <nav id="navigation" aria-label="เมนูหลัก" data-en-aria="Main navigation">
         <a href="/#features" data-home-anchor="features" data-en="Features">ความสามารถ</a>
-        <a href="/#how" data-home-anchor="how" data-en="How to use it">วิธีใช้แอป</a>
-        <a href="/#models" data-home-anchor="models" data-en="Technology">เทคโนโลยี</a>
-        <a href="/#privacy" data-home-anchor="privacy" data-en="Privacy">ความเป็นส่วนตัว</a>
-        <a href="/#opensource" data-home-anchor="opensource" data-en="Open source">โอเพนซอร์ส</a>
-        <a href="/demo.html" data-secondary-link data-en="Try demo">ทดลองแอป</a>
-        <a href="/contact.html" data-en="Contact">ติดต่อ</a>
+        <a href="/#how" data-home-anchor="how" data-en="How to use">วิธีใช้แอป</a>
+        <a href="/devices.html" data-secondary-link data-en="Devices">รุ่นที่รองรับ</a>
+        <a class="lite-link" href="/lite.html" data-secondary-link>LunaV Lite</a>
         <div class="nav-more">
-          <button class="nav-more-toggle" type="button" aria-expanded="false" aria-controls="more-navigation"><span data-en="More">อื่น ๆ</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
+          <button class="nav-more-toggle" type="button" aria-expanded="false" aria-controls="more-navigation"><span data-en="Project">โครงการ</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
           <div class="nav-more-panel" id="more-navigation" hidden>
-            <div class="nav-more-heading"><span data-en="About the project">ข้อมูลโครงการ</span></div>
             <div class="nav-more-grid">
               <a class="nav-more-link" href="/lunavision-architecture.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="6" rx="1.5"/><rect x="2" y="16" width="8" height="6" rx="1.5"/><rect x="14" y="16" width="8" height="6" rx="1.5"/><path d="M12 8v4M6 16v-4h12v4"/></svg><span><strong data-en="How LunaV works">แผนผังการทำงาน</strong><small data-en="From the camera to an answer">จากกล้องถึงคำตอบ</small></span></a>
               <a class="nav-more-link" href="/project-status.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m0 16h16M8 15l4-5 4 3 5-7"/></svg><span><strong data-en="Project status">สถานะโครงการ</strong><small data-en="Current version and test results">เวอร์ชันล่าสุดและผลทดสอบ</small></span></a>
-              <a class="nav-more-link" href="/devices.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg><span><strong data-en="Supported devices">อุปกรณ์ที่รองรับ</strong><small data-en="iPhone compatibility and Mac setup">รุ่น iPhone ที่รองรับและการเตรียม Mac</small></span></a>
+              <a class="nav-more-link" href="/#models" data-home-anchor="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/></svg><span><strong data-en="Technology">เทคโนโลยี</strong><small data-en="On-device models and tools">โมเดลและเครื่องมือบน iPhone</small></span></a>
+              <a class="nav-more-link" href="/#faq" data-home-anchor="faq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 1 20 0 10 10 0 0 1-20 0Zm7-3a3 3 0 1 1 5 2c-1.5 1-2 1.3-2 3m0 3v.25"/></svg><span><strong data-en="FAQ">คำถามที่พบบ่อย</strong><small data-en="Setup, voices and app settings">การติดตั้ง เสียงอ่าน และการตั้งค่า</small></span></a>
+              <a class="nav-more-link" href="/#privacy" data-home-anchor="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.8 5v6c0 4.9 4.4 8.8 8.2 11 3.8-2.2 8.2-6.1 8.2-11V5ZM8 11.5l3 3 5-5"/></svg><span><strong data-en="Privacy">ความเป็นส่วนตัว</strong><small data-en="How photos and audio are handled">การจัดการภาพและเสียง</small></span></a>
+              <a class="nav-more-link" href="/#opensource" data-home-anchor="opensource"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span><strong data-en="Open source">โอเพนซอร์ส</strong><small data-en="App source and releases">ซอร์สโค้ดและเวอร์ชันของแอป</small></span></a>
               <a class="nav-more-link" href="/licensing.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H5V3Zm8 0v5h5M8 12h8m-8 4h6"/></svg><span><strong data-en="Licensing">สิทธิการใช้งาน</strong><small data-en="AGPL and commercial licences">AGPL และสิทธิเชิงพาณิชย์</small></span></a>
               <a class="nav-more-link" href="/credits.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1Z"/></svg><span><strong data-en="Credits and sources">เครดิตและแหล่งที่มา</strong><small data-en="Models, images, and fonts">โมเดล ภาพ และฟอนต์</small></span></a>
             </div>
             <a class="nav-more-all" href="/resources.html" data-secondary-link><span data-en="All project resources">ดูเอกสารและลิงก์ทั้งหมด</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </div>
+        <a href="/contact.html" data-secondary-link data-en="Contact">ติดต่อ</a>
+        <a class="mobile-demo" href="/demo.html" data-secondary-link data-en="Try demo">ทดลองแอป</a>
+        <a class="mobile-project" href="https://github.com/koomean/visionassistant">GitHub</a>
         <noscript><a class="nav-more-fallback" href="/resources.html">ข้อมูลเพิ่มเติม / Resources</a></noscript>
       </nav>
       <div class="header-actions">
         <div class="language-switch" role="group" aria-label="เลือกภาษา" data-en-aria="Choose language">
-          <button type="button" data-language="th" aria-pressed="true" lang="th">TH</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-pressed="false" lang="en">EN</button>
+          <button type="button" data-language="th" aria-pressed="true" lang="th" aria-label="ภาษาไทย">TH</button>
+          <button type="button" data-language="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
         </div>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="เปิดเมนู" data-en-aria="Toggle menu"><span></span><span></span></button>
         <a class="github-link" href="https://github.com/koomean/visionassistant" aria-label="LunaV บน GitHub" data-en-aria="LunaV on GitHub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .5a12 12 0 0 0-3.793 23.385c.6.11.82-.26.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.839 1.237 1.839 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.304-5.467-1.333-5.467-5.932 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.52 11.52 0 0 1 12 6.3c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.654 1.652.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.807 5.625-5.479 5.922.43.372.823 1.102.823 2.222v3.293c0 .32.216.694.825.576A12 12 0 0 0 12 .5Z"/></svg></a>
-        <a class="lite-link" href="/lite.html" data-secondary-link aria-label="เกี่ยวกับ LunaV Lite" data-en-aria="About LunaV Lite"><span class="lite-link-brand">LunaV </span>Lite</a>
+        <a href="/demo.html" data-secondary-link class="nav-demo"><svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M5 3.9a1.1 1.1 0 0 1 1.65-.96l10.3 6.1a1.1 1.1 0 0 1 0 1.92l-10.3 6.1A1.1 1.1 0 0 1 5 16.1Z"/></svg><span data-en="Try demo">ทดลองแอป</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="เมนูหลัก" data-en-aria="Main menu"><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -125,10 +128,11 @@
     <section class="hero" id="journey" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title"><span data-en="From a photo">จากภาพถ่าย</span><br> <span data-en="to an answer you can hear">สู่คำตอบที่ฟังได้</span></h1>
-          <p data-en="Follow a question from the camera and microphone to the answer. See which models and iPhone tools power each step.">ตามดูว่าคำถามเดินทางจากกล้องและไมโครโฟนไปจนถึงคำตอบอย่างไร พร้อมดูโมเดลและเครื่องมือที่ใช้ในแต่ละขั้น</p>
+          <h1 id="hero-title"><span data-en="From a photo">จากภาพถ่าย</span><br> <span data-en="to a spoken answer">สู่คำตอบที่ฟังได้</span></h1>
+          <p data-en="See how LunaV turns a question into an answer on your iPhone. Choose any step to explore the tools it uses.">ดูว่า LunaV ตอบคำถามจากภาพบน iPhone อย่างไร เลือกขั้นตอนในแผนผังเพื่อดูเครื่องมือที่ใช้</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#flow-details"><span data-en="See the technologies">ดูเทคโนโลยีที่ใช้</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a class="button button-primary" href="#flow-details"><span data-en="Explore the technology">ดูรายละเอียดแต่ละขั้น</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a class="button button-secondary" href="demo.html" data-secondary-link><span data-en="Try the demo">ทดลองแอป</span></a>
           </div>
         </div>
 
@@ -138,25 +142,33 @@
             <div class="flow-route">
               <span class="flow-spark" aria-hidden="true"></span>
               <ol class="flow-track" role="list" aria-label="ลำดับการทำงานของ LunaV" data-en-aria="LunaV workflow">
-                <li class="flow-node" data-flow-node>
-                  <span class="flow-node-icon" aria-hidden="true"><svg class="icon"><use href="#icon-camera"/></svg></span>
-                  <span data-en="Capture">ถ่ายภาพ</span>
-                  <small class="flow-node-tech">AVFoundation</small>
+                <li>
+                  <button type="button" class="flow-node" data-flow-node aria-controls="flow-captions">
+                    <span class="flow-node-icon" aria-hidden="true"><svg class="icon"><use href="#icon-camera"/></svg></span>
+                    <span data-en="Capture">ถ่ายภาพ</span>
+                    <small class="flow-node-tech">AVFoundation</small>
+                  </button>
                 </li>
-                <li class="flow-node" data-flow-node>
-                  <span class="flow-node-icon" aria-hidden="true"><svg class="icon"><use href="#icon-voice"/></svg></span>
-                  <span data-en="Transcribe">ถอดเสียง</span>
-                  <small class="flow-node-tech">Apple Speech</small>
+                <li>
+                  <button type="button" class="flow-node" data-flow-node aria-controls="flow-captions">
+                    <span class="flow-node-icon" aria-hidden="true"><svg class="icon"><use href="#icon-voice"/></svg></span>
+                    <span data-en="Transcribe">ถอดเสียง</span>
+                    <small class="flow-node-tech">Apple Speech</small>
+                  </button>
                 </li>
-                <li class="flow-node" data-flow-node>
-                  <span class="flow-node-icon" aria-hidden="true"><svg class="icon"><use href="#icon-star"/></svg></span>
-                  <span data-en="Process">ประมวลผล</span>
-                  <small class="flow-node-tech" data-en="Models &amp; sensors">โมเดลและเซ็นเซอร์</small>
+                <li>
+                  <button type="button" class="flow-node" data-flow-node aria-controls="flow-captions">
+                    <span class="flow-node-icon" aria-hidden="true"><svg class="icon"><use href="#icon-star"/></svg></span>
+                    <span data-en="Process">ประมวลผล</span>
+                    <small class="flow-node-tech" data-en="Models &amp; sensors">โมเดลและเซ็นเซอร์</small>
+                  </button>
                 </li>
-                <li class="flow-node" data-flow-node>
-                  <span class="flow-node-icon" aria-hidden="true"><svg class="icon"><use href="#icon-speaker"/></svg></span>
-                  <span data-en="Answer">ตอบกลับ</span>
-                  <small class="flow-node-tech" data-en="Text &amp; voice">ข้อความและเสียง</small>
+                <li>
+                  <button type="button" class="flow-node" data-flow-node aria-controls="flow-captions">
+                    <span class="flow-node-icon" aria-hidden="true"><svg class="icon"><use href="#icon-speaker"/></svg></span>
+                    <span data-en="Answer">ตอบกลับ</span>
+                    <small class="flow-node-tech" data-en="Text &amp; voice">ข้อความและเสียง</small>
+                  </button>
                 </li>
               </ol>
             </div>
@@ -205,10 +217,12 @@
           <div class="flow-controls" data-flow-controls hidden>
             <button type="button" class="button button-primary" data-flow-replay aria-controls="flow-captions">
               <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7m-2.5-7V5m0 6h6"/></svg>
-              <span data-flow-play-label data-en="Play animation">เล่นแอนิเมชัน</span>
-              <span data-flow-replay-label data-en="Replay animation" hidden>เล่นแอนิเมชันซ้ำ</span>
+              <span data-flow-play-label data-en="Play">เล่น</span>
+              <span data-flow-replay-label data-en="Replay" hidden>เล่นซ้ำ</span>
             </button>
             <button type="button" class="button button-secondary flow-pause" data-flow-pause aria-controls="flow-captions" hidden>
+              <svg class="icon pause-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+              <svg class="icon resume-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>
               <span data-flow-pause-label data-en="Pause">หยุดชั่วคราว</span>
               <span data-flow-resume-label data-en="Resume" hidden>เล่นต่อ</span>
             </button>

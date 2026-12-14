@@ -117,7 +117,6 @@
   const hero = document.querySelector('.hero');
   const journey = document.querySelector('.journey');
   const privacyArt = document.querySelector('.privacy-art');
-  const activePreview = () => document.querySelector('.feature-panel.is-active .app-preview');
   const journeySteps = [...document.querySelectorAll('.journey > li')];
   let width = 0, height = 0, stars = [], frame = 0, ticking = false;
   let visualScroll = Math.max(0, window.scrollY), lastFrame = 0;
@@ -177,12 +176,6 @@
       const offset = Math.max(-18, Math.min(18, (innerHeight / 2 - (rect.top + rect.height / 2)) * .04));
       privacyArt.style.setProperty('--privacy-shift', reduced ? '0px' : `${offset.toFixed(2)}px`);
     }
-    const preview = activePreview();
-    if (preview) {
-      const rect = preview.getBoundingClientRect();
-      const offset = Math.max(-12, Math.min(12, (innerHeight / 2 - (rect.top + rect.height / 2)) * .025));
-      preview.style.setProperty('--preview-shift', reduced ? '0px' : `${offset.toFixed(2)}px`);
-    }
     drawSky(visualScroll);
     if (!reduced && Math.abs(scroll - visualScroll) > .15) requestRender();
   }
@@ -198,12 +191,71 @@
     const navObserver = new IntersectionObserver(entries => {
       for (const entry of entries) { if (entry.isIntersecting) activeSections.add(entry.target); else activeSections.delete(entry.target); }
       const active = sections.filter(section => activeSections.has(section)).at(-1);
-      navigation.querySelectorAll('a').forEach(link => {
+      navigation.querySelectorAll('[data-home-anchor]').forEach(link => {
         if (active && link.hash === `#${active.id}`) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
       });
+      navigation.querySelector('.nav-more-toggle')?.classList.toggle('is-current', Boolean(navigation.querySelector('.nav-more [aria-current]')));
     }, { rootMargin: '-20% 0px -40% 0px', threshold: 0 });
     sections.forEach(section => navObserver.observe(section));
   }
+  // This is a prepared description of the illustration, never microphone input.
+  const sample = document.querySelector('#describe-scene');
+  const text = document.querySelector('#scene-text');
+  const speech = window.speechSynthesis;
+  let line, startTimer;
+  function stopSample() {
+    clearTimeout(startTimer);
+    const pending = Boolean(line);
+    line = null;
+    if (pending) speech.cancel();
+    sample.classList.remove('is-speaking');
+    sample.setAttribute('aria-expanded', 'false');
+    text.hidden = true;
+    text.querySelector('small').textContent = '';
+    sample.querySelector('span').textContent = language === 'en' ? 'Hear a sample answer' : 'ฟังตัวอย่างคำตอบ';
+  }
+  function showSample() {
+    if (!text.hidden) { stopSample(); return; }
+    text.hidden = false;
+    sample.setAttribute('aria-expanded','true');
+    const label = sample.querySelector('span');
+    const english = language === 'en';
+    function complete(failed = false) {
+      clearTimeout(startTimer);
+      line = null;
+      sample.classList.remove('is-speaking');
+      label.textContent = english ? 'Close example' : 'ปิดตัวอย่าง';
+      if (failed) text.querySelector('small').textContent = english ? 'Voice unavailable on this device.' : 'อุปกรณ์นี้ยังเล่นเสียงตัวอย่างไม่ได้';
+    }
+    if (!speech || !window.SpeechSynthesisUtterance) { complete(true); return; }
+    const phrase = new SpeechSynthesisUtterance(text.querySelector('p').textContent);
+    phrase.lang = english ? 'en-US' : 'th-TH';
+    const voices = speech.getVoices();
+    const voice = voices.find(v => v.localService && v.lang.replace('_','-') === phrase.lang);
+    if (voice) phrase.voice = voice;
+    phrase.rate = .94;
+    line = phrase;
+    label.textContent = english ? 'Stop and close' : 'หยุดและปิด';
+    sample.classList.add('is-speaking');
+    phrase.onstart = () => { if (phrase === line) clearTimeout(startTimer); };
+    phrase.onend = () => { if (phrase === line) complete(); };
+    phrase.onerror = () => { if (phrase === line) complete(true); };
+    startTimer = setTimeout(() => { if (phrase === line) { complete(true); speech.cancel(); } }, 4500);
+    try { speech.speak(phrase); } catch { complete(true); }
+  }
+  [5,11,17,9,21,13,6,17,9,22,13,7,15,9,4].forEach((height,i) => {
+    const bar = document.createElementNS('http://www.w3.org/2000/svg','path');
+    bar.setAttribute('d', 'M' + (3 + i*4) + ' ' + (13 - height/2) + 'v' + height);
+    bar.style.setProperty('--phase', (-i*.17) + 's');
+    sample.querySelector('.waveform').append(bar);
+  });
+  sample.hidden = false;
+  sample.addEventListener('click', showSample);
+  window.addEventListener('lunav:languagechange', stopSample);
+  window.addEventListener('pagehide', stopSample);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !text.hidden) stopSample(); });
+  document.addEventListener('click', event => { if (!text.hidden && !event.target.closest('.scene-example')) stopSample(); });
+
   const requestedLanguage = new URLSearchParams(location.search).get('lang');
   if (tabs.length) activateTab(tabs[0]);
   setLanguage(requestedLanguage || safeStorage.get('lunav-language') || 'th', requestedLanguage === 'en' || requestedLanguage === 'th');

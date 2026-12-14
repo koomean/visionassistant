@@ -62,17 +62,19 @@
   <!-- page-transition:end -->
   <link rel="preload" href="assets/fonts/noto-sans-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/night-lake.webp" as="image" type="image/webp">
   <link rel="preload" href="assets/moon.webp" as="image" fetchpriority="high">
   <link rel="preload" href="assets/red-pen.svg" as="image" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=luna-20261103-safari">
-  <link rel="stylesheet" href="site-shell.css?v=luna-20261118-moon-return">
+  <link rel="stylesheet" href="site-shell.css?v=luna-20261214-sky">
   <link rel="stylesheet" href="motion.css?v=luna-20261103-safari">
-  <script src="site-shell.js?v=luna-20261118-moon-return" defer></script>
-  <script src="script.js?v=luna-20261102-steps" defer></script>
+  <link rel="stylesheet" href="home.css?v=luna-20261214-sky">
+  <script src="site-shell.js?v=luna-20261214-sky" defer></script>
+  <script src="script.js?v=luna-20261214-sky" defer></script>
   <script src="intro.js?v=luna-20261103-safari" defer></script>
   <title>LunaV — แสงเล็ก ๆ เพื่อโลกที่ชัดขึ้น</title>
 </head>
-<body>
+<body class="home-page">
   <div class="intro-screen" id="luna-intro" role="dialog" aria-modal="true" aria-label="แอนิเมชันเปิดตัว LunaV" data-en-aria="LunaV introduction" hidden>
     <div class="intro-curtain" aria-hidden="true"><div class="intro-orbit"></div></div>
     <div class="intro-lockup" aria-hidden="true">
@@ -104,35 +106,38 @@
       <a class="brand" href="/#overview" data-home-anchor="overview" aria-label="LunaV หน้าแรก" data-en-aria="LunaV home"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M26 19.1A12 12 0 0 1 12.9 6 12 12 0 1 0 26 19.1Z"/><path d="m23 3 .9 3.1L27 7l-3.1.9L23 11l-.9-3.1L19 7l3.1-.9Z"/></svg><span>LunaV<span class="brand-dot">.</span></span></a>
       <nav id="navigation" aria-label="เมนูหลัก" data-en-aria="Main navigation">
         <a href="/#features" data-home-anchor="features" data-en="Features">ความสามารถ</a>
-        <a href="/#how" data-home-anchor="how" data-en="How to use it">วิธีใช้แอป</a>
-        <a href="/#models" data-home-anchor="models" data-en="Technology">เทคโนโลยี</a>
-        <a href="/#privacy" data-home-anchor="privacy" data-en="Privacy">ความเป็นส่วนตัว</a>
-        <a href="/#opensource" data-home-anchor="opensource" data-en="Open source">โอเพนซอร์ส</a>
-        <a href="/demo.html" data-secondary-link data-en="Try demo">ทดลองแอป</a>
-        <a href="/contact.html" data-en="Contact">ติดต่อ</a>
+        <a href="/#how" data-home-anchor="how" data-en="How to use">วิธีใช้แอป</a>
+        <a href="/devices.html" data-secondary-link data-en="Devices">รุ่นที่รองรับ</a>
+        <a class="lite-link" href="/lite.html" data-secondary-link>LunaV Lite</a>
         <div class="nav-more">
-          <button class="nav-more-toggle" type="button" aria-expanded="false" aria-controls="more-navigation"><span data-en="More">อื่น ๆ</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
+          <button class="nav-more-toggle" type="button" aria-expanded="false" aria-controls="more-navigation"><span data-en="Project">โครงการ</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
           <div class="nav-more-panel" id="more-navigation" hidden>
-            <div class="nav-more-heading"><span data-en="About the project">ข้อมูลโครงการ</span></div>
             <div class="nav-more-grid">
               <a class="nav-more-link" href="/lunavision-architecture.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="6" rx="1.5"/><rect x="2" y="16" width="8" height="6" rx="1.5"/><rect x="14" y="16" width="8" height="6" rx="1.5"/><path d="M12 8v4M6 16v-4h12v4"/></svg><span><strong data-en="How LunaV works">แผนผังการทำงาน</strong><small data-en="From the camera to an answer">จากกล้องถึงคำตอบ</small></span></a>
               <a class="nav-more-link" href="/project-status.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m0 16h16M8 15l4-5 4 3 5-7"/></svg><span><strong data-en="Project status">สถานะโครงการ</strong><small data-en="Current version and test results">เวอร์ชันล่าสุดและผลทดสอบ</small></span></a>
-              <a class="nav-more-link" href="/devices.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg><span><strong data-en="Supported devices">อุปกรณ์ที่รองรับ</strong><small data-en="iPhone compatibility and Mac setup">รุ่น iPhone ที่รองรับและการเตรียม Mac</small></span></a>
+              <a class="nav-more-link" href="/#models" data-home-anchor="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/></svg><span><strong data-en="Technology">เทคโนโลยี</strong><small data-en="On-device models and tools">โมเดลและเครื่องมือบน iPhone</small></span></a>
+              <a class="nav-more-link" href="/#faq" data-home-anchor="faq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 1 20 0 10 10 0 0 1-20 0Zm7-3a3 3 0 1 1 5 2c-1.5 1-2 1.3-2 3m0 3v.25"/></svg><span><strong data-en="FAQ">คำถามที่พบบ่อย</strong><small data-en="Setup, voices and app settings">การติดตั้ง เสียงอ่าน และการตั้งค่า</small></span></a>
+              <a class="nav-more-link" href="/#privacy" data-home-anchor="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.8 5v6c0 4.9 4.4 8.8 8.2 11 3.8-2.2 8.2-6.1 8.2-11V5ZM8 11.5l3 3 5-5"/></svg><span><strong data-en="Privacy">ความเป็นส่วนตัว</strong><small data-en="How photos and audio are handled">การจัดการภาพและเสียง</small></span></a>
+              <a class="nav-more-link" href="/#opensource" data-home-anchor="opensource"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span><strong data-en="Open source">โอเพนซอร์ส</strong><small data-en="App source and releases">ซอร์สโค้ดและเวอร์ชันของแอป</small></span></a>
               <a class="nav-more-link" href="/licensing.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H5V3Zm8 0v5h5M8 12h8m-8 4h6"/></svg><span><strong data-en="Licensing">สิทธิการใช้งาน</strong><small data-en="AGPL and commercial licences">AGPL และสิทธิเชิงพาณิชย์</small></span></a>
               <a class="nav-more-link" href="/credits.html" data-secondary-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1Z"/></svg><span><strong data-en="Credits and sources">เครดิตและแหล่งที่มา</strong><small data-en="Models, images, and fonts">โมเดล ภาพ และฟอนต์</small></span></a>
             </div>
             <a class="nav-more-all" href="/resources.html" data-secondary-link><span data-en="All project resources">ดูเอกสารและลิงก์ทั้งหมด</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </div>
+        <a href="/contact.html" data-secondary-link data-en="Contact">ติดต่อ</a>
+        <a class="mobile-demo" href="/demo.html" data-secondary-link data-en="Try demo">ทดลองแอป</a>
+        <a class="mobile-project" href="https://github.com/koomean/visionassistant">GitHub</a>
         <noscript><a class="nav-more-fallback" href="/resources.html">ข้อมูลเพิ่มเติม / Resources</a></noscript>
       </nav>
       <div class="header-actions">
         <div class="language-switch" role="group" aria-label="เลือกภาษา" data-en-aria="Choose language">
-          <button type="button" data-language="th" aria-pressed="true" lang="th">TH</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-pressed="false" lang="en">EN</button>
+          <button type="button" data-language="th" aria-pressed="true" lang="th" aria-label="ภาษาไทย">TH</button>
+          <button type="button" data-language="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
         </div>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="เปิดเมนู" data-en-aria="Toggle menu"><span></span><span></span></button>
         <a class="github-link" href="https://github.com/koomean/visionassistant" aria-label="LunaV บน GitHub" data-en-aria="LunaV on GitHub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .5a12 12 0 0 0-3.793 23.385c.6.11.82-.26.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.839 1.237 1.839 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.304-5.467-1.333-5.467-5.932 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.52 11.52 0 0 1 12 6.3c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.654 1.652.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.807 5.625-5.479 5.922.43.372.823 1.102.823 2.222v3.293c0 .32.216.694.825.576A12 12 0 0 0 12 .5Z"/></svg></a>
-        <a class="lite-link" href="/lite.html" data-secondary-link aria-label="เกี่ยวกับ LunaV Lite" data-en-aria="About LunaV Lite"><span class="lite-link-brand">LunaV </span>Lite</a>
+        <a href="/demo.html" data-secondary-link class="nav-demo"><svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M5 3.9a1.1 1.1 0 0 1 1.65-.96l10.3 6.1a1.1 1.1 0 0 1 0 1.92l-10.3 6.1A1.1 1.1 0 0 1 5 16.1Z"/></svg><span data-en="Try demo">ทดลองแอป</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="เมนูหลัก" data-en-aria="Main menu"><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -140,51 +145,105 @@
 
   <main id="main">
     <section class="hero" id="overview" aria-labelledby="hero-title">
-      <div class="hero-haze" aria-hidden="true"></div>
+      <div class="nightscape" aria-hidden="true"></div>
       <div class="wrap hero-layout">
         <div class="hero-copy">
-          <div class="project-label"><span class="status-light" aria-hidden="true"></span><span data-en="Research prototype for iPhone">แอปต้นแบบสำหรับ iPhone</span></div>
-          <h1 id="hero-title" data-en="A little light.&#10;A clearer world.">แสงเล็ก ๆ&#10;เพื่อโลกที่ชัดขึ้น</h1>
-          <p class="hero-description" data-en="Ask about a photo, read text around you, and hear the answer. LunaV runs on your iPhone.">ใช้ LunaV ถามจากภาพ อ่านป้ายหรือฉลาก แล้วฟังคำตอบ แอปประมวลผลบน iPhone ของคุณ</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source" target="_blank" rel="noopener noreferrer"><span data-en="Get the app source">ดูซอร์สโค้ดแอป</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
-            <a class="button button-outline" href="/demo.html" data-secondary-link><span data-en="Try the web demo">ทดลองแอปบนเว็บ</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
-            <a class="button button-github" href="https://github.com/koomean/visionassistant" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg><span data-en="View project on GitHub">ดูโปรเจกต์บน GitHub</span></a>
+          <div class="project-label">
+            <svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg>
+            <span data-en="An iPhone research prototype">แอปต้นแบบสำหรับ iPhone</span>
           </div>
-          <p class="hero-footnote" data-en="LunaV 4.2.0 (build 10)">LunaV 4.2.0 (บิลด์ 10)</p>
+          <h1 id="hero-title" data-en="A little light.&#10;A clearer world.">แสงเล็ก ๆ&#10;เพื่อโลกที่ชัดขึ้น</h1>
+          <p class="hero-description" data-en="Point your camera, ask a question and hear the answer. LunaV describes photos, reads text and finds objects right on your iPhone.">เล็งกล้องแล้วพูดถาม LunaV จะบรรยายภาพ อ่านข้อความ หรือบอกตำแหน่งสิ่งของให้ฟังบน iPhone ของคุณ</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/demo.html" data-secondary-link><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.75 4.6a1.25 1.25 0 0 1 1.9-1.05l12.1 7.4a1.25 1.25 0 0 1 0 2.1l-12.1 7.4a1.25 1.25 0 0 1-1.9-1.05Z" fill="currentColor" stroke="none"/></svg><span data-en="Try the web demo">ทดลองบนเว็บ</span></a>
+            <a class="button button-outline" href="/devices.html" data-secondary-link><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10.5 18.6h3"/></svg><span data-en="Check my iPhone">เช็กรุ่น iPhone</span></a>
+          </div>
+          <a class="hero-source" href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source">
+            <svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>
+            <span data-en="Source code">ซอร์สโค้ด</span>
+            <span class="hero-footnote" data-en="LunaV 4.2.0 (build 10)">LunaV 4.2.0 (บิลด์ 10)</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+          </a>
         </div>
-        <div class="lunar-scene" aria-hidden="true">
-          <div class="lunar-orbit orbit-outer"><span class="orbit-satellite"></span></div>
-          <div class="lunar-orbit orbit-inner"></div>
-          <svg class="constellation" viewBox="0 0 600 600"><path d="m25 158 101-44 71 54M424 472l74-76 66 27"/><g><circle cx="25" cy="158" r="3"/><circle cx="126" cy="114" r="2"/><circle cx="197" cy="168" r="3"/><circle cx="424" cy="472" r="2"/><circle cx="498" cy="396" r="3"/><circle cx="564" cy="423" r="2"/></g></svg>
-          <div class="moon-body"><img class="moon-image" src="assets/moon.webp" width="1400" height="1400" alt="" fetchpriority="high"><div class="moon-shadow"></div></div>
-          <span class="lunar-cross cross-one">+</span><span class="lunar-cross cross-two">+</span>
-          <span class="moon-caption">Luna</span>
+        <div class="lunar-scene">
+          <div class="sight" aria-hidden="true">
+            <div class="moon-body"><img class="moon-image" src="assets/moon.webp" width="1400" height="1400" alt="" fetchpriority="high"></div>
+            <svg viewBox="0 0 300 300" class="finder"><path d="M2 40V13Q2 2 13 2H40M260 2h27q11 0 11 11v27M298 260v27q0 11-11 11h-27M40 298H13Q2 298 2 287v-27"/></svg>
+          </div>
+          <div class="scene-example">
+            <button id="describe-scene" type="button" hidden aria-controls="scene-text" aria-expanded="false">
+              <svg class="icon sound-glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+              <span data-en="Hear a sample answer">ฟังตัวอย่างคำตอบ</span>
+              <svg viewBox="0 0 62 26" width="62" height="26" class="waveform" aria-hidden="true"></svg>
+            </button>
+            <div id="scene-text" hidden>
+              <p data-en="A full moon hangs above the mountains. A cabin on the right casts a warm reflection on the lake.">พระจันทร์เต็มดวงอยู่เหนือภูเขา ทางขวามีบ้านหลังเล็ก แสงไฟจากบ้านสะท้อนบนผิวน้ำ</p>
+              <small role="status"></small>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="hero-bottom wrap"><span class="hero-detail"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg><span data-en="iOS 27 or later">iOS 27 ขึ้นไป</span></span><span class="hero-detail"><svg class="icon"><use href="#icon-voice"/></svg><span data-en="Thai &amp; English speech">เสียงถาม–ตอบไทยและอังกฤษ</span></span><a class="scroll-link" href="#features"><span data-en="See what LunaV can do">ดูว่า LunaV ทำอะไรได้บ้าง</span><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
+      <div class="hero-bottom wrap">
+        <span class="hero-detail"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><span data-en="On-device processing">ประมวลผลบนเครื่อง</span></span>
+        <span class="hero-detail"><svg class="icon" aria-hidden="true"><use href="#icon-voice"/></svg><span data-en="Thai and English">ภาษาไทยและอังกฤษ</span></span>
+        <span class="hero-detail">iOS 27+</span>
+        <a class="scroll-link" href="#features"><span data-en="Explore features">สำรวจความสามารถ</span><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+      </div>
     </section>
 
     <section class="features section-space" id="features" aria-labelledby="features-title">
       <div class="wrap">
-        <div class="section-heading reveal"><h2 id="features-title" data-en="What can LunaV do?">LunaV ทำอะไรได้บ้าง?</h2></div>
+        <div class="section-heading reveal"><h2 id="features-title" data-en="One photo, three questions">ภาพเดียว ถามได้หลายแบบ</h2></div>
         <div class="feature-tabs" role="tablist" aria-label="สำรวจความสามารถ" data-en-aria="Explore capabilities">
-          <button id="tab-vision" class="feature-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-vision" tabindex="0"><svg class="icon"><use href="#icon-eye"/></svg><span data-en="Ask about a photo">ถามจากภาพ</span></button>
+          <button id="tab-vision" class="feature-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-vision" tabindex="0"><svg class="icon"><use href="#icon-eye"/></svg><span data-en="Find objects">หาสิ่งของ</span></button>
           <button id="tab-reading" class="feature-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-reading" tabindex="-1"><svg class="icon"><use href="#icon-text"/></svg><span data-en="Read text">อ่านข้อความ</span></button>
-          <button id="tab-distance" class="feature-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-distance" tabindex="-1"><svg class="icon"><use href="#icon-depth"/></svg><span data-en="Check distance">ดูระยะ</span></button>
+          <button id="tab-distance" class="feature-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-distance" tabindex="-1"><svg class="icon"><use href="#icon-depth"/></svg><span data-en="Distance">ดูระยะ</span></button>
         </div>
         <div class="feature-stage">
           <article id="panel-vision" class="feature-panel is-active" role="tabpanel" aria-labelledby="tab-vision" tabindex="0">
-            <div class="feature-copy"><h3 data-en="Ask about what’s in a photo">ถามถึงสิ่งที่อยู่ในภาพ</h3><p data-en="Ask “What colour is this shirt?” or “Where are my keys?” LunaV can describe an object or say where it appears in the photo.">ลองถามว่า “เสื้อตัวนี้สีอะไร” หรือ “กุญแจอยู่ตรงไหน” แอปบอกลักษณะของสิ่งของและตำแหน่งในภาพได้</p><ul class="feature-points"><li data-en="After LunaV finds a bottle, hold the shutter again to ask “How far away is it?” or “In centimetres, please.”">เมื่อ LunaV หาขวดน้ำเจอ กดชัตเตอร์ค้างอีกครั้งเพื่อถามต่อจากภาพเดิม เช่น “อยู่ไกลเท่าไหร่” หรือ “ขอเป็นเซนติเมตร”</li><li data-en="Answers are in Thai by default. You can ask for English.">แอปตอบเป็นภาษาไทยตามค่าเริ่มต้น ขอให้ตอบภาษาอังกฤษได้</li></ul></div>
-            <figure class="app-preview"><div class="preview-orbit" aria-hidden="true"></div><img src="assets/app-v3-answer-en.webp" width="720" height="1565" loading="lazy" alt="บทสนทนา LunaV 3.0.0 หน้าจออังกฤษ แสดงคำถามไทยเดิมและข้อความ OCR ทดสอบ" data-en-alt="LunaV 3.0.0 English conversation interface retaining a Thai question and OCR fixture text"><figcaption data-en="3.0.0 preview · English · Simulator">ตัวอย่างรุ่น 3.0.0 · ภาษาอังกฤษ · เครื่องจำลอง</figcaption></figure>
+            <div class="feature-copy">
+              <h3 data-en="“Where’s the water bottle?”">“ขวดน้ำอยู่ตรงไหน”</h3>
+              <p data-en="Ask about colour, shape or position. If several objects match, say which colour or side you mean.">ถามถึงสี รูปร่าง หรือตำแหน่งของสิ่งของในภาพได้ ถ้ามีหลายชิ้น ลองบอกสีหรือด้านที่ต้องการ</p>
+              <p data-en="Once LunaV finds the bottle, hold the shutter again to ask about the same photo, for example “How far away is it?”">เมื่อเจอขวดแล้ว กดชัตเตอร์ค้างเพื่อถามต่อจากภาพเดิม เช่น “แล้วอยู่ไกลเท่าไร”</p>
+              <a class="text-link" href="lunavision-architecture.html#screens" data-secondary-link><span data-en="See the app screens">ดูหน้าจอแอป</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
+            <figure class="sample-photo">
+              <div class="sample-view">
+                <img src="assets/cafe-example.webp" width="1536" height="1024" loading="lazy" alt="โต๊ะร้านกาแฟ มีป้ายเวลาเปิดร้าน ขวดน้ำสีเขียว และแก้วกาแฟ" data-en-alt="A café counter with an opening hours sign, a green bottle and a coffee cup">
+                <span class="target" aria-hidden="true"></span>
+              </div>
+              <figcaption><span data-en="Simulated answer">ตัวอย่างคำตอบจำลอง</span><p data-en="The green bottle is in the centre, between the sign and the cup.">ขวดสีเขียวอยู่กลางภาพ ระหว่างป้ายกับแก้วกาแฟ</p></figcaption>
+            </figure>
           </article>
           <article id="panel-reading" class="feature-panel" role="tabpanel" aria-labelledby="tab-reading" tabindex="0">
-            <div class="feature-copy"><h3 data-en="Read a sign, menu, or label">อ่านป้าย เมนู หรือฉลาก</h3><p data-en="LunaV can read a whole photo or just the part you choose.">แอปอ่านได้ทั้งภาพ หรืออ่านเฉพาะส่วนที่คุณเลือก</p><ul class="feature-points"><li data-en="Ask for a printed price or opening hours. If several items match, say which item or area you mean.">ถามราคาหรือเวลาเปิด–ปิดที่พิมพ์ไว้ หากพบหลายรายการ ให้ระบุชื่อรายการหรือตำแหน่งในภาพ</li><li data-en="Ask for a focused summary of a selected area. LunaV keeps related lines together.">ขอให้สรุปเฉพาะเรื่องในบริเวณที่เลือกได้ แอปจัดบรรทัดที่เกี่ยวข้องให้อ่านต่อกัน</li></ul><span class="feature-note" data-en="Small print, tilted text, and handwriting may be read incorrectly. Check the original photo.">ตัวหนังสือขนาดเล็ก ข้อความเอียง และลายมืออาจอ่านผิด เทียบกับภาพต้นฉบับได้</span></div>
-            <figure class="app-preview"><div class="preview-orbit" aria-hidden="true"></div><img src="assets/app-text-sources-20261029.webp" width="720" height="1565" loading="lazy" alt="เครื่องมือ LunaV แยกข้อความจากป้าย เมนู และฉลากเป็นกลุ่ม" data-en-alt="LunaV tools grouping text from signs, menus, and labels"><figcaption data-en="Text groups · Simulator · 29 Oct 2026">ตัวอย่างการแบ่งกลุ่มข้อความ · เครื่องจำลอง · 29 ต.ค. 2026</figcaption></figure>
+            <div class="feature-copy">
+              <h3 data-en="“When is the café open?”">“ร้านเปิดกี่โมง”</h3>
+              <p data-en="Read the whole image or select a smaller area, like the opening hours on a sign or a price on a menu.">เลือกอ่านข้อความทั้งภาพ เฉพาะป้าย หรือส่วนที่คุณสนใจ เช่น เวลาเปิดร้านหรือราคาบนเมนู</p>
+              <p data-en="Ask for a summary of the text you select. Check small print, angled text and handwriting against the photo.">ขอสรุปเฉพาะเรื่องได้ ตัวหนังสือเล็ก เอียง หรือลายมืออาจอ่านผิด ควรตรวจเทียบกับภาพต้นฉบับ</p>
+              <a class="text-link" href="demo.html" data-secondary-link><span data-en="Try reading in the demo">ลองอ่านข้อความในเดโม</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
+            <figure class="sample-photo">
+              <div class="sample-view">
+                <img src="assets/cafe-example.webp" width="1536" height="1024" loading="lazy" alt="โต๊ะร้านกาแฟ มีป้ายเวลาเปิดร้าน ขวดน้ำสีเขียว และแก้วกาแฟ" data-en-alt="A café counter with an opening hours sign, a green bottle and a coffee cup">
+                <span class="target" aria-hidden="true"></span>
+              </div>
+              <figcaption><span data-en="Simulated answer">ตัวอย่างคำตอบจำลอง</span><p data-en="The sign on the left says the café is open from 9 am to 8 pm.">ป้ายทางซ้ายระบุว่าเปิด 9 โมงเช้าถึง 2 ทุ่ม</p></figcaption>
+            </figure>
           </article>
           <article id="panel-distance" class="feature-panel" role="tabpanel" aria-labelledby="tab-distance" tabindex="0">
-            <div class="feature-copy"><h3 data-en="How far away is it?">สิ่งนั้นอยู่ห่างแค่ไหน?</h3><p data-en="Ask how far an object is in a photo you just took. LunaV shows whether it used LiDAR or estimated distance from the image.">ถามระยะถึงสิ่งของในภาพที่เพิ่งถ่าย แอปบอกว่าใช้เซ็นเซอร์ LiDAR หรือประมาณจากภาพ</p><ul class="feature-points"><li data-en="The answer describes the distance at the moment of capture.">คำตอบคือระยะ ณ ตอนที่ถ่ายภาพ</li><li data-en="LunaV checks the distance from the camera and the size of an object separately.">แอปแยกการตรวจระยะจากกล้องกับขนาดวัตถุ</li></ul><a class="text-link" href="devices.html" data-en="Check which distance features your iPhone supports.">ดูว่า iPhone ของคุณรองรับการดูระยะแบบไหน</a></div>
-            <figure class="app-preview"><div class="preview-orbit" aria-hidden="true"></div><img src="assets/app-v3-camera-en.webp" width="720" height="1565" loading="lazy" alt="หน้ากล้อง LunaV 3.0.0 ภาษาอังกฤษในโหมดภาพทดสอบบน Simulator" data-en-alt="LunaV 3.0.0 English camera interface in Simulator test-image mode"><figcaption data-en="3.0.0 camera preview · English · Simulator">ตัวอย่างกล้องรุ่น 3.0.0 · ภาษาอังกฤษ · เครื่องจำลอง</figcaption></figure>
+            <div class="feature-copy">
+              <h3 data-en="“How far is the bottle?”">“ขวดน้ำอยู่ไกลแค่ไหน”</h3>
+              <p data-en="LunaV uses rear LiDAR or estimates distance from a photo taken in the app. Each answer identifies the source.">LunaV ใช้ข้อมูล LiDAR จากกล้องหลัง หรือประมาณระยะจากภาพที่ถ่ายในแอป พร้อมบอกที่มาของตัวเลข</p>
+              <p data-en="The distance is for the instant the photo was taken. Ask for metres or centimetres. Use your usual mobility aids for navigation.">ระยะนี้อ้างอิงตอนถ่ายภาพ ใช้แทนการนำทางไม่ได้ คุณขอให้ตอบเป็นเมตรหรือเซนติเมตรได้</p>
+              <a class="text-link" href="devices.html" data-secondary-link><span data-en="Check iPhone support">ดูฟีเจอร์ที่ iPhone รองรับ</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
+            <figure class="sample-photo">
+              <div class="sample-view">
+                <img src="assets/cafe-example.webp" width="1536" height="1024" loading="lazy" alt="โต๊ะร้านกาแฟ มีป้ายเวลาเปิดร้าน ขวดน้ำสีเขียว และแก้วกาแฟ" data-en-alt="A café counter with an opening hours sign, a green bottle and a coffee cup">
+                <span class="target" aria-hidden="true"></span>
+              </div>
+              <figcaption><span data-en="Simulated answer">ตัวอย่างคำตอบจำลอง</span><p data-en="In this example, the bottle is about 72 cm from the camera.">ตัวอย่างระยะจากกล้องถึงขวดน้ำประมาณ 72 เซนติเมตร</p></figcaption>
+            </figure>
           </article>
         </div>
       </div>
@@ -204,13 +263,13 @@
 
     <section id="models" class="technology section-space" aria-labelledby="models-title">
       <div class="wrap technology-layout">
-        <div class="section-heading reveal"><div class="section-kicker"><span class="tiny-orbit" aria-hidden="true"></span><span data-en="Technology">เทคโนโลยีที่ใช้</span></div><h2 id="models-title" data-en="Small enough to carry.&#10;Built to stay with you.">ความสามารถที่พกได้&#10;อยู่ใน iPhone ของคุณ</h2><p data-en="Here’s what LunaV uses to understand photos, speech, and distance.">เครื่องมือเหล่านี้ช่วยให้ LunaV เข้าใจภาพ แปลงเสียง และตอบเรื่องระยะ</p><a class="text-link" href="lunavision-architecture.html"><span data-en="See how the parts work together">ดูแผนผังการทำงาน</span><svg class="icon"><use href="#icon-arrow"/></svg></a></div>
+        <div class="section-heading reveal"><div class="section-kicker"><span class="tiny-orbit" aria-hidden="true"></span><span data-en="Technology">เทคโนโลยีที่ใช้</span></div><h2 id="models-title" data-en="The technology&#10;on your iPhone">เบื้องหลังคำตอบ&#10;บน iPhone ของคุณ</h2><p data-en="Here’s what LunaV uses to understand photos, speech, and distance.">เครื่องมือเหล่านี้ช่วยให้ LunaV เข้าใจภาพ แปลงเสียง และตอบเรื่องระยะ</p><a class="text-link" href="lunavision-architecture.html" data-secondary-link><span data-en="Explore the interactive diagram">ดูแผนผังการทำงาน</span><svg class="icon"><use href="#icon-arrow"/></svg></a></div>
         <div class="technology-list">
           <article class="technology-row reveal"><span class="tech-glyph" aria-hidden="true"><svg class="icon"><use href="#icon-eye"/></svg></span><div><h3>Qwen3-VL-2B-Instruct</h3><span class="tech-meta">4-bit · MLX / Metal</span><p data-en="Analyses photos and answers questions using the iPhone’s graphics processor.">วิเคราะห์ภาพและตอบคำถามด้วยชิปกราฟิกของ iPhone</p></div></article>
           <article class="technology-row reveal"><span class="tech-glyph" aria-hidden="true"><svg class="icon"><use href="#icon-voice"/></svg></span><div><h3>Apple Speech</h3><span class="tech-meta">DictationTranscriber · SpeechAnalyzer</span><p data-en="Turns spoken Thai or English into text.">แปลงคำพูดภาษาไทยหรืออังกฤษเป็นข้อความ</p></div></article>
           <article class="technology-row reveal"><span class="tech-glyph" aria-hidden="true"><svg class="icon"><use href="#icon-text"/></svg></span><div><h3>Apple Vision</h3><span class="tech-meta" data-en="Text recognition (OCR)">อ่านข้อความจากภาพ (OCR)</span><p data-en="Finds words and where they appear in the photo.">อ่านข้อความพร้อมระบุตำแหน่งในภาพ</p></div></article>
           <article class="technology-row reveal"><span class="tech-glyph" aria-hidden="true"><svg class="icon"><use href="#icon-depth"/></svg></span><div><h3>LiDAR + AVFoundation</h3><span class="tech-meta" data-en="On compatible rear cameras">สำหรับกล้องหลังที่รองรับ</span><p data-en="Saves a depth reading with the photo on supported cameras.">เก็บข้อมูลระยะจากเซ็นเซอร์คู่กับภาพที่ถ่ายด้วยกล้องที่รองรับ</p></div></article>
-          <article class="technology-row reveal"><span class="tech-glyph" aria-hidden="true"><svg class="icon"><use href="#icon-depth"/></svg></span><div><h3>DA3METRIC-LARGE</h3><span class="tech-meta" data-en="Core ML FP16 · photo-based depth">Core ML FP16 · ประมาณความลึกจากภาพ</span><p data-en="Estimates depth from the photo and lens data on iPhones without rear LiDAR or when you choose DA3 in Settings before capture.">ประมาณความลึกจากภาพและข้อมูลเลนส์ บน iPhone ที่ไม่มี LiDAR ด้านหลัง หรือเมื่อเลือก DA3 ในตั้งค่าก่อนถ่ายภาพ</p></div></article>
+          <article class="technology-row reveal"><span class="tech-glyph" aria-hidden="true"><svg class="icon"><use href="#icon-depth"/></svg></span><div><h3>Depth Anything 3 Metric Large</h3><span class="tech-meta" data-en="Core ML FP16 · photo-based depth">Core ML FP16 · ประมาณความลึกจากภาพ</span><p data-en="Estimates depth from the photo and lens data on iPhones without rear LiDAR or when you choose DA3 in Settings before capture.">ประมาณความลึกจากภาพและข้อมูลเลนส์ บน iPhone ที่ไม่มี LiDAR ด้านหลัง หรือเมื่อเลือก DA3 ในตั้งค่าก่อนถ่ายภาพ</p></div></article>
           <article class="technology-row reveal"><span class="tech-glyph" aria-hidden="true"><svg class="icon"><use href="#icon-voice"/></svg></span><div><h3 data-en="Apple voices">เสียงอ่านของ Apple</h3><span class="tech-meta">AVSpeechSynthesizer</span><p data-en="Reads answers using voices installed on the iPhone.">อ่านคำตอบด้วยเสียงที่ติดตั้งบน iPhone</p></div></article>
         </div>
       </div>
@@ -227,13 +286,19 @@
       <div class="wrap">
         <div class="status-heading reveal">
           <div><div class="section-kicker"><span class="status-light" aria-hidden="true"></span><span data-en="Updated 13 Dec 2026">อัปเดต 13 ธ.ค. 2026</span></div><h2 id="status-title" data-en="LunaV 4.2.0 test results">ผลทดสอบ LunaV 4.2.0</h2></div>
-          <p data-en="On an Apple Silicon Mac, build 10’s focused tests passed 64/64 for distance and calibration logic and 18/18 for printed text and summaries. Measurements on a physical iPhone are pending.">บน Mac ชิป Apple Silicon การทดสอบส่วนวัดระยะและปรับเทียบของบิลด์ 10 ผ่าน 64/64 รายการ และการอ่านกับสรุปข้อความผ่าน 18/18 รายการ ผลวัดระยะบน iPhone จริงยังรอการทดสอบ</p>
+          <div class="test-data">
+            <dl>
+              <div><dt data-en="Distance and calibration">ระยะและการปรับเทียบ</dt><dd>64<span>/64</span></dd></div>
+              <div><dt data-en="Reading and summaries">อ่านและสรุปข้อความ</dt><dd>18<span>/18</span></dd></div>
+            </dl>
+            <p data-en="Tests passed for selected parts of build 10 on an Apple Silicon Mac. Distance measurements on an iPhone are pending.">จำนวนการทดสอบที่ผ่านของบิลด์ 10 เฉพาะส่วนที่ทดสอบบน Mac ชิป Apple Silicon ยังรอผลวัดระยะบน iPhone จริง</p>
+          </div>
         </div>
         <a class="text-link" href="project-status.html#test-results" data-secondary-link><span data-en="Read the results and limitations">ดูผลทดสอบและข้อจำกัด</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       </div>
     </section>
 
-    <section class="faq section-space" aria-labelledby="faq-title">
+    <section id="faq" class="faq section-space" aria-labelledby="faq-title">
       <div class="wrap faq-layout"><div class="section-heading reveal"><h2 id="faq-title" data-en="Common questions">คำถามที่พบบ่อย</h2></div><div class="faq-list">
         <details><summary data-en="Can I download LunaV from the App Store?">ดาวน์โหลด LunaV จาก App Store ได้หรือยัง?</summary><div class="faq-answer"><p data-en="LunaV is available as source code on GitHub Releases. To install it, prepare the models and build the app with Xcode.">ตอนนี้เผยแพร่ซอร์สโค้ดผ่าน GitHub Releases หากต้องการติดตั้ง ให้เตรียมโมเดลและสร้างแอปด้วย Xcode</p><a class="button button-github" href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg><span data-en="View the 4.2.0 source release">ดูซอร์สรุ่น 4.2.0</span></a></div></details>
         <details><summary data-en="Can I change the app interface language?">เปลี่ยนภาษาหน้าจอแอปได้ไหม?</summary><div class="faq-answer"><p data-en="In Settings → App language, choose Thai or English. The app remembers your choice. Speech input and reading voices have their own settings.">ไปที่ ตั้งค่า → ภาษาแอพ แล้วเลือกไทยหรือ English แอปจะจำภาษาที่เลือก ส่วนภาษารับเสียงและเสียงอ่านตั้งค่าแยกได้</p><a class="text-link" href="assets/app-v3-settings-en.webp" target="_blank" rel="noopener noreferrer" data-en="See the 3.0.0 English Settings preview">ดูตัวอย่างตั้งค่าภาษาอังกฤษจาก 3.0.0</a></div></details>
@@ -246,13 +311,13 @@
     </section>
 
     <section id="opensource" class="opensource section-space" aria-labelledby="opensource-title">
-      <div class="wrap"><div class="opensource-heading reveal"><svg class="opensource-star" aria-hidden="true"><use href="#icon-star"/></svg><h2 id="opensource-title" data-en="Source code and licensing">ซอร์สโค้ดและสิทธิการใช้งาน</h2><div class="opensource-actions"><a class="button button-github" href="https://github.com/koomean/visionassistant" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg><span data-en="View project on GitHub">ดูโปรเจกต์บน GitHub</span></a><a class="button button-outline" href="https://github.com/koomean/visionassistant/releases"><span data-en="View app releases">ดูรุ่นของแอป</span><svg class="icon"><use href="#icon-arrow"/></svg></a></div></div>
+      <div class="wrap"><div class="opensource-heading reveal"><svg class="opensource-star" aria-hidden="true"><use href="#icon-star"/></svg><h2 id="opensource-title" data-en="Source code and licensing">ซอร์สโค้ดและสิทธิการใช้งาน</h2><div class="opensource-actions"><a class="button button-github" href="https://github.com/koomean/visionassistant" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg><span data-en="View project on GitHub">ดูโปรเจกต์บน GitHub</span></a><a class="button button-outline" href="https://github.com/koomean/visionassistant/releases/tag/v4.2.0-source"><span data-en="Get the app source">ดูซอร์สโค้ดแอป</span><svg class="icon"><use href="#icon-arrow"/></svg></a></div></div>
         <div class="license-grid"><article><svg class="license-mark ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M6 4h14v14"/></svg><h3>AGPL-3.0-or-later</h3><p data-en="Use, modify, and share the original code, including commercially, under the AGPL terms.">ใช้ แก้ไข และเผยแพร่โค้ดต้นฉบับได้ รวมถึงใช้เชิงพาณิชย์ ตามเงื่อนไข AGPL</p><a href="LICENSE" class="text-link"><span data-en="Read the full licence">อ่านไลเซนส์ฉบับเต็ม</span><svg class="icon"><use href="#icon-arrow"/></svg></a></article><article><span class="license-mark" aria-hidden="true">✧</span><h3 data-en="Separate commercial licence">สิทธิเชิงพาณิชย์เพิ่มเติม</h3><p data-en="Contact the maintainer if you need permissions beyond the AGPL.">ติดต่อผู้ดูแลโครงการหากต้องการสิทธิเพิ่มเติมจาก AGPL</p><a href="licensing.html" class="text-link"><span data-en="Read terms and contact details">อ่านเงื่อนไขและช่องทางติดต่อ</span><svg class="icon"><use href="#icon-arrow"/></svg></a></article></div>
         <p class="license-footnote" data-en="Models, fonts, and other materials from third parties have their own licences.">โมเดล ฟอนต์ และสื่อจากบุคคลที่สามใช้เงื่อนไขของเจ้าของเดิม</p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="wrap"><div class="footer-main"><div><a class="brand" href="#overview"><svg class="brand-icon"><use href="#icon-moon"/></svg><span>LunaV<span class="brand-dot">.</span></span></a></div><div class="footer-links"><a href="https://github.com/koomean/visionassistant">GitHub</a><a href="project-status.html" data-en="Project status">สถานะโปรเจกต์</a><a href="LICENSE" data-en="Licence">ไลเซนส์</a><a href="credits.html" data-en="Credits">เครดิต</a></div></div><div class="footer-sources"><span data-en="Built with">เทคโนโลยีที่ใช้</span><a href="https://github.com/QwenLM/Qwen3-VL">Qwen3-VL</a><a href="https://developer.apple.com/documentation/speech/dictationtranscriber">Apple Speech</a><a href="https://github.com/ByteDance-Seed/Depth-Anything-3">Depth Anything 3</a><a href="https://developer.apple.com/documentation/avfaudio/avspeechsynthesizer">AVSpeechSynthesizer</a><a href="https://github.com/ml-explore/mlx-swift-lm">MLX Swift</a><a href="https://developer.apple.com/documentation/vision">Apple Vision</a></div><div class="footer-bottom"><span>© 2026 Wachirawich Kripindakul</span><button class="intro-replay" id="intro-replay" type="button" hidden><svg class="icon"><use href="#icon-moon"/></svg><span data-en="Replay introduction">ดูแอนิเมชันอีกครั้ง</span></button><button type="button" id="motion-toggle" aria-pressed="false"><span class="motion-indicator" aria-hidden="true"></span><span data-en="Reduce motion">ลดการเคลื่อนไหว</span></button><a href="#overview" class="back-top"><span data-en="Back to top">กลับขึ้นด้านบน</span><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div></div></footer>
+  <footer class="site-footer"><div class="wrap"><div class="footer-main"><div><a class="brand" href="#overview"><svg class="brand-icon"><use href="#icon-moon"/></svg><span>LunaV<span class="brand-dot">.</span></span></a></div><div class="footer-links"><a href="resources.html" data-secondary-link data-en="Resources">เอกสารและลิงก์</a><a href="contact.html" data-secondary-link data-en="Contact">ติดต่อ</a><a href="https://github.com/koomean/visionassistant">GitHub</a><a href="project-status.html" data-en="Project status">สถานะโปรเจกต์</a><a href="LICENSE" data-en="Licence">ไลเซนส์</a><a href="credits.html" data-en="Credits">เครดิต</a></div></div><div class="footer-sources"><span data-en="Built with">เทคโนโลยีที่ใช้</span><a href="https://github.com/QwenLM/Qwen3-VL">Qwen3-VL</a><a href="https://developer.apple.com/documentation/speech/dictationtranscriber">Apple Speech</a><a href="https://github.com/ByteDance-Seed/Depth-Anything-3">Depth Anything 3</a><a href="https://developer.apple.com/documentation/avfaudio/avspeechsynthesizer">AVSpeechSynthesizer</a><a href="https://github.com/ml-explore/mlx-swift-lm">MLX Swift</a><a href="https://developer.apple.com/documentation/vision">Apple Vision</a></div><div class="footer-bottom"><span>© 2026 Wachirawich Kripindakul</span><button class="intro-replay" id="intro-replay" type="button" hidden><svg class="icon"><use href="#icon-moon"/></svg><span data-en="Replay introduction">ดูแอนิเมชันอีกครั้ง</span></button><button type="button" id="motion-toggle" aria-pressed="false"><span class="motion-indicator" aria-hidden="true"></span><span data-en="Reduce motion">ลดการเคลื่อนไหว</span></button><a href="#overview" class="back-top"><span data-en="Back to top">กลับขึ้นด้านบน</span><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div></div></footer>
 </body>
 </html>

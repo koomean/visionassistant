@@ -13,20 +13,18 @@
 
 /* Demo layout shares the site palette and keeps the handset in view. */
 .demo-page {
+  --muted: #b9c8df;
+  --blue: #a7c9ff;
+  --gold: #e6cea1;
+  --paper: #f5f3ed;
   min-height: 100vh;
   background: radial-gradient(ellipse at 77% 4%, #142443 0, transparent 43rem), var(--night);
-}
-
-.demo-page .site-header {
-  background: rgba(8, 15, 32, 0.94);
-  border-bottom-color: var(--line);
-  backdrop-filter: blur(18px);
 }
 
 .demo-page [hidden] { display: none !important; }
 
 .demo-main {
-  padding: calc(var(--site-header-height, 92px) + clamp(28px, 4.3vw, 64px)) 0 clamp(56px, 8vw, 112px);
+  padding: calc(var(--site-header-height, 92px) + clamp(26px, 3.3vw, 52px)) 0 clamp(56px, 8vw, 112px);
 }
 
 .demo-workspace {
@@ -34,7 +32,7 @@
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
   grid-template-areas: "intro stage" "controls stage";
   align-items: start;
-  gap: 32px clamp(26px, 5vw, 72px);
+  gap: 22px clamp(26px, 5vw, 72px);
 }
 
 .demo-intro { grid-area: intro; min-width: 0; }
@@ -44,7 +42,7 @@
   align-items: center;
   gap: 10px;
   color: var(--blue);
-  font-size: .8rem;
+  font-size: .94rem;
   line-height: 1.45;
 }
 
@@ -57,34 +55,34 @@
 
 .demo-intro h1 {
   margin-top: 16px;
-  font-size: clamp(3.1rem, 6vw, 6.1rem);
-  letter-spacing: -.075em;
+  font-size: clamp(3.1rem, 5.6vw, 4.8rem);
+  letter-spacing: -.055em;
   line-height: 1.03;
   text-wrap: initial;
 }
 
 html[lang="th"] .demo-intro h1 {
   font-size: clamp(2.65rem, 5.2vw, 5rem);
-  letter-spacing: -.055em;
+  letter-spacing: -.035em;
   line-height: 1.24;
 }
 
 .demo-lead {
-  max-width: 38ch;
+  max-width: 48ch;
   margin-top: 16px;
   color: var(--paper);
-  font-size: clamp(.94rem, 1.45vw, 1.1rem);
+  font-size: clamp(1rem, 1.45vw, 1.13rem);
   line-height: 1.7;
 }
 
 .demo-scope {
-  max-width: 49ch;
+  max-width: 58ch;
   margin-top: 14px;
   padding-inline-start: 12px;
   border-inline-start: 1px solid var(--gold);
   color: var(--muted);
-  font-size: .81rem;
-  line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
 .phone-stage {
@@ -95,10 +93,8 @@ html[lang="th"] .demo-intro h1 {
   justify-items: center;
   gap: 15px;
   min-width: 0;
-  padding: 24px clamp(13px, 3vw, 32px) 16px;
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  background: radial-gradient(ellipse at 55% 30%, #233759aa, transparent 64%), #0b1427;
+  padding: 12px 10px 14px;
+  background: radial-gradient(ellipse at 55% 30%, #233759aa, transparent 68%);
   overflow: clip;
   isolation: isolate;
 }
@@ -115,12 +111,12 @@ html[lang="th"] .demo-intro h1 {
 .stage-orbits::before {
   content: '';
   position: absolute;
-  width: 91%;
+  width: 88%;
   aspect-ratio: 1;
   top: 12%;
-  right: -16%;
+  right: 1%;
   border-radius: 50%;
-  opacity: .28;
+  opacity: .44;
   background: url('assets/moon.webp') center / contain no-repeat;
   mask-image: linear-gradient(125deg, transparent 22%, #000 75%);
 }
@@ -129,7 +125,7 @@ html[lang="th"] .demo-intro h1 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 3px 12px;
+  gap: 4px;
   width: 100%;
 }
 
@@ -138,11 +134,12 @@ html[lang="th"] .demo-intro h1 {
   align-items: center;
   gap: 7px;
   min-height: 44px;
-  padding: 4px 6px;
-  border: 0;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
   background: transparent;
-  color: var(--muted);
-  font-size: .76rem;
+  color: var(--paper);
+  font-size: .92rem;
   line-height: 1.4;
 }
 
@@ -210,7 +207,7 @@ html[lang="th"] .demo-intro h1 {
 .iphone-bezel {
   position: relative;
   width: 100%;
-  height: clamp(510px, calc(100svh - var(--site-header-height, 92px) - 154px), 690px);
+  height: clamp(456px, calc(100svh - var(--site-header-height, 92px) - 154px), 690px);
   border-radius: 34px;
   background: var(--app-night);
   overflow: hidden;
@@ -532,7 +529,8 @@ html[lang="th"] .demo-intro h1 {
 
 .app-transcript-text {
   font-size: 0.86rem;
-  color: rgba(242, 240, 233, 0.88);
+  color: var(--paper);
+  text-shadow: 0 1px 4px #080f20;
   line-height: 1.5;
 }
 
@@ -541,7 +539,8 @@ html[lang="th"] .demo-intro h1 {
   align-items: center;
   gap: 12px;
   font-size: 0.92rem;
-  color: rgba(242, 240, 233, 0.88);
+  color: var(--paper);
+  text-shadow: 0 1px 4px #080f20;
 }
 
 .app-listening-row[hidden],
@@ -654,7 +653,8 @@ html[lang="th"] .demo-intro h1 {
 .app-voice-status {
   font-size: 0.84rem;
   font-weight: 500;
-  color: rgba(242, 240, 233, 0.88);
+  color: var(--paper);
+  text-shadow: 0 1px 4px #080f20;
   line-height: 1.45;
   min-height: 1.45em;
 }
@@ -1806,7 +1806,7 @@ html[lang="th"] .demo-intro h1 {
   gap: 7px;
 }
 
-.scene-selector-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.scene-selector-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
 .scene-card,
 .prompt-chip,
@@ -1823,21 +1823,43 @@ html[lang="th"] .demo-intro h1 {
   background: #111c31;
   color: var(--paper);
   text-align: left;
-  font-size: .84rem;
+  font-size: 1rem;
   line-height: 1.45;
   transition: background .2s, border-color .2s, color .2s;
 }
 
-.scene-card { justify-content: flex-start; }
-.scene-card .icon, .prompt-chip .icon { width: 16px; height: 16px; color: var(--blue); }
-.prompt-chip .icon { width: 14px; height: 14px; }
+.scene-card {
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 5px 5px 10px;
+  gap: 7px;
+  background: transparent;
+  font-size: .92rem;
+  text-align: center;
+}
+.scene-card canvas { width: 100%; aspect-ratio: 1.17; object-fit: cover; border-radius: 6px; }
+.scene-card.is-active { font-weight: 650; }
+.demo-guide { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; margin-block: 23px; }
+.demo-guide .prompt-chip { border-color: #a7c9ff52; min-height: 52px; padding-inline: 15px; background: #111e36aa; }
+.demo-guide .prompt-chip:first-child { grid-column: 1 / -1; }
+.demo-guide .prompt-chip:hover { border-color: var(--blue); }
+.demo-guide .prompt-chip .icon { width: 19px; height: 19px; color: inherit; }
+.demo-guide[data-next="1"] button:first-child,
+.demo-guide[data-next="2"] button:nth-child(2),
+.demo-guide[data-next="3"] button:nth-child(3) {
+  background: var(--paper);
+  color: #10182b;
+  font-weight: 670;
+}
+.more-scenes { display: none; }
+.prompt-chip .icon { width: 16px; height: 16px; color: var(--blue); }
 .scene-card:hover, .prompt-chip:hover, .jumper-btn:hover, .sensor-pill:hover { border-color: var(--blue); }
 .scene-card.is-active, .jumper-btn.is-active, .sensor-pill.is-active {
   border-color: #daca9e99;
   background: #e1cba31c;
   color: var(--gold);
 }
-.scene-card.is-active .icon { color: var(--gold); }
+
 
 .sensor-mode-bar {
   display: flex;
@@ -1846,7 +1868,7 @@ html[lang="th"] .demo-intro h1 {
   gap: 4px 12px;
   margin-top: 8px;
   color: var(--muted);
-  font-size: .76rem;
+  font-size: 1rem;
 }
 
 .sensor-pills { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1857,7 +1879,7 @@ html[lang="th"] .demo-intro h1 {
   border-radius: 8px;
   background: transparent;
   color: var(--muted);
-  font-size: .76rem;
+  font-size: 1rem;
 }
 
 .demo-disclosure summary {
@@ -1868,7 +1890,7 @@ html[lang="th"] .demo-intro h1 {
   gap: 12px;
   cursor: pointer;
   color: var(--paper);
-  font-size: .9rem;
+  font-size: 1rem;
   line-height: 1.5;
   list-style: none;
 }
@@ -1887,7 +1909,7 @@ html[lang="th"] .demo-intro h1 {
 .demo-disclosure[open] summary::after { transform: rotate(225deg); }
 .demo-disclosure[open] > :nth-child(2) { margin-top: 8px; }
 .more-prompts { margin-top: 5px; }
-.more-prompts summary { font-size: .81rem; color: var(--blue); }
+.more-prompts summary { font-size: 1rem; color: var(--blue); }
 .control-card.demo-disclosure { padding-block: 4px; }
 .control-card.demo-disclosure[open] { padding-bottom: 18px; }
 .jumper-btn { flex-direction: column; align-items: start; gap: 3px; }
@@ -1899,10 +1921,10 @@ html[lang="th"] .demo-intro h1 {
   min-height: 44px;
   gap: 10px;
   cursor: pointer;
-  font-size: .88rem;
+  font-size: 1rem;
 }
 .voice-option input { inline-size: 20px; block-size: 20px; accent-color: var(--gold); }
-.demo-voice-options p { font-size: .8rem; color: var(--muted); line-height: 1.65; }
+.demo-voice-options p { font-size: 1rem; color: var(--muted); line-height: 1.65; }
 
 .pipeline-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 .pipeline-header h3 { font-size: .95rem; }
@@ -1923,21 +1945,34 @@ html[lang="th"] .demo-intro h1 {
   background: var(--faint);
 }
 .pipe-step.is-active .pipe-dot { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
-.pipe-step strong { display: block; font-size: .82rem; color: var(--paper); }
-.pipe-step small { display: block; font-size: .77rem; color: var(--muted); }
+.pipe-step strong { display: block; font-size: 1rem; color: var(--paper); }
+.pipe-step small { display: block; font-size: 1rem; color: var(--muted); }
 
 #iphone-frame { scroll-margin-top: 12px; }
 
+@media (min-width: 761px) and (max-width: 1130px) {
+  .scene-selector-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .stage-toolbar { gap: 0; }
+  .stage-pill-btn { padding-inline: 4px; font-size: .81rem; }
+}
 @media (max-width: 760px) {
   .demo-main { padding-top: calc(var(--site-header-height, 74px) + 24px); }
   .demo-workspace {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "intro" "stage" "controls";
-    gap: 21px;
+    gap: 6px;
   }
   .demo-intro h1 { margin-top: 10px; }
   .demo-lead { margin-top: 10px; }
-  .demo-scope { margin-top: 9px; }
+  .demo-scope { margin-top: 12px; font-size: .94rem; }
+  .demo-guide { margin-block: 15px; gap: 7px; }
+  .demo-guide .prompt-chip { min-height: 46px; padding-inline: 10px; font-size: .94rem; gap: 5px; }
+  .demo-guide .prompt-chip:not(:first-child) { justify-content: center; text-align: center; }
+  .demo-guide .prompt-chip:not(:first-child) svg { display: none; }
+  .more-scenes { display: inline-flex; align-items: center; gap: 10px; color: var(--blue); min-height: 44px; }
+  .more-scenes svg { transform: rotate(90deg); width: 16px; height: 16px; }
+  .scene-selector-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stage-pill-btn { font-size: .9rem; padding-inline: 5px; }
   .phone-stage { position: relative; top: 0; padding: 14px 8px 5px; border-radius: 24px; gap: 6px; }
   .iphone-frame { width: min(100%, 318px); }
   .iphone-bezel { height: clamp(476px, 63svh, 600px); }
@@ -1946,7 +1981,7 @@ html[lang="th"] .demo-intro h1 {
 @media (max-width: 370px) {
   .scene-selector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stage-toolbar { column-gap: 4px; }
-  .stage-pill-btn { font-size: .7rem; }
+  .stage-pill-btn { font-size: .86rem; }
 }
 
 @media (max-width: 760px) and (max-height: 740px) {
