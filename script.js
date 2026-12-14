@@ -201,7 +201,8 @@
   // This is a prepared description of the illustration, never microphone input.
   const sample = document.querySelector('#describe-scene');
   const text = document.querySelector('#scene-text');
-  const speech = window.speechSynthesis;
+  let speech;
+  try { speech = window.speechSynthesis; } catch { /* The transcript works without audio. */ }
   let line, startTimer;
   function stopSample() {
     clearTimeout(startTimer);
@@ -230,7 +231,7 @@
     if (!speech || !window.SpeechSynthesisUtterance) { complete(true); return; }
     const phrase = new SpeechSynthesisUtterance(text.querySelector('p').textContent);
     phrase.lang = english ? 'en-US' : 'th-TH';
-    const voices = speech.getVoices();
+    const voices = speech.getVoices?.() || [];
     const voice = voices.find(v => v.localService && v.lang.replace('_','-') === phrase.lang);
     if (voice) phrase.voice = voice;
     phrase.rate = .94;
@@ -253,6 +254,7 @@
   sample.addEventListener('click', showSample);
   window.addEventListener('lunav:languagechange', stopSample);
   window.addEventListener('pagehide', stopSample);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopSample(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !text.hidden) stopSample(); });
   document.addEventListener('click', event => { if (!text.hidden && !event.target.closest('.scene-example')) stopSample(); });
 

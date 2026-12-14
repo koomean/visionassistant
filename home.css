@@ -118,6 +118,8 @@ html[lang=th] .hero .hero-description { max-width:26em }
   .hero .lunar-scene { translate:none; padding:18px 0 97px; width:100% }
   .sight { transform:none }
   .scene-example { margin-top:31px }
+  .hero .lunar-scene:has(#scene-text:not([hidden])) { padding-bottom:145px }
+  .hero:has(#scene-text:not([hidden])) .nightscape { bottom:48px }
   #scene-text { top:calc(100% + 8px); width:min(410px,89vw); padding:8px 14px; line-height:1.45; font-size:.95rem }
   .nightscape {
     inset:auto 0 0; height:calc(var(--lens) + 385px);
@@ -268,6 +270,8 @@ html[lang=th] .hero .hero-description { max-width:26em }
 }
 @media(max-width:375px) {
   .features .feature-tab { font-size:.85rem }
+  .hero .lunar-scene:has(#scene-text:not([hidden])) { padding-bottom:175px }
+  .hero:has(#scene-text:not([hidden])) .nightscape { bottom:78px }
   .home-page .technology-row h3 { font-size:1.07rem }
 }
 @media print {

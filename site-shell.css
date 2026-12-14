@@ -127,7 +127,7 @@ html[data-page-transition-variant="moon"]::after{content:'';margin:auto;padding:
 .site-header #navigation>a:is(:hover,[aria-current]),
 .site-header .nav-more-toggle:is(:hover,.is-current,[aria-expanded=true]) { color:var(--gold) }
 .site-header #navigation>a[aria-current]::after {
-  content:""; position:absolute; inset:auto 15% 0; height:2px; background:var(--gold);
+  content:""; position:absolute; inset:auto 15% 0; width:auto; height:2px; transform:none; border-radius:2px; background:var(--gold);
 }
 .site-header .language-switch {
   display:flex; align-items:center; gap:0; padding:3px; background:#131f35;
@@ -151,7 +151,7 @@ html[data-page-transition-variant="moon"]::after{content:'';margin:auto;padding:
 .site-header .nav-demo:hover { background:var(--paper) }
 .site-header .nav-demo[aria-current] { outline:1px solid var(--gold); outline-offset:4px }
 .site-header .menu-toggle { display:none; position:relative; width:44px; height:44px; background:none; border:0; cursor:pointer }
-.site-header .menu-toggle span { position:absolute; left:10px; width:24px; height:2px; background:var(--paper); transition:transform .25s,top .25s }
+.site-header .menu-toggle span { position:absolute; left:14px; width:24px; height:2px; background:var(--paper); transition:transform .25s,top .25s }
 .site-header .menu-toggle span:first-child { top:17px }
 .site-header .menu-toggle span:last-child { top:25px }
 .site-header .menu-toggle[aria-expanded=true] span:first-child { top:21px; transform:rotate(45deg) }
@@ -209,7 +209,7 @@ html:not(.navigation-ready) .site-header .nav-more { display:none }
     border-bottom:1px solid var(--line);
   }
   .site-header #navigation>a::after { display:none }
-  .site-header .menu-toggle { display:block; margin-right:-8px }
+  .site-header .menu-toggle { display:block; margin-right:0 }
   .site-header .nav-more-toggle { width:100%; justify-content:space-between }
   .site-header .nav-more-panel {
     position:static; transform:none; width:100%; max-height:none;
@@ -225,12 +225,13 @@ html:not(.navigation-ready) .site-header .nav-more { display:none }
   .site-header .header-inner { width:calc(100% - 36px); gap:8px }
   .site-header .brand { font-size:1.45rem; gap:6px }
   .site-header .brand-icon { width:29px; height:29px }
-  .site-header .header-actions { gap:10px }
+  .site-header .header-actions { gap:7px }
   .site-header .github-link { display:none }
   .site-header #navigation .mobile-project { display:flex }
   .site-header .nav-demo { font-size:.9rem; min-height:42px; padding:10px 14px }
   .site-header .nav-demo svg { display:none }
   .site-header .nav-more-grid { grid-template-columns:minmax(0,1fr) }
+  .site-header #navigation { padding-inline:calc(20px + var(--safe-area-left)) calc(20px + var(--safe-area-right)) }
   .site-header .nav-more-link small { display:none }
 }
 @media(max-width:375px) {
@@ -240,7 +241,7 @@ html:not(.navigation-ready) .site-header .nav-more { display:none }
   .site-header .language-switch button { min-width:32px }
   .site-header .nav-demo { padding-inline:10px; font-size:.84rem }
 }
-@media(max-width:345px) {
+@media(max-width:355px) {
   .site-header .nav-demo { display:none }
   .site-header #navigation .mobile-demo { display:flex }
 }

@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 TRANSITION_HEAD = (ROOT / 'partials' / 'page-transition-head.html').read_text().rstrip()
-SITE_SHELL_VERSION = 'luna-20261214-sky'
+SITE_SHELL_VERSION = 'luna-20261214-focus'
 PAGES = [
     ('PROJECT-STATUS.md', 'project-status.html', 'Project status', 'สถานะโครงการ',
      'Current LunaV version, test results, and how to read them.',
@@ -31,6 +31,7 @@ PAGES = [
 ]
 LINK_MAP = {page[0]: page[1] for page in PAGES}
 LINK_MAP.update({'docs/th/' + page[0]: page[1] for page in PAGES})
+LINK_MAP["../../LICENSE"] = "LICENSE"  # Thai Markdown lives two levels below the published page.
 TOKEN = re.compile(r'(`[^`\n]+`|\*\*.+?\*\*|\[[^\]\n]+\]\([^\s)]+\)|<https?://[^>\n]+>)')
 
 
@@ -174,8 +175,14 @@ def render_articles(source):
     return localized(0), ''.join(contents), '\n'.join(articles)
 
 
-def render_page(source, target, title_en, title_th, description_en, description_th):
+def render_header(target):
     header = (ROOT / 'partials' / 'site-header.html').read_text().rstrip()
+    route = f'href="/{target}" data-secondary-link'
+    return header.replace(route, route + ' aria-current="page"')
+
+
+def render_page(source, target, title_en, title_th, description_en, description_th):
+    header = render_header(target)
     introduction, contents, sections = render_articles(source)
     page_class = 'document-page reader-page ' + target.replace('project-', '').replace('.html', '-page')
     return f'''<!doctype html>
@@ -258,24 +265,16 @@ def render_page(source, target, title_en, title_th, description_en, description_
 
 
 def sync_site_headers():
-    header = (ROOT / 'partials' / 'site-header.html').read_text().rstrip()
-    replacement = '  <!-- site-header:start -->\n' + header + '\n  <!-- site-header:end -->'
     custom_pages = ['index.html', 'demo.html', '404.html', 'contact.html', 'resources.html', 'lunavision-architecture.html', 'devices.html', 'lite.html']
     for name in custom_pages:
+        header = render_header(name)
+        replacement = '  <!-- site-header:start -->\n' + header + '\n  <!-- site-header:end -->'
         path = ROOT / name
         source = path.read_text()
         updated, count = re.subn(r'  <!-- site-header:start -->.*?  <!-- site-header:end -->', lambda _: replacement, source, flags=re.S)
         if count != 1:
             raise ValueError(f'{name}: expected one shared header block, found {count}')
         updated = re.sub(r'site-shell\.(css|js)(?:\?v=[^"\s]*)?', lambda match: f'site-shell.{match[1]}?v={SITE_SHELL_VERSION}', updated)
-        if name == 'contact.html':
-            updated = updated.replace('<a href="/contact.html" data-en="Contact">', '<a href="/contact.html" aria-current="page" data-en="Contact">')
-        if name == 'demo.html':
-            updated = updated.replace('<a href="/demo.html" data-secondary-link data-en="Try demo">', '<a href="/demo.html" data-secondary-link aria-current="page" data-en="Try demo">')
-        if name == 'devices.html':
-            updated = updated.replace('<a class="nav-more-link" href="/devices.html" data-secondary-link>', '<a class="nav-more-link" href="/devices.html" data-secondary-link aria-current="page">')
-        if name == 'lite.html':
-            updated = updated.replace('class="lite-link" href="/lite.html" data-secondary-link ', 'class="lite-link" href="/lite.html" data-secondary-link aria-current="page" ')
         path.write_text(updated)
 
     for name in custom_pages:

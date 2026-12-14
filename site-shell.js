@@ -20,19 +20,36 @@
     toggle.setAttribute('aria-expanded', String(open));
     header.classList.toggle('menu-open', open);
     navigation.classList.toggle('is-open', open);
-    if (!open) setMore(false);
+    if (open) navigation.scrollTop = 0;
+    else setMore(false);
   }
   moreToggle?.addEventListener('click', () => setMore(moreToggle.getAttribute('aria-expanded') !== 'true'));
   moreToggle?.addEventListener('keydown', event => {
     if (event.key === 'ArrowDown') { event.preventDefault(); setMore(true, true); }
   });
-  more?.addEventListener('focusout', event => { if (!more.contains(event.relatedTarget)) setMore(false); });
+  more?.addEventListener('focusout', event => { if (event.relatedTarget && !more.contains(event.relatedTarget)) setMore(false); });
   toggle.addEventListener('click', event => {
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     setMenu(open);
     if (open && event.detail === 0) navigation.querySelector('a')?.focus();
   });
-  navigation.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+  navigation.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    setMenu(false);
+    // Restore a sensible reading and tab position after a section jump.
+    if (event.detail === 0 && link.getAttribute('href')?.startsWith('#')) {
+      const section = document.getElementById(link.hash.slice(1));
+      if (section) {
+        section.tabIndex = -1;
+        section.focus({ preventScroll: true });
+        section.addEventListener('blur', () => section.removeAttribute('tabindex'), { once: true });
+      }
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (header.classList.contains('menu-open') && !header.contains(event.target)) setMenu(false);
+  });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && moreToggle?.getAttribute('aria-expanded') === 'true') { setMore(false); moreToggle.focus(); return; }
     if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }

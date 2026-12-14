@@ -158,5 +158,13 @@
   window.addEventListener('lunav:motionchange', () => { if (replay) replay.hidden = reduced(); });
   motion.addEventListener('change', () => { if (replay) replay.hidden = reduced(); });
   const restoringHistory = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
-  if (!root.dataset.pageTransitionArrival && !restoringHistory && (!location.hash || location.hash === '#overview') && window.scrollY < 10) start();
+  // Let visitors come back from another page without waiting for the intro.
+  let seen = false;
+  try { seen = sessionStorage.getItem('lunav-intro-seen') === '1'; } catch {}
+  if (!seen && !root.dataset.pageTransitionArrival && !restoringHistory && (!location.hash || location.hash === '#overview') && window.scrollY < 10) {
+    start();
+    if (controller) {
+      try { sessionStorage.setItem('lunav-intro-seen', '1'); } catch {}
+    }
+  }
 })();
