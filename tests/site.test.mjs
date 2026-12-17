@@ -19,6 +19,14 @@ test('every page has a bilingual header with demo and device access', () => {
   }
 });
 
+test('every footer credits ChatGPT for website assistance in both languages', () => {
+  for (const [name, { html }] of pages) {
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+    const credits = footer.match(/data-en="[^"]*ChatGPT[^"]*">[^<]*ChatGPT[^<]*</g) ?? [];
+    assert.equal(credits.length, 1, name);
+  }
+});
+
 test('section jumps and controls reference unique IDs', () => {
   for (const [name, { html, ids }] of pages) {
     assert.equal(new Set(ids).size, ids.length, name);

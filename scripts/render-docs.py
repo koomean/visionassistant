@@ -255,7 +255,7 @@ def render_page(source, target, title_en, title_th, description_en, description_
   </main>
   <footer class="document-footer">
     <div class="wrap document-footer-inner">
-      <p>© 2026 Wachirawich Kripindakul</p>
+      <p>© 2026 Wachirawich Kripindakul<br>{translated('พัฒนาเว็บไซต์โดยมี ChatGPT ช่วย', 'Website built with help from ChatGPT.')}</p>
       <nav aria-label="ท้ายหน้า" data-en-aria="Footer"><a href="https://github.com/koomean/visionassistant" data-en="Project on GitHub">โครงการบน GitHub</a><a href="LICENSE">AGPL-3.0-or-later</a><a href="project-status.html" data-en="Project status">สถานะโครงการ</a><a href="licensing.html" data-en="Licensing">การอนุญาตใช้สิทธิ</a><a href="credits.html" data-en="Credits">เครดิต</a></nav>
     </div>
   </footer>
